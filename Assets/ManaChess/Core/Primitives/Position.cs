@@ -7,9 +7,12 @@ namespace ManaChess.Core
     // struct ~~ class, 复制份，更改不受影响，密封 ~~ 共享份，更改受影响，不密封
     // readonly struct 只可以读，死封的
     
-    // 给整个棋盘设定最基础的2维移动方法，走横或直线
-    // Define the most basic 2D movement method for the entire board
-    // moving horizontally or in a straight line.
+    /// <summary>
+    /// 给整个棋盘设定最基础的2维移动方法，走横或直线
+    /// Define the most basic 2D movement method for the entire board
+    /// moving horizontally or in a straight line.
+    /// </summary>
+    
     
     public readonly struct Position : IEquatable<Position>
     {

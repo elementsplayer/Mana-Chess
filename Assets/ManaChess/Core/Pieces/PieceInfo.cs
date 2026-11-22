@@ -2,9 +2,10 @@
 
 namespace ManaChess.Core
 {
-    
-    // A read-only snapshot of a piece for the UI and other modules. Changing it never changes the board.
-    // 棋子的只读快照，给 UI 和其他模块使用。修改它不会影响棋盘
+    /// <summary>
+    /// A read-only snapshot of a piece for the UI and other modules. Changing it never changes the board.
+    /// 棋子的只读快照，给 UI 和其他模块使用。修改它不会影响棋盘
+    /// </summary>
     
     public readonly struct PieceInfo : IEquatable<PieceInfo>
     {

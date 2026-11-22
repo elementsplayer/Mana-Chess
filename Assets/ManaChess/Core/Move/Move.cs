@@ -4,8 +4,10 @@ namespace ManaChess.Core
 {
     public readonly struct Move : IEquatable<Move>
     {
-        // One chess move: from, to, how it moves (Kind) and an optional promotion. IsCapture covers both normal captures and en passant.
-        // 一步棋：起点、终点、移动方式（Kind），以及可选的升变。IsCapture 同时涵盖普通吃子和吃过路兵。
+        /// <summary>
+        /// One chess move: from, to, how it moves (Kind) and an optional promotion. IsCapture covers both normal captures and en passant.
+        /// 一步棋：起点、终点、移动方式（Kind），以及可选的升变。IsCapture 同时涵盖普通吃子和吃过路兵。
+        /// </summary>
 
         public Position From { get; }
         public Position To { get; }
@@ -57,7 +59,7 @@ namespace ManaChess.Core
 
             if (IsPromotion)
             {
-                text += $" =({PromoteTo})";
+                text += $" ={PromoteTo}";
             }
             
             return text;

@@ -2,8 +2,10 @@
 {
     public sealed class MoveCommand : IGameCommand
     {
-        // A player's request to move a piece to a square, sent over the network. The engine decides whether it is legal and what kind of move it is.
-        // 玩家要求把某颗棋子走到某格的请求，通过网络传送。合不合法、属于哪种走法，由引擎决定。
+        /// <summary>
+        /// A player's request to move a piece to a square, sent over the network. The engine decides whether it is legal and what kind of move it is.
+        /// 玩家要求把某颗棋子走到某格的请求，通过网络传送。合不合法、属于哪种走法，由引擎决定。
+        /// </summary>
 
         public Team Issuer { get; }
         public PieceId PieceId { get; }

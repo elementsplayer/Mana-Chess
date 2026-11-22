@@ -1,8 +1,9 @@
 ﻿namespace ManaChess.Core
 {
-    
-    // Why a command was rejected. The UI maps each value to its own message text.
-    // 指令被拒绝的原因。UI 会把每个值对应到自己的提示文字。
+    /// <summary>
+    /// Why a command was rejected. The UI maps each value to its own message text.
+    /// 指令被拒绝的原因。UI 会把每个值对应到自己的提示文字。
+    /// </summary>
     public enum FailureReason
     {
         PieceNotFound = 0,

@@ -2,8 +2,12 @@
 
 namespace ManaChess.Core
 {
-    // every piece got their own identify number
-    // 给每个棋附上编号
+    
+    /// <summary>
+    /// Unique ID of a piece. It never changes, even after moving or promotion
+    /// 棋子的唯一编号，移动或升变后都不会改变
+    /// </summary>
+    
     public readonly struct PieceId : IEquatable<PieceId>
     {
         public int Value { get; }

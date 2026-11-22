@@ -6,8 +6,10 @@ namespace ManaChess.Core
     public sealed class EventBus : IEventBus
     {
         
-        // Delivers each event to all subscribers of that event type, in subscription order. Publishers and subscribers never reference each other.
-        // 把 event 派送给所有订阅该类型的对象，按订阅顺序执行。发送方和接收方互不认识。
+        /// <summary>
+        /// Delivers each event to all subscribers of that event type, in subscription order. Publishers and subscribers never reference each other.
+        /// 把 event 派送给所有订阅该类型的对象，按订阅顺序执行。发送方和接收方互不认识。
+        /// </summary>
 
         private readonly Dictionary<Type, List<Delegate>> handlersByType =
             new Dictionary<Type, List<Delegate>>();
