@@ -91,7 +91,7 @@ namespace ManaChess.Tests.EditMode
             PieceType queen = PieceType.Queen;
             
             var move = new Move(Squares.E7, Squares.E8, moveKind, queen);
-            Assert.AreEqual("((6, 4)-> (7, 4), Normal) =Queen", move.ToString());
+            Assert.AreEqual("(6, 4)-> (7, 4), Normal =Queen", move.ToString());
         }
 
         [Test]
@@ -100,7 +100,7 @@ namespace ManaChess.Tests.EditMode
             MoveKind moveKind = MoveKind.Normal;
             
             var move = new Move(Squares.E2, Squares.E4, moveKind);
-            Assert.AreEqual("((1, 4)-> (3, 4), Normal)", move.ToString());
+            Assert.AreEqual("(1, 4)-> (3, 4), Normal", move.ToString());
         }
     }
 }

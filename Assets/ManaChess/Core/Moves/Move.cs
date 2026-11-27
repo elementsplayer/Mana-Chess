@@ -55,7 +55,7 @@ namespace ManaChess.Core
 
         public override string ToString()
         {
-            string text = $"({From}-> {To}, {Kind})";
+            string text = $"{From}-> {To}, {Kind}";
 
             if (IsPromotion)
             {

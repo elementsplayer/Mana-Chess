@@ -13,8 +13,8 @@ namespace ManaChess.Tests.EditMode
             Position to = Squares.E4;
             
             var moved = new PieceMoved(whitePawnId, from, to);
-            Assert.AreEqual(moved.From, from);
-            Assert.AreEqual(moved.To, to);
+            Assert.AreEqual(from, moved.From);
+            Assert.AreEqual(to, moved.To);
         }
 
         [Test]

@@ -30,10 +30,8 @@ namespace ManaChess.Tests.EditMode
         public void Publish_WithoutSubscriber_DoesNotThrow()
         {
             var bus = new EventBus();
-            bool wasCalled = false;
             Assert.DoesNotThrow(() => bus.Publish(
-                new PieceMoved(new PieceId(1), Squares.E2, Squares.E4)));
-            Assert.IsFalse(wasCalled);
+                new PieceMoved(new PieceId(1), Squares.E2, Squares.E4))); ;
         }
 
         [Test]

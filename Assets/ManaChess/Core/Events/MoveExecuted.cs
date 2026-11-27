@@ -4,8 +4,8 @@
     {
         
        /// <summary>
-       /// Published once after a player's move is completed. Carries the full Move for mana, history and capture handling.
-       /// 玩家的一步棋执行完毕后发出一次。带着完整的 Move，供 mana、历史纪录和吃子处理使用。
+       /// Published once after a player's move is completed. Carries the full Move. For captures, subscribe to PieceCaptured.
+       /// 玩家的一步棋执行完毕后发出一次。带着完整的 Move。要处理吃子请订阅 PieceCaptured。
        /// </summary>
         public Team Mover { get; }
         public PieceId PieceId { get; }
