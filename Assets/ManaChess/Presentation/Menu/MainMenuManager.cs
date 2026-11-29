@@ -3,14 +3,17 @@ using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
-    [SerializeField] PlayerProfile playerProfile;
+    [SerializeField] PlayerProfileUI playerProfileUI;
+    [SerializeField] SettingsUI settingsUI;
 
     [SerializeField] Button profileBtn;
+    [SerializeField] Button settingsBtn;
     [SerializeField] Button quitBtn;
 
     void Start()
     {
-        profileBtn.onClick.AddListener(playerProfile.TransitionToProfileUI);
+        profileBtn.onClick.AddListener(playerProfileUI.TransitionToProfileUI);
+        settingsBtn.onClick.AddListener(settingsUI.TransitionToSettingsUI);
         quitBtn.onClick.AddListener(QuitGame);
     }
 

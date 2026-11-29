@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerProfile : MonoBehaviour
+public class PlayerProfileUI : MonoBehaviour
 {
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] PlayerDataManager playerDataManager;
