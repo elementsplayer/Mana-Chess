@@ -9,6 +9,7 @@ public class SettingsUI : MonoBehaviour
     [SerializeField] PlayerDataManager playerDataManager;
 
     [SerializeField] Button returnBtn;
+    [SerializeField] Button resetBtn;
     [SerializeField] TMP_Dropdown displayModeDropdown;
     [SerializeField] TMP_Dropdown resolutionDropdown;
     [SerializeField] Slider maxFrameRateScrollbar;
@@ -24,6 +25,7 @@ public class SettingsUI : MonoBehaviour
         LoadData();
 
         returnBtn.onClick.AddListener(ReturnToMainMenu);
+        resetBtn.onClick.AddListener(ResetToDefaults);
         displayModeDropdown.onValueChanged.AddListener(SetDisplayMode);
         resolutionDropdown.onValueChanged.AddListener(ApplyResolutions);
         maxFrameRateScrollbar.onValueChanged.AddListener(OnMaxFpsSliderChanged);
@@ -58,6 +60,16 @@ public class SettingsUI : MonoBehaviour
         GenerateResolutions();
         vsyncToggle.isOn = data.isVsyncEnabled;
         OnMaxFpsSliderChanged(data.maxFrameRate);
+    }
+
+    void ResetToDefaults()
+    {
+        string savedName = data.playerName;
+        data = new PlayerData();
+        data.playerName = savedName;
+
+        playerDataManager.SaveData(data);
+        LoadData();
     }
 
     // audio functions...

@@ -7171,6 +7171,7 @@ MonoBehaviour:
   mainMenuWrapper: {fileID: 537283644}
   playerDataManager: {fileID: 1864649990}
   returnBtn: {fileID: 227281335}
+  resetBtn: {fileID: 955178955}
   displayModeDropdown: {fileID: 1578230628}
   resolutionDropdown: {fileID: 1659929659}
   maxFrameRateScrollbar: {fileID: 346632296}
