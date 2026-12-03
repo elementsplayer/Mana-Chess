@@ -15,20 +15,24 @@ namespace ManaChess.Sandbox
         [SerializeField] private SquareView squarePrefab;
         [SerializeField] private Transform grid;
         [SerializeField] private TMP_Text infoLabel;
+        [SerializeField] private Color moveHighlightColor = new Color(0.96f, 0.85f, 0.35f);
+        [SerializeField] private Color captureHighlightColor = new Color(0.90f, 0.40f, 0.35f);
         [SerializeField] private Color darkColor = new Color(0.46f, 0.59f, 0.34f);
         [SerializeField] private Color lightColor = new Color(0.93f, 0.93f, 0.82f);
 
         private readonly SquareView[,] squares = new SquareView[BoardSize, BoardSize];
-        private IBoardQuery query;
-
-        public void Initialize(IBoardQuery boardQuery)
+        private IBoardQuery boardQuery;
+        private IMoveQuery moveQuery;
+        
+        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery)
         {
-            query = boardQuery;
+            this.boardQuery = boardQuery;
+            this.moveQuery = moveQuery;
             BuildSquares();
             Redraw();
         }
 
-        public void Redraw()
+        private void Redraw()
         {
             for (int row = 0; row < BoardSize; row++)
             {
@@ -36,9 +40,8 @@ namespace ManaChess.Sandbox
                 {
                     squares[row, col].Clear();
                 }
-
             }
-            foreach (PieceInfo piece in query.GetAllPieces())
+            foreach (PieceInfo piece in boardQuery.GetAllPieces())
             {
                 squares[piece.Position.Row, piece.Position.Col].ShowPiece(piece);
             }
@@ -60,14 +63,45 @@ namespace ManaChess.Sandbox
 
         private void OnSquareClicked(Position position)
         {
-            if (!query.TryGetPieceAt(position, out PieceInfo piece))
+            ClearHighlights();
+            if (!boardQuery.TryGetPieceAt(position, out PieceInfo piece))
             {
                 infoLabel.text = $"{position} empty";
             } 
             else
             {
                 infoLabel.text = piece.ToString();
+                ShowMoves(piece.Id);
             }
+        }
+        
+        //
+        
+        private void ClearHighlights()
+        {
+            for (int row = 0; row < BoardSize; row++)
+            {
+                for (int col = 0; col < BoardSize; col++)
+                {
+                    squares[row, col].ClearHighlight();
+                }
+            }
+        }
+
+        private void ShowMoves(PieceId pieceId)
+        {
+            foreach (Move move in moveQuery.GetLegalMoves(pieceId))
+            {
+                Color color = move.IsCapture ? captureHighlightColor : moveHighlightColor;
+                squares[move.To.Row, move.To.Col].Highlight(color);
+            }
+        }
+        
+        //
+        
+        public void ShowMessage(string message)
+        {
+            infoLabel.text = message;
         }
     }
 }

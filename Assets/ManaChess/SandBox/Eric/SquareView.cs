@@ -11,7 +11,6 @@ namespace ManaChess.Sandbox
     /// One clickable square of the debug board. Shows a piece letter and reports clicks.
     /// 除错棋盘上可点击的一格，显示棋子字母并回报点击。
     /// </summary>
-    
     public sealed class SquareView : MonoBehaviour
     {
         private static readonly Dictionary<PieceType, char> Letters = new Dictionary<PieceType, char>
@@ -23,13 +22,16 @@ namespace ManaChess.Sandbox
         [SerializeField] private Image background;
         [SerializeField] private Button button;
         [SerializeField] private TMP_Text label;
+        
+        private Color baseColor;
 
         public Position Position { get; private set; }
 
         public void Setup(Position position, Color squareColor, Action<Position> onClicked)
         {
             Position = position;
-            background.color = squareColor;
+            baseColor = squareColor;
+            background.color = baseColor;
             button.onClick.AddListener(() => onClicked(Position));
             Clear();
         }
@@ -49,6 +51,18 @@ namespace ManaChess.Sandbox
         public void Clear()
         {
             label.text = string.Empty;
+        }
+
+        //
+        
+        public void Highlight(Color color)
+        {
+            background.color = color;
+        }
+
+        public void ClearHighlight()
+        {
+            background.color = baseColor;
         }
     }
 }
