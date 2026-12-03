@@ -146,7 +146,6 @@ public class SettingsUI : MonoBehaviour
         gameAudioMixer.SetFloat(paramName, decibels);
     }
 
-
     //--- Display & Graphics ---
     void SetDisplayMode(int modeIndex)
     {
