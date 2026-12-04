@@ -3592,7 +3592,7 @@ Camera:
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
-  m_TargetEye: 0
+  m_TargetEye: 3
   m_HDR: 1
   m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
@@ -7115,7 +7115,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -10, y: 10}
   m_SizeDelta: {x: -600, y: -300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1415278061
@@ -7170,13 +7170,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsUI
   mainMenuWrapper: {fileID: 537283644}
   playerDataManager: {fileID: 1864649990}
+  gameAudioMixer: {fileID: 24100000, guid: 3998593319309c2409cf999922c245c8, type: 2}
   returnBtn: {fileID: 227281335}
   resetBtn: {fileID: 955178955}
   displayModeDropdown: {fileID: 1578230628}
   resolutionDropdown: {fileID: 1659929659}
-  maxFrameRateScrollbar: {fileID: 346632296}
+  maxFrameRateSlider: {fileID: 346632296}
   maxFrameRateLabel: {fileID: 1554950530}
   vsyncToggle: {fileID: 855626522}
+  masterVolSlider: {fileID: 1165100258}
+  musicVolSlider: {fileID: 1899649286}
+  sfxVolSlider: {fileID: 1391671696}
+  muteToggle: {fileID: 437420587}
+  masterVolLabel: {fileID: 1514861867}
+  musicVolLabel: {fileID: 1076214313}
+  sfxVolLabel: {fileID: 1313771145}
 --- !u!1 &1430435189
 GameObject:
   m_ObjectHideFlags: 0
