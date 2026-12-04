@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using ManaChess.Core;
 using TMPro;
 using UnityEngine;
@@ -23,17 +25,22 @@ namespace ManaChess.Sandbox
         private readonly SquareView[,] squares = new SquareView[BoardSize, BoardSize];
         private IBoardQuery boardQuery;
         private IMoveQuery moveQuery;
+        private Action<Move> onMoveChosen;
+        private IReadOnlyList<Move> selectedMoves = Array.Empty<Move>();
         
-        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery)
+        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, Action<Move> onMoveChosen)
         {
             this.boardQuery = boardQuery;
             this.moveQuery = moveQuery;
+            this.onMoveChosen = onMoveChosen;
             BuildSquares();
             Redraw();
         }
 
-        private void Redraw()
+        public void Redraw()
         {
+            ClearHighlights();
+            selectedMoves = new List<Move>();
             for (int row = 0; row < BoardSize; row++)
             {
                 for (int col = 0; col < BoardSize; col++)
@@ -63,7 +70,14 @@ namespace ManaChess.Sandbox
 
         private void OnSquareClicked(Position position)
         {
+            if (TryGetSelectedMoveTo(position, out Move move))
+            {
+                onMoveChosen?.Invoke(move);
+                return;
+            }
+            
             ClearHighlights();
+            selectedMoves = new List<Move>();
             if (!boardQuery.TryGetPieceAt(position, out PieceInfo piece))
             {
                 infoLabel.text = $"{position} empty";
@@ -90,18 +104,32 @@ namespace ManaChess.Sandbox
 
         private void ShowMoves(PieceId pieceId)
         {
-            foreach (Move move in moveQuery.GetLegalMoves(pieceId))
+            selectedMoves = moveQuery.GetLegalMoves(pieceId);
+            foreach (Move move in selectedMoves)
             {
                 Color color = move.IsCapture ? captureHighlightColor : moveHighlightColor;
                 squares[move.To.Row, move.To.Col].Highlight(color);
             }
         }
         
-        //
-        
         public void ShowMessage(string message)
         {
             infoLabel.text = message;
+        }
+        
+        //
+        private bool TryGetSelectedMoveTo(Position target, out Move move)
+        {
+            foreach (Move candidate in selectedMoves)
+            {
+                if (candidate.To == target)
+                {
+                    move = candidate;
+                    return true;
+                }
+            }
+            move = default;
+            return false;
         }
     }
 }
