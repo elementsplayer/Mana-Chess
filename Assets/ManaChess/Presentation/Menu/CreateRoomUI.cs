@@ -3,18 +3,13 @@ using Unity.Services.Multiplayer;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine.UI;
-using Unity.Services.Core;
-using Unity.Services.Authentication;
-using System;
 using Unity.Netcode;
 
-public class MultiplayerUI : MonoBehaviour
+public class CreateRoomUI : MonoBehaviour
 {
-    [SerializeField] NetworkManager networkManagerPrefab;
-
     [SerializeField] GameObject mainMenuWrapper;
-    [SerializeField] GameObject createRoomPanel;
-    [SerializeField] Button returnBtn;
+    [SerializeField] GameObject multiplayerWrapper;
+    [SerializeField] GameObject playerListPanel;
     [SerializeField] TMP_InputField roomNameField;
     [SerializeField] TMP_InputField roomCodeField;
     [SerializeField] Button createRoomBtn;
@@ -24,32 +19,13 @@ public class MultiplayerUI : MonoBehaviour
     [SerializeField] TMP_Text playerNameText;
     [SerializeField] Button kickPlayerBtn;
     [SerializeField] Button startGameBtn;
+    [SerializeField] Button returnBtn;
 
     ISession session;
     string roomName;
     bool isRoomPrivate = true;
     string roomEmptyText = "Session is not created.";
     ulong secondPlayerID;
-
-    //--- Basic Functions ---
-    async void Awake()
-    {
-        // initialize multiplayer services
-        try
-        {
-            await UnityServices.InitializeAsync();
-
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
-            Debug.Log($"sign in anomymously succeeded! player id: {AuthenticationService.Instance.PlayerId}");
-        }
-        catch (Exception e)
-        {
-            Debug.LogException(e);
-        }
-
-        // initialize netcode services
-        Instantiate(networkManagerPrefab);
-    }
 
     void Start()
     {
@@ -68,18 +44,24 @@ public class MultiplayerUI : MonoBehaviour
 
     public void TransitionToHostGame()
     {
+        multiplayerWrapper.SetActive(true);
         gameObject.SetActive(true);
-        createRoomPanel.SetActive(true);
+        playerListPanel.SetActive(true);
         mainMenuWrapper.SetActive(false);
     }
 
     async void ReturnToMainMenu()
     {
-        // try to fix the little warning?
+        /*  [Multiplayer]: GameObjectsNetcodeNetworkHandler.StopAsync: Failed to stop session: session was never started.
+            this warning will show up when creating the session and return to main menu right after it.
+            because netcode havent started yet.
+        */
+
         if (session != null)
         {
             await session.LeaveAsync();
             session = null;
+   
             Debug.Log("left session successful");
         }
 
@@ -88,7 +70,9 @@ public class MultiplayerUI : MonoBehaviour
             NetworkManager.Singleton.Shutdown();
         }
 
+        multiplayerWrapper.SetActive(false);
         gameObject.SetActive(false);
+        playerListPanel.SetActive(false);
         mainMenuWrapper.SetActive(true);
         roomNameField.text = string.Empty;
         roomNameField.interactable = true;
@@ -99,7 +83,7 @@ public class MultiplayerUI : MonoBehaviour
         startGameBtn.interactable = false;
     }
 
-    //--- Host functions ---
+    //--- Host Room functions ---
     async void CreateRoom()
     {
         if (string.IsNullOrEmpty(roomName))
