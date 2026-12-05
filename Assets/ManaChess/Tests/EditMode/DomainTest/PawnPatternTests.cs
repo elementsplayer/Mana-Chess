@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using ManaChess.Core;
 using ManaChess.Domain;
 using NUnit.Framework;
@@ -171,6 +172,142 @@ namespace ManaChess.Tests.EditMode
             Assert.AreEqual(MoveKind.Capture, toB3.Kind);
 
             Assert.AreEqual(3, moves.Count);
+        }
+
+        [Test]
+        public void WhitePawn_ReachesLastRow_FourPromotions()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E7);
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E7, Team.White);
+
+            Assert.AreEqual(4, moves.Count);
+
+            List<Move> toE8 = moves.Where(move => move.To == Squares.E8).ToList();
+            CollectionAssert.AreEquivalent(
+                new PieceType?[] { PieceType.Queen, PieceType.Rook, PieceType.Bishop, PieceType.Knight },
+                toE8.Select(move => move.PromoteTo));
+        }
+
+        [Test]
+        public void BlackPawn_ReachesFirstRow_FourPromotions()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.Black, Squares.E2);
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E2, Team.Black);
+
+            Assert.AreEqual(4, moves.Count);
+
+            List<Move> toE1 = moves.Where(move => move.To == Squares.E1).ToList();
+            CollectionAssert.AreEquivalent(
+                new PieceType?[] { PieceType.Queen, PieceType.Rook, PieceType.Bishop, PieceType.Knight },
+                toE1.Select(move => move.PromoteTo));
+        }
+
+        [Test]
+        public void Pawn_CaptureOnLastRow_FourCapturePromotions()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E7);
+            board.AddPiece(PieceType.Rook, Team.Black, Squares.D8);
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E7, Team.White);
+            
+            Assert.AreEqual(8, moves.Count);
+            
+            List<Move> toE8 = moves.Where(move => move.To == Squares.E8).ToList();
+            Assert.IsTrue(toE8.All(move => move.Kind == MoveKind.Normal));
+            Assert.AreEqual(4, toE8.Count);
+            
+            List<Move> toD8 = moves.Where(move => move.To == Squares.D8).ToList();
+            Assert.IsTrue(toD8.All(move => move.Kind == MoveKind.Capture));
+            Assert.AreEqual(4, toD8.Count);
+            
+            CollectionAssert.AreEquivalent(
+                new PieceType?[] { PieceType.Queen, PieceType.Rook, PieceType.Bishop, PieceType.Knight },
+                toE8.Select(move => move.PromoteTo));
+            
+            CollectionAssert.AreEquivalent(
+                new PieceType?[] { PieceType.Queen, PieceType.Rook, PieceType.Bishop, PieceType.Knight },
+                toD8.Select(move => move.PromoteTo));
+        }
+
+        [Test]
+        public void Pawn_NotOnLastRow_NoPromotion()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E2);
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E2, Team.White);
+
+            moves.Where(move => move.To == Squares.E8).ToList();
+            Assert.AreEqual(2, moves.Count);
+            foreach (Move move in moves)
+            {
+                Assert.IsFalse(move.IsPromotion);
+            }
+        }
+
+        [Test]
+        public void WhitePawn_EnPassantAvailable_GeneratesMove()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E5);
+            board.AddPiece(PieceType.Pawn, Team.Black, Squares.D5);
+            board.EnPassantTarget = Squares.D6;
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E5, Team.White);
+
+            Move toD6 = GetMoveTo(moves, Squares.D6);
+            Assert.AreEqual(MoveKind.EnPassant, toD6.Kind);
+        }
+        
+        [Test]
+        public void BlackPawn_EnPassantAvailable_GeneratesMove()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.Black, Squares.D4);
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E4);
+            board.EnPassantTarget = Squares.E3;
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.D4, Team.Black);
+
+            Move toE3 = GetMoveTo(moves, Squares.E3);
+            Assert.AreEqual(MoveKind.EnPassant, toE3.Kind);
+        }
+        
+        [Test]
+        public void Pawn_NoEnPassantTarget_NoEnPassant()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E5);
+            board.AddPiece(PieceType.Pawn, Team.Black, Squares.D5);
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E5, Team.White);
+
+            Assert.IsFalse(moves.Any(move => move.Kind == MoveKind.EnPassant));
+        }
+        
+        [Test]
+        public void Pawn_EnPassantTargetWithoutEnemyPawn_NoEnPassant()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E5);
+            board.EnPassantTarget = Squares.D6;
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E5, Team.White);
+
+            Assert.IsFalse(HasMoveTo(moves, Squares.D6));
         }
     }
 }

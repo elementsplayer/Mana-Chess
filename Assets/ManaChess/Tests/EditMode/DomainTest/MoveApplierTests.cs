@@ -109,5 +109,112 @@ namespace ManaChess.Tests.EditMode
 
             Assert.Throws<NotSupportedException>(() => MoveApplier.Apply(board, move));
         }
+
+        [Test]
+        public void Apply_Promotion_PawnBecomesQueen()
+        {
+            var board = new BoardState();
+            PieceState whitePawn = board.AddPiece(PieceType.Pawn, Team.White, Squares.E7);
+            var move = new Move(Squares.E7, Squares.E8, MoveKind.Normal, PieceType.Queen);
+            
+            MoveApplier.Apply(board, move);
+            
+            Assert.IsTrue(board.TryGetPieceAt(Squares.E8, out PieceState pieceAtE8));
+            Assert.AreSame(whitePawn, pieceAtE8);
+            Assert.AreEqual(PieceType.Queen, pieceAtE8.Type);
+            Assert.AreEqual(whitePawn.Id, pieceAtE8.Id);
+        }
+
+        [Test]
+        public void Apply_CapturePromotion_CapturesAndPromotes()
+        {
+            var board = new BoardState();
+            PieceState whitePawn = board.AddPiece(PieceType.Pawn, Team.White, Squares.E7);
+            PieceState blackRook = board.AddPiece(PieceType.Rook, Team.Black, Squares.D8);
+            var move = new Move(Squares.E7, Squares.D8, MoveKind.Capture, PieceType.Knight);
+            
+            MoveApplier.Apply(board, move);
+            
+            Assert.IsTrue(board.TryGetPieceAt(Squares.D8, out PieceState pieceAtD8));
+            Assert.AreSame(whitePawn, pieceAtD8);
+            Assert.AreEqual(PieceType.Knight, pieceAtD8.Type);
+            Assert.IsFalse(board.TryGetPieceById(blackRook.Id, out _));
+        }
+
+        [Test]
+        public void Apply_PromotionOnNonPawn_Throws()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Rook, Team.White, Squares.E7);
+            var move = new Move(Squares.E7, Squares.E8, MoveKind.Normal, PieceType.Queen);
+
+            Assert.Throws<InvalidOperationException>(() => MoveApplier.Apply(board, move));
+        }
+
+        [Test]
+        public void Apply_PawnDoubleStep_SetsEnPassantTarget()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E2);
+            var move = new Move(Squares.E2, Squares.E4, MoveKind.Normal);
+            
+            MoveApplier.Apply(board, move);
+
+            Assert.AreEqual(Squares.E3, board.EnPassantTarget);
+        }
+        
+        [Test]
+        public void Apply_PawnSingleStep_NoEnPassantTarget()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E2);
+            var move = new Move(Squares.E2, Squares.E3, MoveKind.Normal);
+            
+            MoveApplier.Apply(board, move);
+
+            Assert.IsNull(board.EnPassantTarget);
+        }
+        
+        [Test]
+        public void Apply_AnyOtherMove_ClearsEnPassantTarget()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Knight, Team.White, Squares.G1);
+            board.EnPassantTarget = Squares.E6;
+            var move = new Move(Squares.G1, Squares.F3, MoveKind.Normal);
+            
+            MoveApplier.Apply(board, move);
+
+            Assert.IsNull(board.EnPassantTarget);
+        }
+        
+        [Test]
+        public void Apply_RookMovesTwoRows_NoEnPassantTarget()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Rook, Team.White, Squares.A1);
+            var move = new Move(Squares.A1, Squares.A3, MoveKind.Normal);
+            
+            MoveApplier.Apply(board, move);
+
+            Assert.IsNull(board.EnPassantTarget);
+        }
+        
+        [Test]
+        public void Apply_EnPassant_RemovesPawnBehind()
+        {
+            var board = new BoardState();
+            PieceState whitePawn = board.AddPiece(PieceType.Pawn, Team.White, Squares.E5);
+            PieceState blackPawn = board.AddPiece(PieceType.Pawn, Team.Black, Squares.D5);
+            board.EnPassantTarget = Squares.D6;
+            var move = new Move(Squares.E5, Squares.D6, MoveKind.EnPassant);
+            
+            MoveOutcome outcome = MoveApplier.Apply(board, move);
+
+            Assert.IsTrue(board.TryGetPieceAt(Squares.D6, out PieceState pieceAtD6));
+            Assert.AreSame(whitePawn,pieceAtD6);
+            Assert.IsFalse(board.TryGetPieceById(blackPawn.Id, out PieceState _));
+            Assert.AreEqual(Squares.D5, outcome.Captured.Value.Position);
+        }
     }
 }

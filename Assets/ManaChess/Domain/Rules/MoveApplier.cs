@@ -23,31 +23,51 @@ namespace ManaChess.Domain
                     break;
 
                 case MoveKind.Capture:
-                    captured = RemoveCapturedPiece(board, move, mover);
+                    captured = RemoveCapturedPiece(board, move.To, mover);
                     break;
                 
-                case MoveKind.Castle or MoveKind.EnPassant:
+                case MoveKind.EnPassant:
+                    captured = RemoveCapturedPiece(board, new Position(move.From.Row, move.To.Col), mover);
+                    break;
+                
+                default:
                     throw new NotSupportedException($"{move.Kind} is not supported yet");
             }
+            
             board.MovePiece(mover, move.To);
+            if (move.IsPromotion)
+            {
+                mover.Promote(move.PromoteTo.Value);
+            }
+            UpdateEnPassantTarget(board, mover, move);
             return new MoveOutcome(mover.Id, move, captured);
         }
 
-        private static PieceInfo? RemoveCapturedPiece(BoardState board, Move move, PieceState mover)
+        private static PieceInfo? RemoveCapturedPiece(BoardState board, Position capturedAt, PieceState mover)
         {
-            
-            if (!board.TryGetPieceAt(move.To, out PieceState target))
+            if (!board.TryGetPieceAt(capturedAt, out PieceState target))
             {
-                throw new InvalidOperationException($"Capture at {move.To} but the square is empty");
+                throw new InvalidOperationException($"Capture at {capturedAt} but the square is empty");
             }
 
             if (target.Team == mover.Team)
             {
-                throw new InvalidOperationException($"Cannot capture own piece at {move.To}");
+                throw new InvalidOperationException($"Cannot capture own piece at {capturedAt}");
             }
+            
             PieceInfo snapshot = target.ToInfo();
             board.RemovePiece(target);
             return snapshot;
+        }
+        
+        private static void UpdateEnPassantTarget(BoardState board, PieceState mover, Move move)
+        {
+            board.EnPassantTarget = null;
+            if (mover.Type == PieceType.Pawn && Math.Abs(move.To.Row - move.From.Row) == 2)
+            {
+                int row = (move.From.Row + move.To.Row) / 2;
+                board.EnPassantTarget = new Position(row, move.From.Col);
+            }
         }
     }
 }

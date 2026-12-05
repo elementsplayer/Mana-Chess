@@ -19,7 +19,6 @@ namespace ManaChess.Domain
         private int nextId = FirstPieceId;
 
         public Position? EnPassantTarget { get; set; }
-
         
         public static bool IsInside(Position position)
         {
