@@ -1,13 +1,16 @@
 using System;
+using System.Collections.Generic;
 using Unity.Netcode;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
+using Unity.Services.Multiplayer;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] NetworkManager networkManagerPrefab;
+    [SerializeField] PlayerDataManager playerDataManager;
     [SerializeField] PlayerProfileUI playerProfileUI;
     [SerializeField] SettingsUI settingsUI;
     [SerializeField] CreateRoomUI createRoomUI;
@@ -18,6 +21,8 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] Button quitBtn;
     [SerializeField] Button hostBtn;
     [SerializeField] Button joinBtn;
+
+    PlayerData data;
 
     async void Awake()
     {
@@ -45,6 +50,8 @@ public class MainMenuManager : MonoBehaviour
         hostBtn.onClick.AddListener(createRoomUI.TransitionToHostGame);
         joinBtn.onClick.AddListener(joinRoomUI.TransitionToJoinRoom);
         quitBtn.onClick.AddListener(QuitGame);
+
+        data = playerDataManager.GetData();
     }
 
     void QuitGame()
@@ -55,5 +62,16 @@ public class MainMenuManager : MonoBehaviour
         #else
             Application.Quit();
         #endif
+    }
+
+    public Dictionary<string, PlayerProperty> PlayerPropertyHelper()
+    {
+        return new Dictionary<string, PlayerProperty>
+        {
+            {
+                "PlayerName",
+                new PlayerProperty(data.playerName, VisibilityPropertyOptions.Member)
+            }
+        };
     }
 }

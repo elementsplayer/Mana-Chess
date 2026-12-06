@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
 using Unity.Services.Multiplayer;
@@ -9,26 +10,41 @@ public class JoinRoomUI : MonoBehaviour
 {
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] GameObject multiplayerWrapper;
+    [SerializeField] CreateRoomUI createRoomUI;
+    [SerializeField] GameObject playerListPanel;
     [SerializeField] TMP_InputField roomCodeField;
     [SerializeField] Button joinRoomByCodeBtn;
     [SerializeField] GameObject availableRoomsContainer;
     [SerializeField] Button refreshBtn;
-    [SerializeField] Button returnBtn;
+    [SerializeField] Button joinRoomPanelReturnBtn;
     [SerializeField] GameObject roomContainerPrefab;
+    [SerializeField] Button startGameBtn;
+    [SerializeField] Button quitRoomBtn;
+    [SerializeField] Button playerListPanelReturnBtn;
+    [SerializeField] TMP_Text playerNameText;
 
     string joinCode;
     ISession session;
+    JoinSessionOptions joinOptions = new JoinSessionOptions();
+    string roomEmptyText = "Room is not created.";
 
     //--- General Functions ---
     void Start()
     {
         joinRoomByCodeBtn.onClick.AddListener(JoinRoomByCode);
         refreshBtn.onClick.AddListener(UpdateRoomList);
-        returnBtn.onClick.AddListener(ReturnToMainMenu);
+        joinRoomPanelReturnBtn.onClick.AddListener(ReturnToMainMenu);
+        playerListPanelReturnBtn.onClick.AddListener(ReturnToMainMenu);
+        quitRoomBtn.onClick.AddListener(ReturnToJoinRoom);
         roomCodeField.onEndEdit.AddListener((value) =>
         {
             joinCode = value;
         });
+
+        joinOptions = new JoinSessionOptions
+        {
+          PlayerProperties = mainMenuWrapper.GetComponent<MainMenuManager>().PlayerPropertyHelper()  
+        };
 
         UpdateRoomList();
     }
@@ -42,12 +58,7 @@ public class JoinRoomUI : MonoBehaviour
 
     async void ReturnToMainMenu()
     {
-        if (session != null)
-        {
-            await session.LeaveAsync();
-            session = null;
-            Debug.Log("left session successful");
-        }
+        await QuitSession();
 
         if (NetworkManager.Singleton != null)
         {
@@ -57,7 +68,28 @@ public class JoinRoomUI : MonoBehaviour
         gameObject.SetActive(false);
         multiplayerWrapper.SetActive(false);
         mainMenuWrapper.SetActive(true);
-        
+    }
+
+    async void ReturnToJoinRoom()
+    {
+        await QuitSession();
+
+        gameObject.SetActive(true);
+    }
+
+    async Task QuitSession()
+    {
+        if (session != null)
+        {
+            await session.LeaveAsync();
+            session = null;
+            Debug.Log("left session successful");
+        }
+
+        playerListPanel.SetActive(false);
+        startGameBtn.gameObject.SetActive(true);
+        quitRoomBtn.gameObject.SetActive(false);
+        playerNameText.text = roomEmptyText;
     }
 
     //--- Join Room Functions ---
@@ -65,13 +97,28 @@ public class JoinRoomUI : MonoBehaviour
     {
         try
         {
-            session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode);
-            Debug.Log($"join room by code successful. Room Name: {session.Name}");            
+            session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode, joinOptions);
+            Debug.Log($"join room by code successful. Room Name: {session.Name}");     
+            OnJoinRoom();       
         }
         catch (Exception)
         {
             Debug.Log("Error: Session not found.");
             roomCodeField.text = string.Empty;
+        }
+    }
+
+    async void JoinRoomByBrowsing(string id)
+    {
+        try
+        {
+            session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);
+            Debug.Log($"join room by browsing successful. Room Name: {session.Name}");      
+            OnJoinRoom();      
+        }
+        catch (Exception)
+        {
+            Debug.Log("Error: Session not found.");
         }
     }
 
@@ -107,16 +154,21 @@ public class JoinRoomUI : MonoBehaviour
         }
     }
 
-    async void JoinRoomByBrowsing(string id)
+    void OnJoinRoom()
     {
-        try
-        {
-            session = await MultiplayerService.Instance.JoinSessionByIdAsync(id);
-            Debug.Log($"join room by code successful. Room Name: {session.Name}");            
-        }
-        catch (Exception)
-        {
-            Debug.Log("Error: Session not found.");
-        }
+        gameObject.SetActive(false);
+        playerListPanel.SetActive(true);
+        startGameBtn.gameObject.SetActive(false);
+        quitRoomBtn.gameObject.SetActive(true);
+
+        createRoomUI.UpdatePlayerList(session);
+        session.RemovedFromSession += HandleRemovedFromSession;
+    }
+
+    void HandleRemovedFromSession()
+    {
+        Debug.Log("You were removed from the room by the host.");
+        session = null;
+        ReturnToJoinRoom();
     }
 }

@@ -24,14 +24,16 @@ public class CreateRoomUI : MonoBehaviour
     ISession session;
     string roomName;
     bool isRoomPrivate = true;
-    string roomEmptyText = "Session is not created.";
-    ulong secondPlayerID;
+    string roomEmptyText = "Room is not created.";
+    bool isSecondPlayerJoined = false;
+    string secondPlayerId;
 
     void Start()
     {
         createRoomBtn.onClick.AddListener(CreateRoom);
         copyCodeBtn.onClick.AddListener(CopyCode);
         returnBtn.onClick.AddListener(ReturnToMainMenu);
+        kickPlayerBtn.onClick.AddListener(RemovePlayer);
         roomNameField.onEndEdit.AddListener((text) =>
         {
             roomName = text;
@@ -76,11 +78,13 @@ public class CreateRoomUI : MonoBehaviour
         mainMenuWrapper.SetActive(true);
         roomNameField.text = string.Empty;
         roomNameField.interactable = true;
+        roomCodeField.text = string.Empty;
         createRoomBtn.interactable = true;
         copyCodeBtn.interactable = false;
         privateRoomToggle.isOn = true;
         playerNameText.text = roomEmptyText;
         startGameBtn.interactable = false;
+        kickPlayerBtn.gameObject.SetActive(false);
     }
 
     //--- Host Room functions ---
@@ -93,7 +97,9 @@ public class CreateRoomUI : MonoBehaviour
         }
 
         await CreateSession(roomName, isRoomPrivate);
-        UpdatePlayerList();
+        session.PlayerJoined += HandlePlayerJoined;
+        session.PlayerHasLeft += HandlePlayerLeft;
+        UpdatePlayerList(session);
 
         roomNameField.interactable = false;
         createRoomBtn.interactable = false;
@@ -107,11 +113,12 @@ public class CreateRoomUI : MonoBehaviour
         {
             MaxPlayers = 2,
             Name = name,
-            IsPrivate = IsPrivate
+            IsPrivate = IsPrivate,
+            PlayerProperties = mainMenuWrapper.GetComponent<MainMenuManager>().PlayerPropertyHelper()
         }.WithRelayNetwork();
 
         session = await MultiplayerService.Instance.CreateSessionAsync(options);
-        Debug.Log($"Session {session.Id} created. Join code: {session.Code} Session Name: {session.Name} Is Private: {session.IsPrivate}");
+        // Debug.Log($"Session {session.Id} created. Join code: {session.Code} Session Name: {session.Name} Is Private: {session.IsPrivate}");
     }
 
     async void CopyCode()
@@ -131,29 +138,47 @@ public class CreateRoomUI : MonoBehaviour
         copyCodeBtnLabel.text = labelText;
     }
 
-    void UpdatePlayerList()
+    public void UpdatePlayerList(ISession session)
     {
         playerNameText.text = "";
 
-        foreach(var clientPair in NetworkManager.Singleton.ConnectedClients)
+        foreach(var player in session.Players)
         {
-            var clientID = clientPair.Key;
-            var client = clientPair.Value;
-            Player player = client.PlayerObject.GetComponent<Player>();
-            string playerName = player.playerName.Value.ToString();
+            string id = player.Id;
+            string displayName = player.Properties["PlayerName"].Value;
 
-            Debug.Log($"client ID: {clientID} Name: {playerName}");
-
-            playerNameText.text += $"{playerName}\n";
+            playerNameText.text += $"{displayName}\n";
+            // Debug.Log($"client ID: {id} Name: {displayName}");
         }
 
-        bool isSecondPlayerJoined = NetworkManager.Singleton.ConnectedClients.Count == 2;
-        kickPlayerBtn.interactable = isSecondPlayerJoined;
+        kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
         startGameBtn.interactable = isSecondPlayerJoined;
+
     }
 
-    void RemovePlayer()
+    async void RemovePlayer()
     {
-        
+        await session.AsHost().RemovePlayerAsync(secondPlayerId);
+        Debug.Log("removed player from room successful.");
+        UpdatePlayerList(session);
+
+        await Task.Delay(300);
+        UpdatePlayerList(session);
+    }
+
+    void HandlePlayerJoined(string playerId)
+    {
+        secondPlayerId = playerId;
+        isSecondPlayerJoined = true;
+        UpdatePlayerList(session);
+    }
+
+    void HandlePlayerLeft(string playerId)
+    {
+        secondPlayerId = string.Empty;
+        isSecondPlayerJoined = false;
+        UpdatePlayerList(session);
+
+        Debug.Log("Player has left the room.");
     }
 }
