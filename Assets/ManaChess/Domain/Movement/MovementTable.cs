@@ -52,9 +52,19 @@ namespace ManaChess.Domain
 
         public static List<Move> GeneratePseudoLegalMoves(BoardState board, PieceState piece)
         {
+            List<Move> moves = GenerateBasicMoves(board, piece);
+            if (piece.Type == PieceType.King)
+            {
+                moves.AddRange(CastlePattern.Generate(board, piece));
+            }
+            return moves;
+        }
+
+        public static List<Move> GenerateBasicMoves(BoardState board, PieceState piece)
+        {
             var moves = new List<Move>();
             foreach (IMovePattern pattern in GetPatterns(piece.Type))
-            { 
+            {
                 moves.AddRange(pattern.Generate(piece.Position, piece.Team, board));
             }
             return moves;

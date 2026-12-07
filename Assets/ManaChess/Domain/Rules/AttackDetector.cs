@@ -34,25 +34,21 @@ namespace ManaChess.Domain
         private static bool IsAttackedByPawn(BoardState board, Position square, Team byTeam)
         {
             int forward = PawnPattern.ForwardOf(byTeam);
-            Position leftSideAttack = square.Offset(-forward, -1);
-            Position rightSideAttack = square.Offset(-forward, 1);
-            
-            if (IsPawnOf(board, leftSideAttack, byTeam) || IsPawnOf(board, rightSideAttack, byTeam))
-            {
-                return true;
-            }
-            return false;
+            Position leftAttackerSquare = square.Offset(-forward, -1);
+            Position rightAttackerSquare = square.Offset(-forward, 1);
+
+            return IsPawnOf(board, leftAttackerSquare, byTeam) || IsPawnOf(board, rightAttackerSquare, byTeam);
         }
 
-        private static bool IsPawnOf(BoardState board, Position sideAttack, Team byTeam)
+        private static bool IsPawnOf(BoardState board, Position at, Team byTeam)
         {
-            return board.TryGetPieceAt(sideAttack, out PieceState piece)
+            return board.TryGetPieceAt(at, out PieceState piece)
                    && piece.Team == byTeam && piece.Type == PieceType.Pawn;
         }
 
         private static bool IsAttackedByPiece(BoardState board, PieceState attacker, Position square)
         {
-            List<Move> moves = MovementTable.GeneratePseudoLegalMoves(board, attacker);
+            List<Move> moves = MovementTable.GenerateBasicMoves(board, attacker);
             
             foreach (Move move in moves)
             {

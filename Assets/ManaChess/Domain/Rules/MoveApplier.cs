@@ -15,7 +15,7 @@ namespace ManaChess.Domain
             {
                 throw new InvalidOperationException($"No piece at {move.From} to move");
             }
-            
+
             PieceInfo? captured = null;
             switch (move.Kind)
             {
@@ -25,20 +25,25 @@ namespace ManaChess.Domain
                 case MoveKind.Capture:
                     captured = RemoveCapturedPiece(board, move.To, mover);
                     break;
-                
+
                 case MoveKind.EnPassant:
                     captured = RemoveCapturedPiece(board, new Position(move.From.Row, move.To.Col), mover);
                     break;
-                
+
+                case MoveKind.Castle:
+                    MoveCastlingRook(board, move);
+                    break;
+
                 default:
                     throw new NotSupportedException($"{move.Kind} is not supported yet");
             }
-            
+
             board.MovePiece(mover, move.To);
             if (move.IsPromotion)
             {
                 mover.Promote(move.PromoteTo.Value);
             }
+
             UpdateEnPassantTarget(board, mover, move);
             return new MoveOutcome(mover.Id, move, captured);
         }
@@ -54,12 +59,12 @@ namespace ManaChess.Domain
             {
                 throw new InvalidOperationException($"Cannot capture own piece at {capturedAt}");
             }
-            
+
             PieceInfo snapshot = target.ToInfo();
             board.RemovePiece(target);
             return snapshot;
         }
-        
+
         private static void UpdateEnPassantTarget(BoardState board, PieceState mover, Move move)
         {
             board.EnPassantTarget = null;
@@ -68,6 +73,17 @@ namespace ManaChess.Domain
                 int row = (move.From.Row + move.To.Row) / 2;
                 board.EnPassantTarget = new Position(row, move.From.Col);
             }
+        }
+
+        private static void MoveCastlingRook(BoardState board, Move kingMove)
+        {
+            (Position rookFrom, Position rookTo) = CastlePattern.RookMoveFor(kingMove);
+            if (!board.TryGetPieceAt(rookFrom, out PieceState rook))
+            {
+                throw new InvalidOperationException($"Castle needs a rook at {rookFrom}");
+            }
+
+            board.MovePiece(rook, rookTo);
         }
     }
 }

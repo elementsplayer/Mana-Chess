@@ -23,7 +23,7 @@ namespace ManaChess.Domain
             {
                 return new List<Move>();
             }
-            return MovementTable.GeneratePseudoLegalMoves(board, piece);
+            return LegalMoveFilter.GetLegalMoves(board, piece);
         }
     }
 }
