@@ -47,7 +47,7 @@ namespace ManaChess.Domain
             return moves;
         }
 
-        internal static (Position From, Position To) RookMoveFor(Move kingMove)
+        public static (Position From, Position To) RookMoveFor(Move kingMove)
         {
             int row = kingMove.From.Row;
             if (kingMove.To.Col == KingsideTargetCol)

@@ -41,7 +41,7 @@ namespace ManaChess.Domain
             return IsInCheck(clone, team);
         }
 
-        private static bool TryFindKing(BoardState board, Team team, out PieceState king)
+        internal static bool TryFindKing(BoardState board, Team team, out PieceState king)
         {
             foreach (PieceState piece in board.GetPieces(team))
             {

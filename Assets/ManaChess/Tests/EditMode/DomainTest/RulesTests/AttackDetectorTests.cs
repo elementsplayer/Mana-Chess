@@ -1,4 +1,5 @@
-﻿using ManaChess.Core;
+﻿using System.Collections.Generic;
+using ManaChess.Core;
 using ManaChess.Domain;
 using NUnit.Framework;
 
@@ -121,6 +122,31 @@ namespace ManaChess.Tests.EditMode
             bool a1AttackedByBlack = AttackDetector.IsSquareAttacked(board, Squares.A1, Team.Black);
             
             Assert.IsFalse(a1AttackedByBlack);
+        }
+
+        [Test]
+        public void GetAttackers_TwoAttackers_ReturnsBoth()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.King, Team.White, Squares.E1);
+            PieceState rook = board.AddPiece(PieceType.Rook, Team.Black, Squares.E8);
+            PieceState knight = board.AddPiece(PieceType.Knight, Team.Black, Squares.D3);
+
+            List<PieceState> attackers = AttackDetector.GetAttackers(board, Squares.E1, Team.Black);
+
+            CollectionAssert.AreEquivalent(new[] {rook, knight}, attackers);
+        }
+        
+        [Test]
+        public void GetAttackers_NoAttack_Empty()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.King, Team.White, Squares.E1);
+            board.AddPiece(PieceType.Rook, Team.Black, Squares.D8);
+
+            List<PieceState> attackers = AttackDetector.GetAttackers(board, Squares.E1, Team.Black);
+
+            CollectionAssert.IsEmpty(attackers);
         }
     }
 }

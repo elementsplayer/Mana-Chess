@@ -1,4 +1,5 @@
 using System;
+using ManaChess.Application;
 using ManaChess.Core;
 using ManaChess.Domain;
 using UnityEngine;
@@ -17,7 +18,10 @@ namespace ManaChess.Sandbox
         [SerializeField, TextArea] private string expectation;
 
         private BoardState board;
-        private Team currentTurn = Team.White;
+        private SandboxTurn turn;
+        private EventBus eventBus;
+        private CommandExecutor executor;
+        private GameStatus status;
 
         private void Start()
         {
@@ -27,6 +31,11 @@ namespace ManaChess.Sandbox
                 board.AddPiece(placement.Type, placement.Team,ParseSquare(placement.Square));
             }
             
+            turn = new SandboxTurn();
+            eventBus = new EventBus();
+            executor = new CommandExecutor(board, turn, eventBus);
+            status = new GameStatus(board);
+            
             view.Initialize(new BoardQuery(board), new MoveQuery(board), OnMoveChosen);
             if (!string.IsNullOrEmpty(expectation))
             {
@@ -34,8 +43,23 @@ namespace ManaChess.Sandbox
             } 
             else
             {
-                view.ShowMessage($"{currentTurn} to move");
+                view.ShowMessage(DebugMessages.ToMove(turn.CurrentTeam));
             }
+            
+            eventBus.Subscribe<MoveExecuted>(e => 
+                Debug.Log($"MoveExecuted {e.Mover} {e.Move}"));
+            
+            eventBus.Subscribe<PieceMoved>(e => 
+                Debug.Log($"PieceMoved {e.PieceId} {e.From} -> {e.To}"));
+            
+            eventBus.Subscribe<PieceCaptured>(e => 
+                Debug.Log($"PieceCaptured {e.PieceId} at {e.At}"));
+            
+            eventBus.Subscribe<PiecePromoted>(e => 
+                Debug.Log($"PiecePromoted {e.PieceId} to {e.NewType}"));
+            
+            eventBus.Subscribe<CheckGiven>(e => 
+                Debug.Log($"CheckGiven to {e.CheckedTeam} by {e.CheckingPieceId}"));
         }
         
         private static Position ParseSquare(string square)
@@ -61,18 +85,45 @@ namespace ManaChess.Sandbox
             if (!board.TryGetPieceAt(move.From, out PieceState mover))
             {
                 return;
-            } 
+            }
             
-            if (mover.Team != currentTurn)
+            CommandResult result = executor.Execute(
+                new MoveCommand(turn.CurrentTeam, mover.Id, move.To, move.PromoteTo));
+            
+            if (!result.IsSuccess)
             {
-                view.ShowMessage($"It is {currentTurn}'s turn");
+                view.ShowMessage(DebugMessages.Failure(result.Reason.Value));
                 return;
             }
             
-            MoveApplier.Apply(board, move);
-            currentTurn = currentTurn == Team.White ? Team.Black : Team.White;
+            turn.CurrentTeam = Teams.OpponentOf(turn.CurrentTeam);
             view.Redraw();
-            view.ShowMessage($"{currentTurn} to move");
+            ShowStatus();
+        }
+        
+        public void ShowStatus()
+        {
+            Team side = turn.CurrentTeam;
+                
+            if (status.IsCheckmate(side))
+            {
+                view.ShowMessage(DebugMessages.Checkmate(Teams.OpponentOf(side)));
+                return;
+            }
+
+            if (status.IsStalemate(side))
+            {
+                view.ShowMessage(DebugMessages.Stalemate());
+                return;
+            }
+
+            if (status.IsInCheck(side))
+            {
+                view.ShowMessage(DebugMessages.Check(side));
+                return;
+            }
+                
+            view.ShowMessage(DebugMessages.ToMove(side));
         }
     }
 }

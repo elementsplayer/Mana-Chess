@@ -110,6 +110,7 @@ namespace ManaChess.Sandbox
                 Color color = move.IsCapture ? captureHighlightColor : moveHighlightColor;
                 squares[move.To.Row, move.To.Col].Highlight(color);
             }
+            
         }
         
         public void ShowMessage(string message)

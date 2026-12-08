@@ -5,7 +5,8 @@
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner",
     "ManaChess.Core",
-    "ManaChess.Domain"
+    "ManaChess.Domain",
+    "ManaChess.Application"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

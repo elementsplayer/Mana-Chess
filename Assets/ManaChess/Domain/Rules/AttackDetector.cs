@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Data;
 using ManaChess.Core;
 
 namespace ManaChess.Domain
@@ -58,6 +59,40 @@ namespace ManaChess.Domain
                 }
             }
             return false;
+        }
+
+        public static List<PieceState> GetAttackers(BoardState board, Position square, Team byTeam)
+        {
+            var attackers = new List<PieceState>();
+            int forward = PawnPattern.ForwardOf(byTeam);
+            
+            AddPawnAttacker(board, square.Offset(-forward, -1), byTeam, attackers);
+            AddPawnAttacker(board, square.Offset(-forward, 1), byTeam, attackers);
+            
+            foreach (PieceState piece in board.GetPieces(byTeam))
+            {
+                if (piece.Type == PieceType.Pawn)
+                {
+                    continue;
+                }
+                
+                if (IsAttackedByPiece(board, piece, square))
+                {
+                    attackers.Add(piece);
+                }
+            }
+            return attackers;
+            
+        }
+
+        private static void AddPawnAttacker(BoardState board, Position at, Team byTeam, List<PieceState> attackers)
+        {
+            if (board.TryGetPieceAt(at, out PieceState piece)
+                && piece.Team == byTeam
+                && piece.Type == PieceType.Pawn)
+            {
+                attackers.Add(piece);
+            }
         }
     }
 }

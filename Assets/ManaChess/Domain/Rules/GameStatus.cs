@@ -33,9 +33,9 @@ namespace ManaChess.Domain
 
         private bool HasAnyLegalMove(Team team)
         {
-            foreach (PieceState pieces in board.GetPieces(team))
+            foreach (PieceState piece in board.GetPieces(team))
             {
-                if (LegalMoveFilter.GetLegalMoves(board, pieces).Count > 0)
+                if (LegalMoveFilter.GetLegalMoves(board, piece).Count > 0)
                 {
                     return true;
                 }
