@@ -1,0 +1,2615 @@
+fileFormatVersion: 2
+guid: d8888631bf129b540b7197b9f3bf3e03
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6963896630894678391
+    second: Ornate Arcane Stone UI Banner_0
+  - first:
+      213: 8275807315444769223
+    second: Ornate Arcane Stone UI Banner_1
+  - first:
+      213: 3079082144159502213
+    second: Ornate Arcane Stone UI Banner_2
+  - first:
+      213: -2049623181088755021
+    second: Ornate Arcane Stone UI Banner_3
+  - first:
+      213: -5011517185253007424
+    second: Ornate Arcane Stone UI Banner_4
+  - first:
+      213: 698329595462084936
+    second: Ornate Arcane Stone UI Banner_5
+  - first:
+      213: -5618093293451016067
+    second: Ornate Arcane Stone UI Banner_6
+  - first:
+      213: 7826410992233633854
+    second: Ornate Arcane Stone UI Banner_7
+  - first:
+      213: -6767214920007692115
+    second: Ornate Arcane Stone UI Banner_8
+  - first:
+      213: -3935910317645122077
+    second: Ornate Arcane Stone UI Banner_9
+  - first:
+      213: -1511007713535363550
+    second: Ornate Arcane Stone UI Banner_10
+  - first:
+      213: 3858894105147033344
+    second: Ornate Arcane Stone UI Banner_11
+  - first:
+      213: -1389850902530035765
+    second: Ornate Arcane Stone UI Banner_12
+  - first:
+      213: -6958452859709158139
+    second: Ornate Arcane Stone UI Banner_13
+  - first:
+      213: 952339156371698120
+    second: Ornate Arcane Stone UI Banner_14
+  - first:
+      213: 6339520326233016658
+    second: Ornate Arcane Stone UI Banner_15
+  - first:
+      213: -4837805279372661531
+    second: Ornate Arcane Stone UI Banner_16
+  - first:
+      213: 6619098939094864077
+    second: Ornate Arcane Stone UI Banner_17
+  - first:
+      213: -4325216005089298567
+    second: Ornate Arcane Stone UI Banner_18
+  - first:
+      213: -8008909935510855261
+    second: Ornate Arcane Stone UI Banner_19
+  - first:
+      213: -5940757274269957106
+    second: Ornate Arcane Stone UI Banner_20
+  - first:
+      213: -1312480289946360677
+    second: Ornate Arcane Stone UI Banner_21
+  - first:
+      213: 6696137388028266991
+    second: Ornate Arcane Stone UI Banner_22
+  - first:
+      213: -3423658338253203836
+    second: Ornate Arcane Stone UI Banner_23
+  - first:
+      213: 4990061901552826339
+    second: Ornate Arcane Stone UI Banner_24
+  - first:
+      213: -3392447522602085422
+    second: Ornate Arcane Stone UI Banner_25
+  - first:
+      213: -4332616932389777310
+    second: Ornate Arcane Stone UI Banner_26
+  - first:
+      213: 5896128731008592414
+    second: Ornate Arcane Stone UI Banner_27
+  - first:
+      213: -1673754883578359186
+    second: Ornate Arcane Stone UI Banner_28
+  - first:
+      213: 119882224141206105
+    second: Ornate Arcane Stone UI Banner_29
+  - first:
+      213: 3405582007426892152
+    second: Ornate Arcane Stone UI Banner_30
+  - first:
+      213: 2958175725221149132
+    second: Ornate Arcane Stone UI Banner_31
+  - first:
+      213: 6838904114416967785
+    second: Ornate Arcane Stone UI Banner_32
+  - first:
+      213: 3119630471544960337
+    second: Ornate Arcane Stone UI Banner_33
+  - first:
+      213: -6154323182235401527
+    second: Ornate Arcane Stone UI Banner_34
+  - first:
+      213: -3226806915559638535
+    second: Ornate Arcane Stone UI Banner_35
+  - first:
+      213: -8911751996181790301
+    second: Ornate Arcane Stone UI Banner_36
+  - first:
+      213: -7594547412234161596
+    second: Ornate Arcane Stone UI Banner_37
+  - first:
+      213: 659366697738031118
+    second: Ornate Arcane Stone UI Banner_38
+  - first:
+      213: 4985047797919181212
+    second: Ornate Arcane Stone UI Banner_39
+  - first:
+      213: 2819973543281044625
+    second: Ornate Arcane Stone UI Banner_40
+  - first:
+      213: -3418655623925798659
+    second: Ornate Arcane Stone UI Banner_41
+  - first:
+      213: 2490557726107934771
+    second: Ornate Arcane Stone UI Banner_42
+  - first:
+      213: -7790202870348114870
+    second: Ornate Arcane Stone UI Banner_43
+  - first:
+      213: -1526726266944420957
+    second: Ornate Arcane Stone UI Banner_44
+  - first:
+      213: 8336920576281098019
+    second: Ornate Arcane Stone UI Banner_45
+  - first:
+      213: 3434630821949208338
+    second: Ornate Arcane Stone UI Banner_46
+  - first:
+      213: -3187076414923663214
+    second: Ornate Arcane Stone UI Banner_47
+  - first:
+      213: 7223611762393112786
+    second: Ornate Arcane Stone UI Banner_48
+  - first:
+      213: -882278697004264207
+    second: Ornate Arcane Stone UI Banner_49
+  - first:
+      213: -4194856764619044600
+    second: Ornate Arcane Stone UI Banner_50
+  - first:
+      213: 8721399279144386556
+    second: Ornate Arcane Stone UI Banner_51
+  - first:
+      213: -8594593393908257994
+    second: Ornate Arcane Stone UI Banner_52
+  - first:
+      213: -1389445677580337885
+    second: Ornate Arcane Stone UI Banner_53
+  - first:
+      213: 2066494643488576740
+    second: Ornate Arcane Stone UI Banner_54
+  - first:
+      213: -1420264218000588948
+    second: Ornate Arcane Stone UI Banner_55
+  - first:
+      213: 4559916871655278228
+    second: Ornate Arcane Stone UI Banner_56
+  - first:
+      213: 4440263422870165857
+    second: Ornate Arcane Stone UI Banner_57
+  - first:
+      213: 7850350014406789153
+    second: Ornate Arcane Stone UI Banner_58
+  - first:
+      213: 1326984045328625054
+    second: Ornate Arcane Stone UI Banner_59
+  - first:
+      213: -4970066591170597240
+    second: Ornate Arcane Stone UI Banner_60
+  - first:
+      213: 4067138326917691101
+    second: Ornate Arcane Stone UI Banner_61
+  - first:
+      213: -6831388333977814249
+    second: Ornate Arcane Stone UI Banner_62
+  - first:
+      213: -2300630559919383422
+    second: Ornate Arcane Stone UI Banner_63
+  - first:
+      213: -3956037831246114622
+    second: Ornate Arcane Stone UI Banner_64
+  - first:
+      213: -8906131586690503812
+    second: Ornate Arcane Stone UI Banner_65
+  - first:
+      213: 304640452734209462
+    second: Ornate Arcane Stone UI Banner_66
+  - first:
+      213: 4654439097113631390
+    second: Ornate Arcane Stone UI Banner_67
+  - first:
+      213: -346959716474291341
+    second: Ornate Arcane Stone UI Banner_68
+  - first:
+      213: -2196593738413475787
+    second: Ornate Arcane Stone UI Banner_69
+  - first:
+      213: 1983755303839033853
+    second: Ornate Arcane Stone UI Banner_70
+  - first:
+      213: 2260967557800655424
+    second: Ornate Arcane Stone UI Banner_71
+  - first:
+      213: -6214024014314127129
+    second: Ornate Arcane Stone UI Banner_72
+  - first:
+      213: -948574588975022793
+    second: Ornate Arcane Stone UI Banner_73
+  - first:
+      213: -804285725530060583
+    second: Ornate Arcane Stone UI Banner_74
+  - first:
+      213: -8387600017778271753
+    second: Ornate Arcane Stone UI Banner_75
+  - first:
+      213: 6055149955003102013
+    second: Ornate Arcane Stone UI Banner_76
+  - first:
+      213: -286148395732616897
+    second: Ornate Arcane Stone UI Banner_77
+  - first:
+      213: -7150324275149141792
+    second: Ornate Arcane Stone UI Banner_78
+  - first:
+      213: -6456218045115053999
+    second: Ornate Arcane Stone UI Banner_79
+  - first:
+      213: 8720640306850317406
+    second: Ornate Arcane Stone UI Banner_80
+  - first:
+      213: -4951732870619883538
+    second: Ornate Arcane Stone UI Banner_81
+  - first:
+      213: -3970166695330669967
+    second: Ornate Arcane Stone UI Banner_82
+  - first:
+      213: -6175048923168637887
+    second: Ornate Arcane Stone UI Banner_83
+  - first:
+      213: 4907621802618028115
+    second: Ornate Arcane Stone UI Banner_84
+  - first:
+      213: -3514903893977128198
+    second: Ornate Arcane Stone UI Banner_85
+  - first:
+      213: 4558325091960057126
+    second: Ornate Arcane Stone UI Banner_86
+  - first:
+      213: 1401733355352966790
+    second: Ornate Arcane Stone UI Banner_87
+  - first:
+      213: -8097148608588275365
+    second: Ornate Arcane Stone UI Banner_88
+  - first:
+      213: 3210585523191788054
+    second: Ornate Arcane Stone UI Banner_89
+  - first:
+      213: 2234766699238523419
+    second: Ornate Arcane Stone UI Banner_90
+  - first:
+      213: -3080791676683522510
+    second: Ornate Arcane Stone UI Banner_91
+  - first:
+      213: -7777274737760566193
+    second: Ornate Arcane Stone UI Banner_92
+  - first:
+      213: 32477967378272318
+    second: Ornate Arcane Stone UI Banner_93
+  - first:
+      213: 4543692267727098686
+    second: Ornate Arcane Stone UI Banner_94
+  - first:
+      213: 8688110594351158214
+    second: Ornate Arcane Stone UI Banner_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 25
+        width: 2130
+        height: 699
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98eabf619e44b5f90800000000000000
+      internalID: -6963896630894678391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_1
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 663
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c12aa208e299d270800000000000000
+      internalID: 8275807315444769223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_2
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 667
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f00ec75e81bba20800000000000000
+      internalID: 3079082144159502213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_3
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 643
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b27ccf73964e83e0800000000000000
+      internalID: -2049623181088755021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_4
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 658
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf9a331ca3837ab0800000000000000
+      internalID: -5011517185253007424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_5
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 176
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849e8a13117f0b900800000000000000
+      internalID: 698329595462084936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_6
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 182
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7809d06ae58802b0800000000000000
+      internalID: -5618093293451016067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_7
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 182
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e385c42d45ffc9c60800000000000000
+      internalID: 7826410992233633854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_8
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 176
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0d73e62e50612a0800000000000000
+      internalID: -6767214920007692115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_9
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 166
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5b7f06b66d069c0800000000000000
+      internalID: -3935910317645122077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_10
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 162
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22679dd7d72d70be0800000000000000
+      internalID: -1511007713535363550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_11
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 168
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 007432b4ebb8d8530800000000000000
+      internalID: 3858894105147033344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_12
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 144
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcfe0f7c7f146bce0800000000000000
+      internalID: -1389850902530035765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_13
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 146
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d0cb6ddfb9e6f90800000000000000
+      internalID: -6958452859709158139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_14
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 146
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1fa31ca63673d00800000000000000
+      internalID: 952339156371698120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_15
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 144
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259cc7306208af750800000000000000
+      internalID: 6339520326233016658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_16
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 128
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ecab7eeab9acdcb0800000000000000
+      internalID: -4837805279372661531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_17
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 138
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc01ae56a63cbdb50800000000000000
+      internalID: 6619098939094864077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_18
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 144
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97771d795feb9f3c0800000000000000
+      internalID: -4325216005089298567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_19
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 144
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a167cfb8d2aad090800000000000000
+      internalID: -8008909935510855261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_20
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 95
+        width: 42
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04425a0cb03e8da0800000000000000
+      internalID: -5940757274269957106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_21
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 93
+        width: 57
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94ab0f412229cde0800000000000000
+      internalID: -1312480289946360677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_22
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 111
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe903ac0a757dec50800000000000000
+      internalID: 6696137388028266991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_23
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 115
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4861d1471e8bc70d0800000000000000
+      internalID: -3423658338253203836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_24
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 118
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e734496cd2404540800000000000000
+      internalID: 4990061901552826339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_25
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 120
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d31620c3fa9be0d0800000000000000
+      internalID: -3392447522602085422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_26
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 126
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260901dead37fd3c0800000000000000
+      internalID: -4332616932389777310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_27
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 114
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1aedb187d143d150800000000000000
+      internalID: 5896128731008592414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_28
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 130
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e629c332dc0a5c8e0800000000000000
+      internalID: -1673754883578359186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_29
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 118
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95202d86f38e9a100800000000000000
+      internalID: 119882224141206105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_30
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 99
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871442ecace034f20800000000000000
+      internalID: 3405582007426892152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_31
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 104
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc97df4262d8d0920800000000000000
+      internalID: 2958175725221149132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_32
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 114
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960e7c8de0ba8ee50800000000000000
+      internalID: 6838904114416967785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_33
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 112
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155fbe6a2672b4b20800000000000000
+      internalID: 3119630471544960337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_34
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 114
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c248e93ca3779aa0800000000000000
+      internalID: -6154323182235401527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_35
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 117
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f93b47e4341833d0800000000000000
+      internalID: -3226806915559638535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_36
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 112
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1c435a6c8135480800000000000000
+      internalID: -8911751996181790301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_37
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 113
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442bbefbd5fba9690800000000000000
+      internalID: -7594547412234161596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_38
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 110
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00d563a48a862900800000000000000
+      internalID: 659366697738031118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_39
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 112
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99e05f6f827e2540800000000000000
+      internalID: 4985047797919181212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_40
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 112
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c244b2ffe822720800000000000000
+      internalID: 2819973543281044625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_41
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 79
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8e286a2de7e80d0800000000000000
+      internalID: -3418655623925798659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_42
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 110
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330a44d6e0d309220800000000000000
+      internalID: 2490557726107934771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_43
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 83
+        width: 64
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a441ca083c3a3e390800000000000000
+      internalID: -7790202870348114870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_44
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 114
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a305859c8affcae0800000000000000
+      internalID: -1526726266944420957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_45
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 114
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32731edd711b2b370800000000000000
+      internalID: 8336920576281098019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_46
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 114
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217f3ecf8824aaf20800000000000000
+      internalID: 3434630821949208338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_47
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 112
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2981370f2ea35c3d0800000000000000
+      internalID: -3187076414923663214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_48
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 112
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d066c420ac6f3460800000000000000
+      internalID: 7223611762393112786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_49
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 73
+        width: 158
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f49a28133481c3f0800000000000000
+      internalID: -882278697004264207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_50
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809cc357fffd8c5c0800000000000000
+      internalID: -4194856764619044600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_51
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 92
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cffbfb9bf62a80970800000000000000
+      internalID: 8721399279144386556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_52
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 81
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63bed2728ded9b880800000000000000
+      internalID: -8594593393908257994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_53
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 95
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d3f119482b7bce0800000000000000
+      internalID: -1389445677580337885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_54
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 95
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e45263fde9adac10800000000000000
+      internalID: 2066494643488576740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_55
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 94
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f70e6f7353a4ce0800000000000000
+      internalID: -1420264218000588948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_56
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 91
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496c25c3c34184f30800000000000000
+      internalID: 4559916871655278228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_57
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 87
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169165dbe0cfe9d30800000000000000
+      internalID: 4440263422870165857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_58
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 96
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1280333cebb02fc60800000000000000
+      internalID: 7850350014406789153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_59
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 75
+        width: 53
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d6c6465f46a6210800000000000000
+      internalID: 1326984045328625054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_60
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 81
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e6d3394c6c60bb0800000000000000
+      internalID: -4970066591170597240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_61
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 103
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd63e4c72c0617830800000000000000
+      internalID: 4067138326917691101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_62
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 73
+        width: 60
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b318621880231a0800000000000000
+      internalID: -6831388333977814249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_63
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 71
+        width: 76
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28cd89ce1b48210e0800000000000000
+      internalID: -2300630559919383422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_64
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 58
+        width: 61
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0919e6d845919c0800000000000000
+      internalID: -3956037831246114622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_65
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 87
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b2d643280176480800000000000000
+      internalID: -8906131586690503812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_66
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 87
+        width: 10
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bdcf61b0ec4a3400800000000000000
+      internalID: 304640452734209462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_67
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 95
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ad524d2b3e79040800000000000000
+      internalID: 4654439097113631390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_68
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 55
+        width: 30
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37bfd24e9f95f2bf0800000000000000
+      internalID: -346959716474291341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_69
+      rect:
+        serializedVersion: 2
+        x: 1949
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538740a02a12481e0800000000000000
+      internalID: -2196593738413475787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_70
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 81
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df96f9e30f6b78b10800000000000000
+      internalID: 1983755303839033853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_71
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 77
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04af363c302906f10800000000000000
+      internalID: 2260967557800655424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_72
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 84
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e04f01151a53c9a0800000000000000
+      internalID: -6214024014314127129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_73
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 79
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73d7e25ef6cf5d2f0800000000000000
+      internalID: -948574588975022793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_74
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 79
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d80dd7d46a96d4f0800000000000000
+      internalID: -804285725530060583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_75
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 78
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f914462932499b80800000000000000
+      internalID: -8387600017778271753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_76
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 85
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33bea17dc6380450800000000000000
+      internalID: 6055149955003102013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_77
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 82
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f393f47dc85670cf0800000000000000
+      internalID: -286148395732616897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_78
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 79
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e802eea4f1f4cc90800000000000000
+      internalID: -7150324275149141792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_79
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 62
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158437cf4e7e666a0800000000000000
+      internalID: -6456218045115053999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_80
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 79
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5444c7b720f50970800000000000000
+      internalID: 8720640306850317406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_81
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 71
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee793188039e74bb0800000000000000
+      internalID: -4951732870619883538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_82
+      rect:
+        serializedVersion: 2
+        x: 754
+        y: 79
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a9ab9ec6227e8c0800000000000000
+      internalID: -3970166695330669967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_83
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 87
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14cffdf98b1dd4aa0800000000000000
+      internalID: -6175048923168637887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_84
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 81
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350820d17006b1440800000000000000
+      internalID: 4907621802618028115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_85
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 77
+        width: 30
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af22bdbf78d883fc0800000000000000
+      internalID: -3514903893977128198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_86
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 75
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d6705258c624f30800000000000000
+      internalID: 4558325091960057126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_87
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 75
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68641ab5f05f37310800000000000000
+      internalID: 1401733355352966790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_88
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 71
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b512c83bd3621af80800000000000000
+      internalID: -8097148608588275365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_89
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612bbded58a4e8c20800000000000000
+      internalID: 3210585523191788054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_90
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 63
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b120cfff87c730f10800000000000000
+      internalID: 2234766699238523419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_91
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 63
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23e6c44fa44de35d0800000000000000
+      internalID: -3080791676683522510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_92
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 65
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44892fe4d1911490800000000000000
+      internalID: -7777274737760566193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_93
+      rect:
+        serializedVersion: 2
+        x: 1504
+        y: 47
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e30db9c0a82637000800000000000000
+      internalID: 32477967378272318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_94
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3310924b007e0f30800000000000000
+      internalID: 4543692267727098686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ornate Arcane Stone UI Banner_95
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 40
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3db91dd8e529870800000000000000
+      internalID: 8688110594351158214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ornate Arcane Stone UI Banner_0: -6963896630894678391
+      Ornate Arcane Stone UI Banner_1: 8275807315444769223
+      Ornate Arcane Stone UI Banner_10: -1511007713535363550
+      Ornate Arcane Stone UI Banner_11: 3858894105147033344
+      Ornate Arcane Stone UI Banner_12: -1389850902530035765
+      Ornate Arcane Stone UI Banner_13: -6958452859709158139
+      Ornate Arcane Stone UI Banner_14: 952339156371698120
+      Ornate Arcane Stone UI Banner_15: 6339520326233016658
+      Ornate Arcane Stone UI Banner_16: -4837805279372661531
+      Ornate Arcane Stone UI Banner_17: 6619098939094864077
+      Ornate Arcane Stone UI Banner_18: -4325216005089298567
+      Ornate Arcane Stone UI Banner_19: -8008909935510855261
+      Ornate Arcane Stone UI Banner_2: 3079082144159502213
+      Ornate Arcane Stone UI Banner_20: -5940757274269957106
+      Ornate Arcane Stone UI Banner_21: -1312480289946360677
+      Ornate Arcane Stone UI Banner_22: 6696137388028266991
+      Ornate Arcane Stone UI Banner_23: -3423658338253203836
+      Ornate Arcane Stone UI Banner_24: 4990061901552826339
+      Ornate Arcane Stone UI Banner_25: -3392447522602085422
+      Ornate Arcane Stone UI Banner_26: -4332616932389777310
+      Ornate Arcane Stone UI Banner_27: 5896128731008592414
+      Ornate Arcane Stone UI Banner_28: -1673754883578359186
+      Ornate Arcane Stone UI Banner_29: 119882224141206105
+      Ornate Arcane Stone UI Banner_3: -2049623181088755021
+      Ornate Arcane Stone UI Banner_30: 3405582007426892152
+      Ornate Arcane Stone UI Banner_31: 2958175725221149132
+      Ornate Arcane Stone UI Banner_32: 6838904114416967785
+      Ornate Arcane Stone UI Banner_33: 3119630471544960337
+      Ornate Arcane Stone UI Banner_34: -6154323182235401527
+      Ornate Arcane Stone UI Banner_35: -3226806915559638535
+      Ornate Arcane Stone UI Banner_36: -8911751996181790301
+      Ornate Arcane Stone UI Banner_37: -7594547412234161596
+      Ornate Arcane Stone UI Banner_38: 659366697738031118
+      Ornate Arcane Stone UI Banner_39: 4985047797919181212
+      Ornate Arcane Stone UI Banner_4: -5011517185253007424
+      Ornate Arcane Stone UI Banner_40: 2819973543281044625
+      Ornate Arcane Stone UI Banner_41: -3418655623925798659
+      Ornate Arcane Stone UI Banner_42: 2490557726107934771
+      Ornate Arcane Stone UI Banner_43: -7790202870348114870
+      Ornate Arcane Stone UI Banner_44: -1526726266944420957
+      Ornate Arcane Stone UI Banner_45: 8336920576281098019
+      Ornate Arcane Stone UI Banner_46: 3434630821949208338
+      Ornate Arcane Stone UI Banner_47: -3187076414923663214
+      Ornate Arcane Stone UI Banner_48: 7223611762393112786
+      Ornate Arcane Stone UI Banner_49: -882278697004264207
+      Ornate Arcane Stone UI Banner_5: 698329595462084936
+      Ornate Arcane Stone UI Banner_50: -4194856764619044600
+      Ornate Arcane Stone UI Banner_51: 8721399279144386556
+      Ornate Arcane Stone UI Banner_52: -8594593393908257994
+      Ornate Arcane Stone UI Banner_53: -1389445677580337885
+      Ornate Arcane Stone UI Banner_54: 2066494643488576740
+      Ornate Arcane Stone UI Banner_55: -1420264218000588948
+      Ornate Arcane Stone UI Banner_56: 4559916871655278228
+      Ornate Arcane Stone UI Banner_57: 4440263422870165857
+      Ornate Arcane Stone UI Banner_58: 7850350014406789153
+      Ornate Arcane Stone UI Banner_59: 1326984045328625054
+      Ornate Arcane Stone UI Banner_6: -5618093293451016067
+      Ornate Arcane Stone UI Banner_60: -4970066591170597240
+      Ornate Arcane Stone UI Banner_61: 4067138326917691101
+      Ornate Arcane Stone UI Banner_62: -6831388333977814249
+      Ornate Arcane Stone UI Banner_63: -2300630559919383422
+      Ornate Arcane Stone UI Banner_64: -3956037831246114622
+      Ornate Arcane Stone UI Banner_65: -8906131586690503812
+      Ornate Arcane Stone UI Banner_66: 304640452734209462
+      Ornate Arcane Stone UI Banner_67: 4654439097113631390
+      Ornate Arcane Stone UI Banner_68: -346959716474291341
+      Ornate Arcane Stone UI Banner_69: -2196593738413475787
+      Ornate Arcane Stone UI Banner_7: 7826410992233633854
+      Ornate Arcane Stone UI Banner_70: 1983755303839033853
+      Ornate Arcane Stone UI Banner_71: 2260967557800655424
+      Ornate Arcane Stone UI Banner_72: -6214024014314127129
+      Ornate Arcane Stone UI Banner_73: -948574588975022793
+      Ornate Arcane Stone UI Banner_74: -804285725530060583
+      Ornate Arcane Stone UI Banner_75: -8387600017778271753
+      Ornate Arcane Stone UI Banner_76: 6055149955003102013
+      Ornate Arcane Stone UI Banner_77: -286148395732616897
+      Ornate Arcane Stone UI Banner_78: -7150324275149141792
+      Ornate Arcane Stone UI Banner_79: -6456218045115053999
+      Ornate Arcane Stone UI Banner_8: -6767214920007692115
+      Ornate Arcane Stone UI Banner_80: 8720640306850317406
+      Ornate Arcane Stone UI Banner_81: -4951732870619883538
+      Ornate Arcane Stone UI Banner_82: -3970166695330669967
+      Ornate Arcane Stone UI Banner_83: -6175048923168637887
+      Ornate Arcane Stone UI Banner_84: 4907621802618028115
+      Ornate Arcane Stone UI Banner_85: -3514903893977128198
+      Ornate Arcane Stone UI Banner_86: 4558325091960057126
+      Ornate Arcane Stone UI Banner_87: 1401733355352966790
+      Ornate Arcane Stone UI Banner_88: -8097148608588275365
+      Ornate Arcane Stone UI Banner_89: 3210585523191788054
+      Ornate Arcane Stone UI Banner_9: -3935910317645122077
+      Ornate Arcane Stone UI Banner_90: 2234766699238523419
+      Ornate Arcane Stone UI Banner_91: -3080791676683522510
+      Ornate Arcane Stone UI Banner_92: -7777274737760566193
+      Ornate Arcane Stone UI Banner_93: 32477967378272318
+      Ornate Arcane Stone UI Banner_94: 4543692267727098686
+      Ornate Arcane Stone UI Banner_95: 8688110594351158214
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

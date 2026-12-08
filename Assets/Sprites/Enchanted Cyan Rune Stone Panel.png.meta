@@ -1,0 +1,1861 @@
+fileFormatVersion: 2
+guid: cb80af04764a4064e849cd1c85acefd9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7875667872407978452
+    second: Enchanted Cyan Rune Stone Panel_0
+  - first:
+      213: 5922727353446653613
+    second: Enchanted Cyan Rune Stone Panel_1
+  - first:
+      213: 5173800819811737739
+    second: Enchanted Cyan Rune Stone Panel_2
+  - first:
+      213: 2820089135116912839
+    second: Enchanted Cyan Rune Stone Panel_3
+  - first:
+      213: -1368080966690140923
+    second: Enchanted Cyan Rune Stone Panel_4
+  - first:
+      213: 3333702937368006983
+    second: Enchanted Cyan Rune Stone Panel_5
+  - first:
+      213: -8028558367434409483
+    second: Enchanted Cyan Rune Stone Panel_6
+  - first:
+      213: -6316446244621104883
+    second: Enchanted Cyan Rune Stone Panel_7
+  - first:
+      213: 2475033515056819981
+    second: Enchanted Cyan Rune Stone Panel_8
+  - first:
+      213: -2072917802229789726
+    second: Enchanted Cyan Rune Stone Panel_9
+  - first:
+      213: 1717451531156999687
+    second: Enchanted Cyan Rune Stone Panel_10
+  - first:
+      213: 8250354699149010587
+    second: Enchanted Cyan Rune Stone Panel_11
+  - first:
+      213: -3881266125729882346
+    second: Enchanted Cyan Rune Stone Panel_12
+  - first:
+      213: -8988082874029199558
+    second: Enchanted Cyan Rune Stone Panel_13
+  - first:
+      213: -2289021280666394834
+    second: Enchanted Cyan Rune Stone Panel_14
+  - first:
+      213: 7451874240461887298
+    second: Enchanted Cyan Rune Stone Panel_15
+  - first:
+      213: -3937035556459204466
+    second: Enchanted Cyan Rune Stone Panel_16
+  - first:
+      213: 186422208425941477
+    second: Enchanted Cyan Rune Stone Panel_17
+  - first:
+      213: 3755309432066176612
+    second: Enchanted Cyan Rune Stone Panel_18
+  - first:
+      213: -8390493126158247363
+    second: Enchanted Cyan Rune Stone Panel_19
+  - first:
+      213: 6030911052673462808
+    second: Enchanted Cyan Rune Stone Panel_20
+  - first:
+      213: -381207835851376994
+    second: Enchanted Cyan Rune Stone Panel_21
+  - first:
+      213: 3081469464881429745
+    second: Enchanted Cyan Rune Stone Panel_22
+  - first:
+      213: -6679936058869064134
+    second: Enchanted Cyan Rune Stone Panel_23
+  - first:
+      213: -6067758109467436689
+    second: Enchanted Cyan Rune Stone Panel_24
+  - first:
+      213: 1298409340818067881
+    second: Enchanted Cyan Rune Stone Panel_25
+  - first:
+      213: 318621841437550074
+    second: Enchanted Cyan Rune Stone Panel_26
+  - first:
+      213: 1885426574566205482
+    second: Enchanted Cyan Rune Stone Panel_27
+  - first:
+      213: 7417452840351300874
+    second: Enchanted Cyan Rune Stone Panel_28
+  - first:
+      213: 3656481641157769479
+    second: Enchanted Cyan Rune Stone Panel_29
+  - first:
+      213: -5913721244855578059
+    second: Enchanted Cyan Rune Stone Panel_30
+  - first:
+      213: -7439276114328661173
+    second: Enchanted Cyan Rune Stone Panel_31
+  - first:
+      213: -4403497060826686414
+    second: Enchanted Cyan Rune Stone Panel_32
+  - first:
+      213: 5913132492974521202
+    second: Enchanted Cyan Rune Stone Panel_33
+  - first:
+      213: 2630529909378385924
+    second: Enchanted Cyan Rune Stone Panel_34
+  - first:
+      213: -4896931338998989649
+    second: Enchanted Cyan Rune Stone Panel_35
+  - first:
+      213: 1331108044017384133
+    second: Enchanted Cyan Rune Stone Panel_36
+  - first:
+      213: 860114316955570855
+    second: Enchanted Cyan Rune Stone Panel_37
+  - first:
+      213: 9159111750243416132
+    second: Enchanted Cyan Rune Stone Panel_38
+  - first:
+      213: 7651704711432828867
+    second: Enchanted Cyan Rune Stone Panel_39
+  - first:
+      213: 6092096013503964311
+    second: Enchanted Cyan Rune Stone Panel_40
+  - first:
+      213: 6277483974931744204
+    second: Enchanted Cyan Rune Stone Panel_41
+  - first:
+      213: -725954487021274618
+    second: Enchanted Cyan Rune Stone Panel_42
+  - first:
+      213: -2740844741521119195
+    second: Enchanted Cyan Rune Stone Panel_43
+  - first:
+      213: -6906800821760740053
+    second: Enchanted Cyan Rune Stone Panel_44
+  - first:
+      213: 2499466391723468263
+    second: Enchanted Cyan Rune Stone Panel_45
+  - first:
+      213: -5433635156617156232
+    second: Enchanted Cyan Rune Stone Panel_46
+  - first:
+      213: -8068724355260326729
+    second: Enchanted Cyan Rune Stone Panel_47
+  - first:
+      213: 2447363930634701799
+    second: Enchanted Cyan Rune Stone Panel_48
+  - first:
+      213: 7311664986489556377
+    second: Enchanted Cyan Rune Stone Panel_49
+  - first:
+      213: 3196416557830087743
+    second: Enchanted Cyan Rune Stone Panel_50
+  - first:
+      213: -7398999448290797249
+    second: Enchanted Cyan Rune Stone Panel_51
+  - first:
+      213: -3640920762641143418
+    second: Enchanted Cyan Rune Stone Panel_52
+  - first:
+      213: -1505735759451596896
+    second: Enchanted Cyan Rune Stone Panel_53
+  - first:
+      213: 7341330207271103603
+    second: Enchanted Cyan Rune Stone Panel_54
+  - first:
+      213: -4758134641635958219
+    second: Enchanted Cyan Rune Stone Panel_55
+  - first:
+      213: 1458505270271552155
+    second: Enchanted Cyan Rune Stone Panel_56
+  - first:
+      213: -6147567304228325271
+    second: Enchanted Cyan Rune Stone Panel_57
+  - first:
+      213: -7420974305089816557
+    second: Enchanted Cyan Rune Stone Panel_58
+  - first:
+      213: 2706703981394378189
+    second: Enchanted Cyan Rune Stone Panel_59
+  - first:
+      213: 3151340522255124081
+    second: Enchanted Cyan Rune Stone Panel_60
+  - first:
+      213: 4924960224688615264
+    second: Enchanted Cyan Rune Stone Panel_61
+  - first:
+      213: 4935010692023558953
+    second: Enchanted Cyan Rune Stone Panel_62
+  - first:
+      213: 4726497170546249065
+    second: Enchanted Cyan Rune Stone Panel_63
+  - first:
+      213: -2043013243649499642
+    second: Enchanted Cyan Rune Stone Panel_64
+  - first:
+      213: 4710337674268568234
+    second: Enchanted Cyan Rune Stone Panel_65
+  - first:
+      213: 4308152469434895213
+    second: Enchanted Cyan Rune Stone Panel_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 440
+        width: 178
+        height: 357
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e7a201cc104b290800000000000000
+      internalID: -7875667872407978452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 1655
+        height: 864
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae5da3e521c13250800000000000000
+      internalID: 5922727353446653613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_2
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 792
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80e0830f680dc740800000000000000
+      internalID: 5173800819811737739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_3
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 742
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8059d7028f22720800000000000000
+      internalID: 2820089135116912839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_4
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 376
+        width: 57
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d0674fb99930de0800000000000000
+      internalID: -1368080966690140923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_5
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 386
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7411f78a821b34e20800000000000000
+      internalID: 3333702937368006983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 65
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f9f492b3b4d49090800000000000000
+      internalID: -8028558367434409483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_7
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 302
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0942824b997758a0800000000000000
+      internalID: -6316446244621104883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_8
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 181
+        width: 57
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0fe5206ed5195220800000000000000
+      internalID: 2475033515056819981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_9
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 223
+        width: 42
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb828ddd348b33e0800000000000000
+      internalID: -2072917802229789726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_10
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 189
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e4091711d95d710800000000000000
+      internalID: 1717451531156999687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_11
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 183
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9660c9f2e52f7270800000000000000
+      internalID: 8250354699149010587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_12
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 149
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f1d11c509f22ac0800000000000000
+      internalID: -3881266125729882346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_13
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 159
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fa7b93f3ae34380800000000000000
+      internalID: -8988082874029199558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_14
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 138
+        width: 58
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fd192e543cb30e0800000000000000
+      internalID: -2289021280666394834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_15
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 162
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2475d95d3206a6760800000000000000
+      internalID: 7451874240461887298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_16
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 127
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80ba2d4507dc59c0800000000000000
+      internalID: -3937035556459204466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_17
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 131
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9d877c20e469200800000000000000
+      internalID: 186422208425941477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_18
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 141
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4667aff280a8d1430800000000000000
+      internalID: 3755309432066176612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_19
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 143
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a1bfcd4fafe8b80800000000000000
+      internalID: -8390493126158247363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_20
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 142
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812349636a912b350800000000000000
+      internalID: 6030911052673462808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_21
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 130
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96bb763e7da5baf0800000000000000
+      internalID: -381207835851376994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_22
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 109
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc7878e62493ca20800000000000000
+      internalID: 3081469464881429745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_23
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 127
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e59c8db891c43a0800000000000000
+      internalID: -6679936058869064134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_24
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 127
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f699236d52efacba0800000000000000
+      internalID: -6067758109467436689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_25
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 133
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1928c8a60e40210800000000000000
+      internalID: 1298409340818067881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_26
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 127
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5e09c60e8fb6400800000000000000
+      internalID: 318621841437550074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_27
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 131
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a28a91bea716a2a10800000000000000
+      internalID: 1885426574566205482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_28
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 127
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0df9571f0610f660800000000000000
+      internalID: 7417452840351300874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_29
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 127
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70932f40eae6eb230800000000000000
+      internalID: 3656481641157769479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_30
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 113
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532d3bb2cdd3eeda0800000000000000
+      internalID: -5913721244855578059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_31
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 117
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43546bf9c162c890800000000000000
+      internalID: -7439276114328661173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_32
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 103
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23cd2fff0c2a3e2c0800000000000000
+      internalID: -4403497060826686414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_33
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 117
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bf0995caaaf0250800000000000000
+      internalID: 5913132492974521202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_34
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 115
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4080a83f305818420800000000000000
+      internalID: 2630529909378385924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_35
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 111
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: facbc7964ea9a0cb0800000000000000
+      internalID: -4896931338998989649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_36
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 107
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca3259a6bb097210800000000000000
+      internalID: 1331108044017384133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_37
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 113
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a25d580a6dbfeb00800000000000000
+      internalID: 860114316955570855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_38
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 116
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4487d5b1c93bb1f70800000000000000
+      internalID: 9159111750243416132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_39
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 116
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c7f22305e0503a60800000000000000
+      internalID: 7651704711432828867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_40
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 77
+        width: 38
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7942a760c097b8450800000000000000
+      internalID: 6092096013503964311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_41
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 111
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc583096a6a1e1750800000000000000
+      internalID: 6277483974931744204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_42
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 111
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60afef58d34ece5f0800000000000000
+      internalID: -725954487021274618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_43
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 90
+        width: 46
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528e22daa3096f9d0800000000000000
+      internalID: -2740844741521119195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_44
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 95
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2533941f3d1620a0800000000000000
+      internalID: -6906800821760740053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_45
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 80
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e564b6c073efa220800000000000000
+      internalID: 2499466391723468263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_46
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 97
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879a2ca1d99d794b0800000000000000
+      internalID: -5433635156617156232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_47
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 103
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc5a26e2f1260090800000000000000
+      internalID: -8068724355260326729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_48
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 97
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ebc5993788c6f120800000000000000
+      internalID: 2447363930634701799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_49
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 79
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d0f5cf090487560800000000000000
+      internalID: 7311664986489556377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_50
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 81
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34a3ab8ce3fb5c20800000000000000
+      internalID: 3196416557830087743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_51
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 79
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39d05f0439715990800000000000000
+      internalID: -7398999448290797249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_52
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 90
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6892e675bd9d87dc0800000000000000
+      internalID: -3640920762641143418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_53
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 90
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7d844fd4d8a1be0800000000000000
+      internalID: -1505735759451596896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_54
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 82
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c2d3f6de4a1e560800000000000000
+      internalID: 7341330207271103603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_55
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 85
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532eecbc0c5b7fdb0800000000000000
+      internalID: -4758134641635958219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_56
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 80
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a2299d0d6ad3410800000000000000
+      internalID: 1458505270271552155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_57
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 78
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9683aa6ab147faaa0800000000000000
+      internalID: -6147567304228325271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_58
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 73
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318f1d10037630990800000000000000
+      internalID: -7420974305089816557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_59
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 65
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcdb52b2ee4209520800000000000000
+      internalID: 2706703981394378189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_60
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 56
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1768f4b228fcbbb20800000000000000
+      internalID: 3151340522255124081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_61
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 51
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f2e751b39f85440800000000000000
+      internalID: 4924960224688615264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_62
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 51
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923a1dcd31eac7440800000000000000
+      internalID: 4935010692023558953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_63
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 53
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d4c427224e79140800000000000000
+      internalID: 4726497170546249065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_64
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e5adc7742c5a3e0800000000000000
+      internalID: -2043013243649499642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_65
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 54
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaaeae6882b7e5140800000000000000
+      internalID: 4710337674268568234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enchanted Cyan Rune Stone Panel_66
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 23
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b83ea68d1a9cb30800000000000000
+      internalID: 4308152469434895213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Enchanted Cyan Rune Stone Panel_0: -7875667872407978452
+      Enchanted Cyan Rune Stone Panel_1: 5922727353446653613
+      Enchanted Cyan Rune Stone Panel_10: 1717451531156999687
+      Enchanted Cyan Rune Stone Panel_11: 8250354699149010587
+      Enchanted Cyan Rune Stone Panel_12: -3881266125729882346
+      Enchanted Cyan Rune Stone Panel_13: -8988082874029199558
+      Enchanted Cyan Rune Stone Panel_14: -2289021280666394834
+      Enchanted Cyan Rune Stone Panel_15: 7451874240461887298
+      Enchanted Cyan Rune Stone Panel_16: -3937035556459204466
+      Enchanted Cyan Rune Stone Panel_17: 186422208425941477
+      Enchanted Cyan Rune Stone Panel_18: 3755309432066176612
+      Enchanted Cyan Rune Stone Panel_19: -8390493126158247363
+      Enchanted Cyan Rune Stone Panel_2: 5173800819811737739
+      Enchanted Cyan Rune Stone Panel_20: 6030911052673462808
+      Enchanted Cyan Rune Stone Panel_21: -381207835851376994
+      Enchanted Cyan Rune Stone Panel_22: 3081469464881429745
+      Enchanted Cyan Rune Stone Panel_23: -6679936058869064134
+      Enchanted Cyan Rune Stone Panel_24: -6067758109467436689
+      Enchanted Cyan Rune Stone Panel_25: 1298409340818067881
+      Enchanted Cyan Rune Stone Panel_26: 318621841437550074
+      Enchanted Cyan Rune Stone Panel_27: 1885426574566205482
+      Enchanted Cyan Rune Stone Panel_28: 7417452840351300874
+      Enchanted Cyan Rune Stone Panel_29: 3656481641157769479
+      Enchanted Cyan Rune Stone Panel_3: 2820089135116912839
+      Enchanted Cyan Rune Stone Panel_30: -5913721244855578059
+      Enchanted Cyan Rune Stone Panel_31: -7439276114328661173
+      Enchanted Cyan Rune Stone Panel_32: -4403497060826686414
+      Enchanted Cyan Rune Stone Panel_33: 5913132492974521202
+      Enchanted Cyan Rune Stone Panel_34: 2630529909378385924
+      Enchanted Cyan Rune Stone Panel_35: -4896931338998989649
+      Enchanted Cyan Rune Stone Panel_36: 1331108044017384133
+      Enchanted Cyan Rune Stone Panel_37: 860114316955570855
+      Enchanted Cyan Rune Stone Panel_38: 9159111750243416132
+      Enchanted Cyan Rune Stone Panel_39: 7651704711432828867
+      Enchanted Cyan Rune Stone Panel_4: -1368080966690140923
+      Enchanted Cyan Rune Stone Panel_40: 6092096013503964311
+      Enchanted Cyan Rune Stone Panel_41: 6277483974931744204
+      Enchanted Cyan Rune Stone Panel_42: -725954487021274618
+      Enchanted Cyan Rune Stone Panel_43: -2740844741521119195
+      Enchanted Cyan Rune Stone Panel_44: -6906800821760740053
+      Enchanted Cyan Rune Stone Panel_45: 2499466391723468263
+      Enchanted Cyan Rune Stone Panel_46: -5433635156617156232
+      Enchanted Cyan Rune Stone Panel_47: -8068724355260326729
+      Enchanted Cyan Rune Stone Panel_48: 2447363930634701799
+      Enchanted Cyan Rune Stone Panel_49: 7311664986489556377
+      Enchanted Cyan Rune Stone Panel_5: 3333702937368006983
+      Enchanted Cyan Rune Stone Panel_50: 3196416557830087743
+      Enchanted Cyan Rune Stone Panel_51: -7398999448290797249
+      Enchanted Cyan Rune Stone Panel_52: -3640920762641143418
+      Enchanted Cyan Rune Stone Panel_53: -1505735759451596896
+      Enchanted Cyan Rune Stone Panel_54: 7341330207271103603
+      Enchanted Cyan Rune Stone Panel_55: -4758134641635958219
+      Enchanted Cyan Rune Stone Panel_56: 1458505270271552155
+      Enchanted Cyan Rune Stone Panel_57: -6147567304228325271
+      Enchanted Cyan Rune Stone Panel_58: -7420974305089816557
+      Enchanted Cyan Rune Stone Panel_59: 2706703981394378189
+      Enchanted Cyan Rune Stone Panel_6: -8028558367434409483
+      Enchanted Cyan Rune Stone Panel_60: 3151340522255124081
+      Enchanted Cyan Rune Stone Panel_61: 4924960224688615264
+      Enchanted Cyan Rune Stone Panel_62: 4935010692023558953
+      Enchanted Cyan Rune Stone Panel_63: 4726497170546249065
+      Enchanted Cyan Rune Stone Panel_64: -2043013243649499642
+      Enchanted Cyan Rune Stone Panel_65: 4710337674268568234
+      Enchanted Cyan Rune Stone Panel_66: 4308152469434895213
+      Enchanted Cyan Rune Stone Panel_7: -6316446244621104883
+      Enchanted Cyan Rune Stone Panel_8: 2475033515056819981
+      Enchanted Cyan Rune Stone Panel_9: -2072917802229789726
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
