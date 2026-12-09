@@ -55,5 +55,16 @@ namespace ManaChess.Domain
             king = null;
             return false;
         }
+
+        public static List<Move> GetAllLegalMoves(BoardState board, Team team)
+        {
+            List<Move> legalMoves = new List<Move>();
+            foreach (PieceState piece in board.GetPieces(team))
+            {
+                legalMoves.AddRange(GetLegalMoves(board, piece));
+            }
+
+            return legalMoves;
+        }
     }
 }

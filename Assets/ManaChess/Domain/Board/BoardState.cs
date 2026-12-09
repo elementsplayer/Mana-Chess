@@ -8,7 +8,6 @@ namespace ManaChess.Domain
     /// The 8x8 board and its pieces. Accepts any position; the opening is placed by StandardSetup.
     /// 8x8 棋盘及其上的棋子。可接受任意局面，开局由 StandardSetup 摆放。
     /// </summary>
- 
     public sealed class BoardState
     {
         public const int Size = 8;
@@ -19,14 +18,14 @@ namespace ManaChess.Domain
         private int nextId = FirstPieceId;
 
         public Position? EnPassantTarget { get; set; }
-        
+
         public static bool IsInside(Position position)
         {
             return position.Row >= 0 && position.Row <= Size - 1
                                      && position.Col >= 0 && position.Col <= Size - 1;
         }
 
-        public PieceState AddPiece(PieceType type, Team team, Position at)
+        public PieceState AddPiece(PieceType type, Team team, Position at, bool hasMoved = false)
         {
             if (!IsInside(at))
             {
@@ -39,7 +38,7 @@ namespace ManaChess.Domain
             }
 
             var pieceId = new PieceId(nextId++);
-            var state = new PieceState(pieceId, type, team, at, false);
+            var state = new PieceState(pieceId, type, team, at, hasMoved);
             squares[at.Row, at.Col] = state;
             piecesById.Add(pieceId, state);
             return state;
@@ -123,7 +122,7 @@ namespace ManaChess.Domain
             {
                 throw new InvalidOperationException($"{piece.Id} is not on this board");
             }
-            
+
             ClearPosition(piece);
             piecesById.Remove(piece.Id);
         }
@@ -135,8 +134,8 @@ namespace ManaChess.Domain
 
         private bool IsOnThisBoard(PieceState piece)
         {
-            return piecesById.TryGetValue(piece.Id, out PieceState stored) 
-                    && ReferenceEquals(piece, stored);
+            return piecesById.TryGetValue(piece.Id, out PieceState stored)
+                   && ReferenceEquals(piece, stored);
         }
 
         public BoardState Clone()
@@ -148,10 +147,9 @@ namespace ManaChess.Domain
                 clone.squares[copy.Position.Row, copy.Position.Col] = copy;
                 clone.piecesById.Add(copy.Id, copy);
             }
+
             clone.nextId = nextId;
             clone.EnPassantTarget = EnPassantTarget;
-            
-
             return clone;
         }
     }

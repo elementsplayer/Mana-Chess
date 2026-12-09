@@ -21,7 +21,7 @@ namespace ManaChess.Tests.EditMode
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E8);
 
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, rook);
-            
+
             Assert.IsFalse(HasMoveTo(moves, Squares.D2));
             Move toE8 = GetMoveTo(moves, Squares.E8);
             Assert.AreEqual(MoveKind.Capture, toE8.Kind);
@@ -34,9 +34,9 @@ namespace ManaChess.Tests.EditMode
             var board = new BoardState();
             PieceState king = board.AddPiece(PieceType.King, Team.White, Squares.E1);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.D8);
-            
+
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, king);
-            
+
             Assert.IsFalse(HasMoveTo(moves, Squares.D1));
             Assert.IsFalse(HasMoveTo(moves, Squares.D2));
             Assert.IsTrue(HasMoveTo(moves, Squares.E2));
@@ -49,9 +49,9 @@ namespace ManaChess.Tests.EditMode
             board.AddPiece(PieceType.King, Team.White, Squares.E1);
             PieceState whiteRook = board.AddPiece(PieceType.Rook, Team.White, Squares.A3);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E8);
-            
+
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, whiteRook);
-            
+
             Assert.AreEqual(1, moves.Count);
             Assert.IsTrue(HasMoveTo(moves, Squares.E3));
         }
@@ -63,9 +63,9 @@ namespace ManaChess.Tests.EditMode
             board.AddPiece(PieceType.King, Team.White, Squares.E1);
             PieceState bishop = board.AddPiece(PieceType.Bishop, Team.White, Squares.B2);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E5);
-            
+
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, bishop);
-            
+
             Move toE5 = GetMoveTo(moves, Squares.E5);
             Assert.AreEqual(MoveKind.Capture, toE5.Kind);
         }
@@ -77,9 +77,9 @@ namespace ManaChess.Tests.EditMode
             PieceState king = board.AddPiece(PieceType.King, Team.White, Squares.E1);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E2);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E8);
-            
+
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, king);
-            
+
             Assert.IsFalse(HasMoveTo(moves, Squares.E2));
         }
 
@@ -92,9 +92,9 @@ namespace ManaChess.Tests.EditMode
             board.AddPiece(PieceType.Pawn, Team.Black, Squares.E5);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.H5);
             board.EnPassantTarget = Squares.E6;
-            
+
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, pawn);
-            
+
             Assert.IsFalse(HasMoveTo(moves, Squares.E6));
         }
 
@@ -103,9 +103,9 @@ namespace ManaChess.Tests.EditMode
         {
             var board = new BoardState();
             PieceState rook = board.AddPiece(PieceType.Rook, Team.White, Squares.A1);
-            
+
             List<Move> moves = LegalMoveFilter.GetLegalMoves(board, rook);
-            
+
             Assert.AreEqual(14, moves.Count);
         }
 
@@ -118,7 +118,7 @@ namespace ManaChess.Tests.EditMode
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E8);
 
             LegalMoveFilter.GetLegalMoves(board, rook);
-            
+
             Assert.IsTrue(board.TryGetPieceAt(Squares.E2, out PieceState pieceAtE2));
             Assert.AreSame(rook, pieceAtE2);
             Assert.IsFalse(board.TryGetPieceAt(Squares.E3, out _));
@@ -130,7 +130,7 @@ namespace ManaChess.Tests.EditMode
             var board = new BoardState();
             board.AddPiece(PieceType.King, Team.White, Squares.E1);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.E8);
-            
+
             Assert.IsTrue(LegalMoveFilter.IsInCheck(board, Team.White));
         }
 
@@ -140,8 +140,17 @@ namespace ManaChess.Tests.EditMode
             var board = new BoardState();
             board.AddPiece(PieceType.King, Team.White, Squares.E1);
             board.AddPiece(PieceType.Rook, Team.Black, Squares.D8);
-            
+
             Assert.IsFalse(LegalMoveFilter.IsInCheck(board, Team.White));
+        }
+
+        [Test]
+        public void GetAllLegalMoves_Opening_Twenty()
+        {
+            BoardState board = StandardSetup.Create();
+            List<Move> moves = LegalMoveFilter.GetAllLegalMoves(board, Team.White);
+
+            Assert.AreEqual(20, moves.Count);
         }
     }
 }
