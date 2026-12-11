@@ -41,18 +41,18 @@ public class SettingsUI : MonoBehaviour
         sfxVolSlider.onValueChanged.AddListener(SetSfxVolume);
         muteToggle.onValueChanged.AddListener(SetMuted);
 
-        returnBtn.onClick.AddListener(ReturnToMainMenu);
-        resetBtn.onClick.AddListener(ResetToDefaults);
         displayModeDropdown.onValueChanged.AddListener(SetDisplayMode);
         resolutionDropdown.onValueChanged.AddListener(ApplyResolutions);
         maxFrameRateSlider.onValueChanged.AddListener(OnMaxFpsSliderChanged);
-
         vsyncToggle.onValueChanged.AddListener((value) => {
             isVsyncEnabled = value;
             data.isVsyncEnabled = value;
             maxFrameRateSlider.interactable = !value;
-            OnMaxFpsSliderChanged(masterVolSlider.value);
+            OnMaxFpsSliderChanged(maxFrameRateSlider.value);
         });
+
+        returnBtn.onClick.AddListener(ReturnToMainMenu);
+        resetBtn.onClick.AddListener(ResetToDefaults);
     }
 
     public void TransitionToSettingsUI()
@@ -73,6 +73,7 @@ public class SettingsUI : MonoBehaviour
     void LoadData()
     {
         data = playerDataManager.GetData();
+
         SetMasterVolume(data.masterVolume);
         SetMusicVolume(data.musicVolume);
         SetSfxVolume(data.sfxVolume);
@@ -82,6 +83,7 @@ public class SettingsUI : MonoBehaviour
         displayModeDropdown.value = data.displayModeIndex;
         GenerateResolutions();
         vsyncToggle.isOn = data.isVsyncEnabled;
+        maxFrameRateSlider.interactable = !data.isVsyncEnabled;
         OnMaxFpsSliderChanged(data.maxFrameRate);
     }
 
