@@ -3,7 +3,9 @@
     "rootNamespace": "ManaChess.Infrastructure",
     "references": [
         "GUID:69d8617d74230df42ae6c515ff7685da",
-        "GUID:9769d709a9d110f43b7dcead9be7d976"
+        "GUID:9769d709a9d110f43b7dcead9be7d976",
+        "GUID:1491147abca9d7d4bb7105af628b223e",
+        "GUID:e0cd26848372d4e5c891c569017e11f1"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
