@@ -1,0 +1,177 @@
+using System;
+using System.Threading.Tasks;
+using TMPro;
+using Unity.Netcode;
+using Unity.Services.Multiplayer;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class JoinRoomUI : MonoBehaviour
+{
+    [SerializeField] GameObject mainMenuWrapper;
+    [SerializeField] GameObject multiplayerWrapper;
+    [SerializeField] CreateRoomUI createRoomUI;
+    [SerializeField] GameObject playerListPanel;
+    [SerializeField] ToastManager toastManager;
+
+    [SerializeField] TMP_InputField roomCodeField;
+    [SerializeField] Button joinRoomByCodeBtn;
+    [SerializeField] GameObject availableRoomsContainer;
+    [SerializeField] Button refreshBtn;
+    [SerializeField] Button joinRoomPanelReturnBtn;
+    [SerializeField] GameObject roomContainerPrefab;
+    [SerializeField] Button startGameBtn;
+    [SerializeField] Button quitRoomBtn;
+    [SerializeField] Button playerListPanelReturnBtn;
+    [SerializeField] TMP_Text playerNameText;
+
+    string joinCode;
+    ISession session;
+    JoinSessionOptions joinOptions = new JoinSessionOptions();
+    string roomEmptyText = "Room is not created.";
+
+    //--- General Functions ---
+    void Start()
+    {
+        joinRoomByCodeBtn.onClick.AddListener(JoinRoomByCode);
+        refreshBtn.onClick.AddListener(UpdateRoomList);
+        joinRoomPanelReturnBtn.onClick.AddListener(ReturnToMainMenu);
+        playerListPanelReturnBtn.onClick.AddListener(ReturnToMainMenu);
+        quitRoomBtn.onClick.AddListener(ReturnToJoinRoom);
+        roomCodeField.onEndEdit.AddListener((value) =>
+        {
+            joinCode = value;
+        });
+
+        joinOptions = new JoinSessionOptions
+        {
+          PlayerProperties = mainMenuWrapper.GetComponent<MainMenuManager>().PlayerPropertyHelper()  
+        };
+
+        UpdateRoomList();
+    }
+
+    public void TransitionToJoinRoom()
+    {
+        multiplayerWrapper.SetActive(true);
+        gameObject.SetActive(true);
+        mainMenuWrapper.SetActive(false);
+    }
+
+    async void ReturnToMainMenu()
+    {
+        await QuitSession();
+
+        if (NetworkManager.Singleton != null)
+        {
+            NetworkManager.Singleton.Shutdown();
+        }
+
+        gameObject.SetActive(false);
+        multiplayerWrapper.SetActive(false);
+        mainMenuWrapper.SetActive(true);
+    }
+
+    async void ReturnToJoinRoom()
+    {
+        await QuitSession();
+
+        gameObject.SetActive(true);
+    }
+
+    async Task QuitSession()
+    {
+        if (session != null)
+        {
+            await session.LeaveAsync();
+            session = null;
+            toastManager.ShowToast("Success", "Left the room.");
+        }
+
+        playerListPanel.SetActive(false);
+        startGameBtn.gameObject.SetActive(true);
+        quitRoomBtn.gameObject.SetActive(false);
+        playerNameText.text = roomEmptyText;
+    }
+
+    //--- Join Room Functions ---
+    async void JoinRoomByCode()
+    {
+        try
+        {
+            session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode, joinOptions);
+            toastManager.ShowToast("Success", $"Joined room {session.Name}");
+            OnJoinRoom();       
+        }
+        catch (Exception)
+        {
+            toastManager.ShowToast("Error", "Room not found.");
+            roomCodeField.text = string.Empty;
+        }
+    }
+
+    async void JoinRoomByBrowsing(string id)
+    {
+        try
+        {
+            session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);    
+            toastManager.ShowToast("Success", $"Joined room {session.Name}");
+            OnJoinRoom();      
+        }
+        catch (Exception)
+        {
+            toastManager.ShowToast("Error", "Room not found.");
+        }
+    }
+
+    async void UpdateRoomList()
+    {
+        foreach (Transform child in availableRoomsContainer.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        var queryOptions = new QuerySessionsOptions
+        {
+          Count = 10  
+        };
+        var results = await MultiplayerService.Instance.QuerySessionsAsync(queryOptions);
+
+        if (results.Sessions.Count == 0)
+        {
+            toastManager.ShowToast("Warning", "No public room available.");
+            return;
+        }
+
+        foreach (var session in results.Sessions)
+        {
+            GameObject roomContainer = Instantiate(roomContainerPrefab, availableRoomsContainer.transform);
+
+            Transform roonName = roomContainer.transform.GetChild(0);
+            roonName.GetComponent<TextMeshProUGUI>().text = session.Name;
+
+            Transform joinRoom = roomContainer.transform.GetChild(2);
+            Button joinRoomBtn = joinRoom.GetComponent<Button>();
+            joinRoomBtn.onClick.AddListener(() => JoinRoomByBrowsing(session.Id));
+        }
+    }
+
+    void OnJoinRoom()
+    {
+        gameObject.SetActive(false);
+        playerListPanel.SetActive(true);
+        startGameBtn.gameObject.SetActive(false);
+        quitRoomBtn.gameObject.SetActive(true);
+
+        createRoomUI.UpdatePlayerList(session);
+        session.RemovedFromSession += HandleRemovedFromSession;
+    }
+
+    void HandleRemovedFromSession()
+    {
+        Debug.Log("You were removed from the room by the host.");
+        // Pop out screen
+        session = null;
+        ReturnToJoinRoom();
+    }
+}
