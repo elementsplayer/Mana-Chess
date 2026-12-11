@@ -20,19 +20,22 @@ namespace ManaChess.Sandbox
         };
 
         [SerializeField] private Image background;
-        [SerializeField] private Button button;
         [SerializeField] private TMP_Text label;
+        [SerializeField] private PressGesture gesture;
         
         private Color baseColor;
 
         public Position Position { get; private set; }
 
-        public void Setup(Position position, Color squareColor, Action<Position> onClicked)
+        public void Setup(Position position, Color squareColor, Action<Position> onClicked, 
+            Action<Position> onLongPressStart, Action onLongPressEnd)
         {
             Position = position;
             baseColor = squareColor;
             background.color = baseColor;
-            button.onClick.AddListener(() => onClicked(Position));
+            gesture.Clicked += () => onClicked(Position);
+            gesture.LongPressStarted += () => onLongPressStart(Position);
+            gesture.LongPressEnded += onLongPressEnd;
             Clear();
         }
 

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4401959837448700302}
   - component: {fileID: 693905537592214210}
   - component: {fileID: 8789236780814691336}
+  - component: {fileID: 8386987375286924129}
   m_Layer: 5
   m_Name: Square
   m_TagString: Untagged
@@ -135,8 +136,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Manachess.SandBox.Eric::ManaChess.Sandbox.SquareView
   background: {fileID: 4401959837448700302}
-  button: {fileID: 693905537592214210}
   label: {fileID: 6828233452497795585}
+  gesture: {fileID: 8386987375286924129}
+--- !u!114 &8386987375286924129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565981251639071596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed7e81827ad041afa51a93e7a454683b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Manachess.SandBox.Eric::ManaChess.Sandbox.PressGesture
+  longPressSeconds: 0.3
 --- !u!1 &7465796066114290068
 GameObject:
   m_ObjectHideFlags: 0

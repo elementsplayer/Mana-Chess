@@ -13,6 +13,8 @@ namespace ManaChess.Domain
         private const int BlackStartRow = 6;
         private const int WhitePromotionRow = BoardState.Size - 1;
         private const int BlackPromotionRow = 0;
+        private const int WhiteEnPassantRow = 4;
+        private const int BlackEnPassantRow = 3;
         
         private static readonly PieceType[] PromotionChoices =
         {
@@ -90,9 +92,19 @@ namespace ManaChess.Domain
                 moves.Add(new Move(from, to, kind, choice));
             }
         }
+
+        private static int EnPassantRowOf(Team team)
+        {
+            return team == Team.White ? WhiteEnPassantRow : BlackEnPassantRow;
+        }
         
         private static void AddEnPassantIfAvailable(List<Move> moves, Position from, Position target, Team team, BoardState board)
         {
+            if (from.Row != EnPassantRowOf(team))
+            {
+                return;
+            }
+            
             if (board.EnPassantTarget != target)
             {
                 return;

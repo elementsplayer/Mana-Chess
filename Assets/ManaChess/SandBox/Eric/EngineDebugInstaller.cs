@@ -36,7 +36,7 @@ namespace ManaChess.Sandbox
             executor = new CommandExecutor(board, turn, eventBus);
             status = new GameStatus(board);
 
-            view.Initialize(new BoardQuery(board), new MoveQuery(board), OnMoveChosen);
+            view.Initialize(new BoardQuery(board), new MoveQuery(board), turn, OnMoveChosen);
             if (!string.IsNullOrEmpty(expectation))
             {
                 view.ShowMessage(expectation);

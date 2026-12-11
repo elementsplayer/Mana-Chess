@@ -309,5 +309,20 @@ namespace ManaChess.Tests.EditMode
 
             Assert.IsFalse(HasMoveTo(moves, Squares.D6));
         }
+        
+        [Test]
+        public void Pawn_EnPassantTargetOnWrongRank_NoEnPassant()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.D7);
+            board.AddPiece(PieceType.Pawn, Team.Black, Squares.E7);
+            board.EnPassantTarget = Squares.E8;
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.D7, Team.White);
+            
+            Assert.IsFalse(HasMoveTo(moves, Squares.E8));
+            Assert.AreEqual(4, moves.Count);
+        }
     }
 }

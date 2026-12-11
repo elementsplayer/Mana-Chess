@@ -25,14 +25,17 @@ namespace ManaChess.Sandbox
         private readonly SquareView[,] squares = new SquareView[BoardSize, BoardSize];
         private IBoardQuery boardQuery;
         private IMoveQuery moveQuery;
+        private ITurnQuery turnQuery;
         private Action<Move> onMoveChosen;
         private IReadOnlyList<Move> selectedMoves = Array.Empty<Move>();
+        private string statusMessage =  string.Empty;
         
-        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, Action<Move> onMoveChosen)
+        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery, Action<Move> onMoveChosen)
         {
             this.boardQuery = boardQuery;
             this.moveQuery = moveQuery;
             this.onMoveChosen = onMoveChosen;
+            this.turnQuery = turnQuery;
             BuildSquares();
             Redraw();
         }
@@ -62,7 +65,8 @@ namespace ManaChess.Sandbox
                 {
                     SquareView square = Instantiate(squarePrefab, grid);
                     Color color = (row + col) % 2 == 0 ? darkColor : lightColor;
-                    square.Setup(new Position(row, col), color, OnSquareClicked);
+                    square.Setup(new Position(row, col), color, 
+                        OnSquareClicked, OnSquareLongPressStart, OnSquareLongPressEnd);
                     squares[row, col] = square;
                 }
             }
@@ -76,17 +80,34 @@ namespace ManaChess.Sandbox
                 return;
             }
             
+            infoLabel.text = statusMessage;
             ClearHighlights();
             selectedMoves = new List<Move>();
             if (!boardQuery.TryGetPieceAt(position, out PieceInfo piece))
             {
-                infoLabel.text = $"{position} empty";
+                return;
             } 
-            else
+            if (piece.Team != turnQuery.CurrentTeam)
             {
-                infoLabel.text = piece.ToString();
-                ShowMoves(piece.Id);
+                infoLabel.text = $"{statusMessage}  (not your turn)";
+                return;
             }
+            ShowMoves(piece.Id);
+        }
+        
+        private void OnSquareLongPressStart(Position position)
+        {
+            if (!boardQuery.TryGetPieceAt(position, out PieceInfo piece))
+            {
+                infoLabel.text = $"{position} empty";
+                return;
+            }
+            infoLabel.text = piece.ToString();
+        }
+
+        private void OnSquareLongPressEnd()
+        {
+            infoLabel.text = statusMessage;
         }
         
         //
@@ -115,6 +136,7 @@ namespace ManaChess.Sandbox
         
         public void ShowMessage(string message)
         {
+            statusMessage = message;
             infoLabel.text = message;
         }
         
