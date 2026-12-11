@@ -29,6 +29,7 @@ public class CreateRoomUI : MonoBehaviour
     string roomEmptyText = "Room is not created.";
     bool isSecondPlayerJoined = false;
     string secondPlayerId;
+    string playerRemovedId;
 
     void Start()
     {
@@ -154,11 +155,11 @@ public class CreateRoomUI : MonoBehaviour
 
         kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
         startGameBtn.interactable = isSecondPlayerJoined;
-
     }
 
     async void RemovePlayer()
     {
+        playerRemovedId = secondPlayerId;
         await session.AsHost().RemovePlayerAsync(secondPlayerId);
         toastManager.ShowToast("Success", "Removed player from room.");
         UpdatePlayerList(session);
@@ -176,10 +177,15 @@ public class CreateRoomUI : MonoBehaviour
 
     void HandlePlayerLeft(string playerId)
     {
+        if (playerRemovedId != secondPlayerId)
+        {
+            toastManager.ShowToast("Warning", "Player has left the room.");            
+        }
+
         secondPlayerId = string.Empty;
         isSecondPlayerJoined = false;
-        UpdatePlayerList(session);
+        playerRemovedId = string.Empty;
 
-        toastManager.ShowToast("Warning", "Player has left the room.");
+        UpdatePlayerList(session);  
     }
 }

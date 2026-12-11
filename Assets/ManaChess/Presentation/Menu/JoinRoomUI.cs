@@ -169,8 +169,7 @@ public class JoinRoomUI : MonoBehaviour
 
     void HandleRemovedFromSession()
     {
-        Debug.Log("You were removed from the room by the host.");
-        // Pop out screen
+        toastManager.ShowToast("Warning", "You were removed from the room by the host.");
         session = null;
         ReturnToJoinRoom();
     }
