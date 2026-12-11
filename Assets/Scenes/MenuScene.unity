@@ -6311,6 +6311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9551fb2f2ecf2d4a80a1b0cdaa6413e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateRoomUI
+  toastManager: {fileID: 1793370293}
   mainMenuWrapper: {fileID: 537283644}
   multiplayerWrapper: {fileID: 96761790}
   playerListPanel: {fileID: 466509614}
@@ -9729,6 +9730,7 @@ MonoBehaviour:
   multiplayerWrapper: {fileID: 96761790}
   createRoomUI: {fileID: 643781121}
   playerListPanel: {fileID: 466509614}
+  toastManager: {fileID: 1793370293}
   roomCodeField: {fileID: 655546795}
   joinRoomByCodeBtn: {fileID: 1082778036}
   availableRoomsContainer: {fileID: 1187035851}
@@ -12062,6 +12064,7 @@ MonoBehaviour:
   mainMenuWrapper: {fileID: 537283644}
   playerDataManager: {fileID: 1864649990}
   gameAudioMixer: {fileID: 24100000, guid: 3998593319309c2409cf999922c245c8, type: 2}
+  toastManager: {fileID: 1793370293}
   returnBtn: {fileID: 227281335}
   resetBtn: {fileID: 955178955}
   displayModeDropdown: {fileID: 1578230628}
@@ -14806,6 +14809,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1781105731}
   m_CullTransparentMesh: 1
+--- !u!1 &1793370290
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1793370291}
+  - component: {fileID: 1793370292}
+  - component: {fileID: 1793370293}
+  m_Layer: 5
+  m_Name: ToastManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1793370291
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793370290}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1931508131}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 300, y: 150.00003}
+  m_SizeDelta: {x: 600, y: 300}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1793370292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793370290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 7
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &1793370293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793370290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7344a25375e1f9e4eab044619badd614, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToastManager
+  toastPrefab: {fileID: 5562331051780482725, guid: 1a1e5f305eef493409e431f81a396a7e, type: 3}
 --- !u!1 &1819302671
 GameObject:
   m_ObjectHideFlags: 0
@@ -15827,6 +15906,7 @@ RectTransform:
   - {fileID: 197837951}
   - {fileID: 1415278060}
   - {fileID: 96761791}
+  - {fileID: 1793370291}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

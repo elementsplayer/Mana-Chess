@@ -12,6 +12,8 @@ public class JoinRoomUI : MonoBehaviour
     [SerializeField] GameObject multiplayerWrapper;
     [SerializeField] CreateRoomUI createRoomUI;
     [SerializeField] GameObject playerListPanel;
+    [SerializeField] ToastManager toastManager;
+
     [SerializeField] TMP_InputField roomCodeField;
     [SerializeField] Button joinRoomByCodeBtn;
     [SerializeField] GameObject availableRoomsContainer;
@@ -83,7 +85,7 @@ public class JoinRoomUI : MonoBehaviour
         {
             await session.LeaveAsync();
             session = null;
-            Debug.Log("left session successful");
+            toastManager.ShowToast("Success", "Left the room.");
         }
 
         playerListPanel.SetActive(false);
@@ -98,12 +100,12 @@ public class JoinRoomUI : MonoBehaviour
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode, joinOptions);
-            Debug.Log($"join room by code successful. Room Name: {session.Name}");     
+            toastManager.ShowToast("Success", $"Joined room {session.Name}");
             OnJoinRoom();       
         }
         catch (Exception)
         {
-            Debug.Log("Error: Session not found.");
+            toastManager.ShowToast("Error", "Room not found.");
             roomCodeField.text = string.Empty;
         }
     }
@@ -112,13 +114,13 @@ public class JoinRoomUI : MonoBehaviour
     {
         try
         {
-            session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);
-            Debug.Log($"join room by browsing successful. Room Name: {session.Name}");      
+            session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);    
+            toastManager.ShowToast("Success", $"Joined room {session.Name}");
             OnJoinRoom();      
         }
         catch (Exception)
         {
-            Debug.Log("Error: Session not found.");
+            toastManager.ShowToast("Error", "Room not found.");
         }
     }
 
@@ -137,7 +139,7 @@ public class JoinRoomUI : MonoBehaviour
 
         if (results.Sessions.Count == 0)
         {
-            Debug.Log("No public room available currently.");
+            toastManager.ShowToast("Warning", "No public room available.");
             return;
         }
 
@@ -168,6 +170,7 @@ public class JoinRoomUI : MonoBehaviour
     void HandleRemovedFromSession()
     {
         Debug.Log("You were removed from the room by the host.");
+        // Pop out screen
         session = null;
         ReturnToJoinRoom();
     }

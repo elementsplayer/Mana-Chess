@@ -9,6 +9,7 @@ public class SettingsUI : MonoBehaviour
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] PlayerDataManager playerDataManager;
     [SerializeField] AudioMixer gameAudioMixer;
+    [SerializeField] ToastManager toastManager;
 
     [SerializeField] Button returnBtn;
     [SerializeField] Button resetBtn;
@@ -63,6 +64,7 @@ public class SettingsUI : MonoBehaviour
     void ReturnToMainMenu()
     {
         playerDataManager.SaveData(data);
+        toastManager.ShowToast("Success", "Data saved.");
 
         mainMenuWrapper.SetActive(true);
         gameObject.SetActive(false);
@@ -91,6 +93,7 @@ public class SettingsUI : MonoBehaviour
 
         playerDataManager.SaveData(data);
         LoadData();
+        toastManager.ShowToast("Success", "Data reset to defaults.");
     }
 
     //--- Audio ---

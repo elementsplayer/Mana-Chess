@@ -7,9 +7,11 @@ using Unity.Netcode;
 
 public class CreateRoomUI : MonoBehaviour
 {
+    [SerializeField] ToastManager toastManager;
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] GameObject multiplayerWrapper;
     [SerializeField] GameObject playerListPanel;
+
     [SerializeField] TMP_InputField roomNameField;
     [SerializeField] TMP_InputField roomCodeField;
     [SerializeField] Button createRoomBtn;
@@ -64,7 +66,7 @@ public class CreateRoomUI : MonoBehaviour
             await session.LeaveAsync();
             session = null;
    
-            Debug.Log("left session successful");
+            toastManager.ShowToast("Success", "Left the room.");
         }
 
         if (NetworkManager.Singleton != null)
@@ -92,7 +94,7 @@ public class CreateRoomUI : MonoBehaviour
     {
         if (string.IsNullOrEmpty(roomName))
         {
-            Debug.Log("Invalid room name.");
+            toastManager.ShowToast("Error", "Invalid room name.");
             return;
         }
 
@@ -125,7 +127,8 @@ public class CreateRoomUI : MonoBehaviour
     {
         string code = roomCodeField.text;
         GUIUtility.systemCopyBuffer = code;
-        Debug.Log($"Copied to clipboard: {code}");
+
+        toastManager.ShowToast("Success", $"{code} copied to clipboard.");
 
         SwitchCopyState(false, "COPIED");
         await Task.Delay(3000);
@@ -144,11 +147,9 @@ public class CreateRoomUI : MonoBehaviour
 
         foreach(var player in session.Players)
         {
-            string id = player.Id;
             string displayName = player.Properties["PlayerName"].Value;
 
             playerNameText.text += $"{displayName}\n";
-            // Debug.Log($"client ID: {id} Name: {displayName}");
         }
 
         kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
@@ -159,7 +160,7 @@ public class CreateRoomUI : MonoBehaviour
     async void RemovePlayer()
     {
         await session.AsHost().RemovePlayerAsync(secondPlayerId);
-        Debug.Log("removed player from room successful.");
+        toastManager.ShowToast("Success", "Removed player from room.");
         UpdatePlayerList(session);
 
         await Task.Delay(300);
@@ -179,6 +180,6 @@ public class CreateRoomUI : MonoBehaviour
         isSecondPlayerJoined = false;
         UpdatePlayerList(session);
 
-        Debug.Log("Player has left the room.");
+        toastManager.ShowToast("Warning", "Player has left the room.");
     }
 }
