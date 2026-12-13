@@ -14,7 +14,7 @@ namespace ManaChess.Sandbox
     {
         [SerializeField] private EngineDebugView view;
         [SerializeField] private bool useStandardSetup = true;
-        [SerializeField] private PiecePlacement[] placements;
+        [SerializeField] private PiecePlacement[] placements = Array.Empty<PiecePlacement>();
         [SerializeField, TextArea] private string expectation;
 
         private BoardState board;
