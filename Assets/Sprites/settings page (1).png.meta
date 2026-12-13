@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: 5880197f7ff07e24fbd6d0a7d681eb47
+guid: 979fa246e1d02fb42ab60e53c746f390
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2838258302008861602
-    second: mana chess logo_0
+      213: -1919246372265669460
+    second: settings page (1)_0
+  - first:
+      213: -1095420214992641365
+    second: settings page (1)_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +105,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mana chess logo_0
+      name: settings page (1)_0
       rect:
         serializedVersion: 2
-        x: 300
-        y: 50
-        width: 430
-        height: 452
+        x: 98
+        y: 64
+        width: 1031
+        height: 592
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +120,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e5c55ffac1b7c98d0800000000000000
-      internalID: -2838258302008861602
+      spriteID: cacc5a0d7977d55e0800000000000000
+      internalID: -1919246372265669460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: settings page (1)_1
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 649
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba2e4954e194cc0f0800000000000000
+      internalID: -1095420214992641365
       vertices: []
       indices: 
       edges: []
@@ -137,7 +162,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mana chess logo_0: -2838258302008861602
+      settings page (1)_0: -1919246372265669460
+      settings page (1)_1: -1095420214992641365
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
