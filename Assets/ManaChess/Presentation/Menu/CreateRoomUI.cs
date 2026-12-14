@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using TMPro;
 using UnityEngine.UI;
 using Unity.Netcode;
+using UnityEngine.SceneManagement;
 
 public class CreateRoomUI : MonoBehaviour
 {
@@ -31,6 +32,7 @@ public class CreateRoomUI : MonoBehaviour
     string secondPlayerId;
     string playerRemovedId;
 
+    //--- Basic Functions ---
     void Start()
     {
         createRoomBtn.onClick.AddListener(CreateRoom);
@@ -45,6 +47,7 @@ public class CreateRoomUI : MonoBehaviour
         {
             isRoomPrivate = value;
         });
+        startGameBtn.onClick.AddListener(StartGame);
     }
 
     public void TransitionToHostGame()
@@ -100,8 +103,11 @@ public class CreateRoomUI : MonoBehaviour
         }
 
         await CreateSession(roomName, isRoomPrivate);
+        toastManager.ShowToast("Success", "Created room.");
+
         session.PlayerJoined += HandlePlayerJoined;
         session.PlayerHasLeft += HandlePlayerLeft;
+
         UpdatePlayerList(session);
 
         roomNameField.interactable = false;
@@ -168,6 +174,12 @@ public class CreateRoomUI : MonoBehaviour
         UpdatePlayerList(session);
     }
 
+    void StartGame()
+    {
+        NetworkManager.Singleton.SceneManager.LoadScene("GameScene", LoadSceneMode.Single);
+    }
+
+    //--- Events Handler ---
     void HandlePlayerJoined(string playerId)
     {
         secondPlayerId = playerId;

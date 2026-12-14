@@ -1,16 +1,31 @@
-using UnityEngine;
+using System;
+using ManaChess.Core;
+using Unity.Netcode;
 
-public class NetworkGameManager : MonoBehaviour
+[Serializable]
+public class NetworkGameManager : NetworkBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    IGameNetworkHandler networkHandler;
+
+    public void Initialize(IGameNetworkHandler handler)
     {
-        
+        networkHandler = handler;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void RequestMove(MoveCommand command)
     {
-        
+        RequestMoveRpc(MoveCommandNetData.FromCommand(command));
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    void RequestMoveRpc(MoveCommandNetData netData)
+    {
+        NotifyClientsToMoveClientRpc(netData);
+    }
+
+    [ClientRpc]
+    void NotifyClientsToMoveClientRpc(MoveCommandNetData netData)
+    {
+        networkHandler.ApplyMove(netData.ToCommand());
     }
 }
