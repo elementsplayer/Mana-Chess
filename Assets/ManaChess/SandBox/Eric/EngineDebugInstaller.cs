@@ -16,6 +16,7 @@ namespace ManaChess.Sandbox
         [SerializeField] private bool useStandardSetup = true;
         [SerializeField] private PiecePlacement[] placements = Array.Empty<PiecePlacement>();
         [SerializeField, TextArea] private string expectation;
+        [SerializeField] private HistoryDebugView historyView;
 
         private BoardState board;
         private SandboxTurn turn;
@@ -23,20 +24,26 @@ namespace ManaChess.Sandbox
         private CommandExecutor executor;
         private GameStatus status;
 
+        private MoveHistory history;
+        private BoardState start;
+
         private void Start()
         {
+            // auto create a new board with full piece or a new empty board
             board = useStandardSetup ? StandardSetup.Create() : new BoardState();
             foreach (PiecePlacement placement in placements)
             {
                 board.AddPiece(placement.Type, placement.Team, FenParser.ParseSquare(placement.Square));
             }
 
+            // for run the command when u move the piece
             turn = new SandboxTurn();
             eventBus = new EventBus();
             executor = new CommandExecutor(board, turn, eventBus);
             status = new GameStatus(board);
-
             view.Initialize(new BoardQuery(board), new MoveQuery(board), turn, OnMoveChosen);
+
+            // downward at piece board to show the messages
             if (!string.IsNullOrEmpty(expectation))
             {
                 view.ShowMessage(expectation);
@@ -46,6 +53,17 @@ namespace ManaChess.Sandbox
                 view.ShowMessage(DebugMessages.ToMove(turn.CurrentTeam));
             }
 
+            // copy the board which distinct from the actual game board
+            // used to review the history
+            start = board.Clone();
+            history = new MoveHistory(eventBus);
+            if (historyView != null)
+            {
+                historyView.Show(history.Records);
+            }
+
+            // print every engine event to the Console
+            // not need in the real game, use for debug only
             eventBus.Subscribe<MoveExecuted>(e =>
                 Debug.Log($"MoveExecuted {e.Mover} {e.Move}"));
 
@@ -69,6 +87,7 @@ namespace ManaChess.Sandbox
                 return;
             }
 
+            // a core to ask the engine to validate and apply the move
             CommandResult result = executor.Execute(
                 new MoveCommand(turn.CurrentTeam, mover.Id, move.To, move.PromoteTo));
 
@@ -81,6 +100,10 @@ namespace ManaChess.Sandbox
             turn.CurrentTeam = Teams.OpponentOf(turn.CurrentTeam);
             view.Redraw();
             ShowStatus();
+            if (historyView != null)
+            {
+                historyView.Show(history.Records);
+            }
         }
 
         public void ShowStatus()
@@ -106,6 +129,39 @@ namespace ManaChess.Sandbox
             }
 
             view.ShowMessage(DebugMessages.ToMove(side));
+        }
+
+        public void OnReplayClicked()
+        {
+            BoardState replayed = Replayer.Replay(start, history.Records);
+            if (SameBoard(board, replayed))
+            {
+                Debug.Log("Replay OK");
+            }
+            else
+            {
+                Debug.Log("Replay MISMATCH");
+            }
+        }
+
+        private bool SameBoard(BoardState a, BoardState b)
+        {
+            if (a.GetAllPieces().Count != b.GetAllPieces().Count)
+            {
+                return false;
+            }
+
+            foreach (PieceState boardPiece in a.GetAllPieces())
+            {
+                if (!b.TryGetPieceById(boardPiece.Id, out PieceState replayPiece)
+                    || boardPiece.Position != replayPiece.Position
+                    || boardPiece.Type != replayPiece.Type)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
     }
 }
