@@ -5,10 +5,13 @@ using TMPro;
 using UnityEngine.UI;
 using Unity.Netcode;
 using UnityEngine.SceneManagement;
+using ManaChess.Core;
+using ManaChess.Infrastructure;
 
-public class CreateRoomUI : MonoBehaviour
+public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
 {
     [SerializeField] ToastManager toastManager;
+    [SerializeField] LobbyNetworkManager lobbyNetworkManager;
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] GameObject multiplayerWrapper;
     [SerializeField] GameObject playerListPanel;
@@ -35,6 +38,8 @@ public class CreateRoomUI : MonoBehaviour
     //--- Basic Functions ---
     void Start()
     {
+        lobbyNetworkManager.Initialize(this);
+
         createRoomBtn.onClick.AddListener(CreateRoom);
         copyCodeBtn.onClick.AddListener(CopyCode);
         returnBtn.onClick.AddListener(ReturnToMainMenu);
@@ -60,14 +65,9 @@ public class CreateRoomUI : MonoBehaviour
 
     async void ReturnToMainMenu()
     {
-        /*  [Multiplayer]: GameObjectsNetcodeNetworkHandler.StopAsync: Failed to stop session: session was never started.
-            this warning will show up when creating the session and return to main menu right after it.
-            because netcode havent started yet.
-        */
-
         if (session != null)
         {
-            await session.LeaveAsync();
+            await session.AsHost().DeleteAsync();
             session = null;
    
             toastManager.ShowToast("Success", "Left the room.");
@@ -91,6 +91,7 @@ public class CreateRoomUI : MonoBehaviour
         playerNameText.text = roomEmptyText;
         startGameBtn.interactable = false;
         kickPlayerBtn.gameObject.SetActive(false);
+        isSecondPlayerJoined = false;
     }
 
     //--- Host Room functions ---
@@ -160,7 +161,6 @@ public class CreateRoomUI : MonoBehaviour
         }
 
         kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
-        startGameBtn.interactable = isSecondPlayerJoined;
     }
 
     async void RemovePlayer()
@@ -183,8 +183,6 @@ public class CreateRoomUI : MonoBehaviour
     void HandlePlayerJoined(string playerId)
     {
         secondPlayerId = playerId;
-        isSecondPlayerJoined = true;
-        UpdatePlayerList(session);
     }
 
     void HandlePlayerLeft(string playerId)
@@ -199,5 +197,13 @@ public class CreateRoomUI : MonoBehaviour
         playerRemovedId = string.Empty;
 
         UpdatePlayerList(session);  
+        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(false);
+    }
+
+    public void HandleClientLoadedPlayerList(bool canStart)
+    {
+        startGameBtn.interactable = canStart;
+        isSecondPlayerJoined = true;
+        UpdatePlayerList(session);
     }
 }
