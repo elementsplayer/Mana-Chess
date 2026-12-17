@@ -110,5 +110,44 @@ namespace ManaChess.Tests.EditMode
 
             Assert.Throws<InvalidOperationException>(() => Replayer.Replay(start, records));
         }
+        
+        [Test]
+        public void Replay_MoveAndCapture_ManaMatchesLiveBoard()
+        {
+            BoardState live = StandardSetup.Create();
+            BoardState start = live.Clone();
+            Assert.IsTrue(live.TryGetPieceAt(Squares.G1, out PieceState knight));
+            var turn = new FakeTurn();
+            var bus = new EventBus();
+            var history = new MoveHistory(bus);
+            var executor = new CommandExecutor(live, turn, bus);
+
+            GameTestHelpers.Play(live, executor, turn, "g1f3", "e7e5", "f3e5");
+            BoardState replayed = Replayer.Replay(start, history.Records);
+
+            Assert.IsTrue(replayed.TryGetPieceById(knight.Id, out PieceState replayedKnight));
+            Assert.AreEqual(3, knight.Mana);
+            Assert.AreEqual(3, replayedKnight.Mana);
+        }
+        
+        [Test]
+        public void Replay_StartWithMana_KeepsMana()
+        {
+            BoardState live = StandardSetup.Create();
+            Assert.IsTrue(live.TryGetPieceAt(Squares.G1, out PieceState knight));
+            knight.AddMana(2);
+            BoardState start = live.Clone();
+            var turn = new FakeTurn();
+            var bus = new EventBus();
+            var history = new MoveHistory(bus);
+            var executor = new CommandExecutor(live, turn, bus);
+
+            GameTestHelpers.Play(live, executor, turn, "g1f3");
+            BoardState replayed = Replayer.Replay(start, history.Records);
+
+            Assert.IsTrue(replayed.TryGetPieceById(knight.Id, out PieceState replayedKnight));
+            Assert.AreEqual(3, knight.Mana);
+            Assert.AreEqual(3, replayedKnight.Mana);
+        }
     }
 }

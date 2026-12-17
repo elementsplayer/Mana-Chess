@@ -92,6 +92,8 @@ namespace ManaChess.Sandbox
             {
                 return;
             } 
+            
+            // no highlights the board when not your team
             if (piece.Team != turnQuery.CurrentTeam)
             {
                 infoLabel.text = $"{statusMessage}  (not your turn)";

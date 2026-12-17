@@ -101,5 +101,18 @@ namespace ManaChess.Tests.EditMode
             Assert.IsFalse(board.TryGetPieceAt(Squares.F3, out PieceState _));
             Assert.IsFalse(whiteKnight.HasMoved);
         }
+        
+        [Test]
+        public void Clone_PieceWithMana_KeepsMana()
+        {
+            var board = new BoardState();
+            PieceState whitePawn = board.AddPiece(PieceType.Pawn, Team.White, Squares.G2);
+            
+            whitePawn.AddMana(3);
+            BoardState clonedBoard = board.Clone();
+            
+            Assert.IsTrue(clonedBoard.TryGetPieceById(whitePawn.Id, out PieceState pawn));
+            Assert.AreEqual(3, pawn.Mana);
+        }
     }
 }

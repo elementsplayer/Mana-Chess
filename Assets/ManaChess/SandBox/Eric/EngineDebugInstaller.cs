@@ -151,11 +151,18 @@ namespace ManaChess.Sandbox
                 return false;
             }
 
+            if (a.EnPassantTarget != b.EnPassantTarget)
+            {
+                return false;
+            }
+
             foreach (PieceState boardPiece in a.GetAllPieces())
             {
                 if (!b.TryGetPieceById(boardPiece.Id, out PieceState replayPiece)
                     || boardPiece.Position != replayPiece.Position
-                    || boardPiece.Type != replayPiece.Type)
+                    || boardPiece.Type != replayPiece.Type
+                    || boardPiece.Mana != replayPiece.Mana
+                    || boardPiece.HasMoved != replayPiece.HasMoved)
                 {
                     return false;
                 }
