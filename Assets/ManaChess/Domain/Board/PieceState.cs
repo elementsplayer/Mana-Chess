@@ -10,20 +10,22 @@ namespace ManaChess.Domain
     public sealed class PieceState
     {
         public bool HasMoved { get; private set; }
-        private const int InitialMana = 0;
+        public const int MaxMana = 4;
 
         public PieceId Id { get; }
         public Team Team { get; }
         public PieceType Type { get; private set; }
         public Position Position { get; private set; }
+        public int Mana { get; private set; }
 
-        public PieceState(PieceId id, PieceType type, Team team, Position position, bool hasMoved)
+        public PieceState(PieceId id, PieceType type, Team team, Position position, bool hasMoved, int mana)
         {
             Id = id;
             Type = type;
             Team = team;
             Position = position;
             HasMoved = hasMoved;
+            Mana = mana;
         }
 
         public void MoveTo(Position to)
@@ -49,12 +51,26 @@ namespace ManaChess.Domain
 
         public PieceState Copy()
         {
-            return new PieceState(Id, Type, Team, Position, HasMoved);
+            return new PieceState(Id, Type, Team, Position, HasMoved, Mana);
         }
 
         public PieceInfo ToInfo()
         {
-            return new PieceInfo(Id, Type, Team, Position, InitialMana);
+            return new PieceInfo(Id, Type, Team, Position, Mana);
+        }
+
+        public void AddMana(int amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount));
+            }
+
+            Mana += amount;
+            if (Mana > MaxMana)
+            {
+                Mana = MaxMana;
+            }
         }
     }
 }

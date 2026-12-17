@@ -54,9 +54,17 @@ namespace ManaChess.Application
             }
             
             MoveOutcome outcome = MoveApplier.Apply(board, move);
+            GrantMana(piece, move);
             PublishMoveEvents(command.Issuer, outcome);
             PublishCheckEvents(Teams.OpponentOf(command.Issuer));
             return CommandResult.Success();
+        }
+        
+        private void GrantMana(PieceState mover, Move move)
+        {
+            bool givesCheck = LegalMoveFilter.IsInCheck(board, Teams.OpponentOf(mover.Team));
+            int gain = ManaRules.GainFor(move, givesCheck);
+            mover.AddMana(gain);
         }
 
         private static bool TryFindLegalMove(BoardState board, PieceState piece, MoveCommand command, out Move move)

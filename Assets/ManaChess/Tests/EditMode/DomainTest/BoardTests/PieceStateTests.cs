@@ -11,7 +11,7 @@ namespace ManaChess.Tests.EditMode
         public void MoveTo_NewSquare_UpdatesPositionAndHasMoved()
         {
             var whitePawn = new PieceState(
-                new PieceId(1), PieceType.Pawn, Team.White, Squares.A2, false);
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.A2, false, 0);
 
             whitePawn.MoveTo(Squares.A4);
             Assert.AreEqual(Squares.A4, whitePawn.Position);
@@ -22,7 +22,7 @@ namespace ManaChess.Tests.EditMode
         public void Promote_Pawn_ChangesType()
         {
             var whitePawn = new PieceState(
-                new PieceId(1), PieceType.Pawn, Team.White, Squares.A8, false);
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.A8, false, 0);
 
             whitePawn.Promote(PieceType.Queen);
             Assert.AreEqual(PieceType.Queen, whitePawn.Type);
@@ -32,7 +32,7 @@ namespace ManaChess.Tests.EditMode
         public void Promote_NonPawn_Throws()
         {
             var whiteBishop = new PieceState(
-                new PieceId(1), PieceType.Bishop, Team.White, Squares.A6, false);
+                new PieceId(1), PieceType.Bishop, Team.White, Squares.A6, false, 0);
 
             Assert.Throws<InvalidOperationException>(() => whiteBishop.Promote(PieceType.Queen));
         }
@@ -41,7 +41,7 @@ namespace ManaChess.Tests.EditMode
         public void Promote_ToKing_Throws()
         {
             var whitePawn = new PieceState(
-                new PieceId(1), PieceType.Pawn, Team.White, Squares.E8, false);
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.E8, false, 0);
 
             Assert.Throws<ArgumentException>(() => whitePawn.Promote(PieceType.King));
         }
@@ -50,7 +50,7 @@ namespace ManaChess.Tests.EditMode
         public void Copy_MovedPiece_KeepsHasMoved()
         {
             var whitePawn = new PieceState(
-                new PieceId(1), PieceType.Pawn, Team.White, Squares.A2, false);
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.A2, false, 0);
             whitePawn.MoveTo(Squares.A4);
 
             PieceState whitePawnCopy = whitePawn.Copy();
@@ -66,7 +66,7 @@ namespace ManaChess.Tests.EditMode
         public void Copy_MoveTheCopy_OriginalUnchanged()
         {
             var whiteKnight = new PieceState(
-                new PieceId(1), PieceType.Pawn, Team.White, Squares.G1, false);
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.G1, false, 0);
                 
             PieceState whitePawnCopy = whiteKnight.Copy();
             whitePawnCopy.MoveTo(Squares.F3);
@@ -75,5 +75,100 @@ namespace ManaChess.Tests.EditMode
             Assert.IsFalse(whiteKnight.HasMoved);
 
         }
+        
+        [Test]
+        public void AddMana_Twice_Accumulates()
+        {
+            var whiteKnight = new PieceState(
+                new PieceId(1), PieceType.Knight, Team.White, Squares.G1, false, 0);
+
+            whiteKnight.AddMana(1);
+            whiteKnight.AddMana(2);
+
+            Assert.AreEqual(3, whiteKnight.Mana);
+        }
+
+        [Test]
+        public void AddMana_ExactlyMax_ReachesMax()
+        {
+            var whiteKnight = new PieceState(
+                new PieceId(1), PieceType.Knight, Team.White, Squares.G1, false, 0);
+
+            whiteKnight.AddMana(2);
+            whiteKnight.AddMana(2);
+
+            Assert.AreEqual(4, whiteKnight.Mana);
+        }
+        
+        [Test]
+        public void AddMana_OverMax_StopsAtMax()
+        {
+            var whiteKnight = new PieceState(
+                new PieceId(1), PieceType.Knight, Team.White, Squares.G1, false, 0);
+
+            whiteKnight.AddMana(2);
+            whiteKnight.AddMana(3);
+
+            Assert.AreEqual(4, whiteKnight.Mana);
+        }
+        
+        [Test]
+        public void AddMana_Negative_Throws()
+        {
+            var whiteKnight = new PieceState(
+                new PieceId(1), PieceType.Knight, Team.White, Squares.G1, false, 0);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => whiteKnight.AddMana(-1));
+        }
+        
+        [Test]
+        public void Promote_PawnWithMana_KeepsMana()
+        {
+            var whitePawn = new PieceState(
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.G8, false, 0);
+
+            whitePawn.AddMana(3);
+            whitePawn.Promote(PieceType.Queen);
+            
+            Assert.AreEqual(3, whitePawn.Mana);
+        }
+        
+        [Test]
+        public void Copy_PieceWithMana_KeepsMana()
+        {
+            var whitePawn = new PieceState(
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.G2, false, 0);
+
+            whitePawn.AddMana(3);
+            PieceState cloneWhitePawn = whitePawn.Copy();
+            
+            Assert.AreEqual(3, cloneWhitePawn.Mana);
+        }
+        
+        [Test]
+        public void Copy_AddManaToCopy_OriginalUnchanged()
+        {
+            var whitePawn = new PieceState(
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.G2, false, 0);
+
+            PieceState cloneWhitePawn = whitePawn.Copy();
+            cloneWhitePawn.AddMana(3);
+
+            Assert.AreEqual(3, cloneWhitePawn.Mana);
+            Assert.AreEqual(0, whitePawn.Mana);
+        }
+        
+        [Test]
+        public void ToInfo_PieceWithMana_CarriesMana()
+        {
+            var whitePawn = new PieceState(
+                new PieceId(1), PieceType.Pawn, Team.White, Squares.G2, false, 0);
+
+            whitePawn.AddMana(3);
+            PieceInfo whitePawnInfo = whitePawn.ToInfo();
+            
+            Assert.AreEqual(3, whitePawnInfo.Mana);
+        }
     }
+    
 }
