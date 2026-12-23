@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using ManaChess.Infrastructure;
 using TMPro;
 using Unity.Netcode;
 using Unity.Services.Multiplayer;
@@ -13,6 +14,7 @@ public class JoinRoomUI : MonoBehaviour
     [SerializeField] CreateRoomUI createRoomUI;
     [SerializeField] GameObject playerListPanel;
     [SerializeField] ToastManager toastManager;
+    [SerializeField] LobbyNetworkManager lobbyNetworkManager;
 
     [SerializeField] TMP_InputField roomCodeField;
     [SerializeField] Button joinRoomByCodeBtn;
@@ -100,7 +102,6 @@ public class JoinRoomUI : MonoBehaviour
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode, joinOptions);
-            toastManager.ShowToast("Success", $"Joined room {session.Name}");
             OnJoinRoom();       
         }
         catch (Exception)
@@ -115,7 +116,6 @@ public class JoinRoomUI : MonoBehaviour
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);    
-            toastManager.ShowToast("Success", $"Joined room {session.Name}");
             OnJoinRoom();      
         }
         catch (Exception)
@@ -158,19 +158,25 @@ public class JoinRoomUI : MonoBehaviour
 
     void OnJoinRoom()
     {
+        if (toastManager != null)
+        {
+        toastManager.ShowToast("Success", $"Joined room {session.Name}");            
+        }
+
         gameObject.SetActive(false);
         playerListPanel.SetActive(true);
         startGameBtn.gameObject.SetActive(false);
         quitRoomBtn.gameObject.SetActive(true);
 
         createRoomUI.UpdatePlayerList(session);
+        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(true);
+
         session.RemovedFromSession += HandleRemovedFromSession;
     }
 
     void HandleRemovedFromSession()
     {
-        Debug.Log("You were removed from the room by the host.");
-        // Pop out screen
+        toastManager.ShowToast("Warning", "You were removed from the room by the host.");
         session = null;
         ReturnToJoinRoom();
     }

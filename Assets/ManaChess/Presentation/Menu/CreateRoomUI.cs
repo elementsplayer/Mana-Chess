@@ -4,10 +4,14 @@ using System.Threading.Tasks;
 using TMPro;
 using UnityEngine.UI;
 using Unity.Netcode;
+using UnityEngine.SceneManagement;
+using ManaChess.Core;
+using ManaChess.Infrastructure;
 
-public class CreateRoomUI : MonoBehaviour
+public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
 {
     [SerializeField] ToastManager toastManager;
+    [SerializeField] LobbyNetworkManager lobbyNetworkManager;
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] GameObject multiplayerWrapper;
     [SerializeField] GameObject playerListPanel;
@@ -29,9 +33,13 @@ public class CreateRoomUI : MonoBehaviour
     string roomEmptyText = "Room is not created.";
     bool isSecondPlayerJoined = false;
     string secondPlayerId;
+    string playerRemovedId;
 
+    //--- Basic Functions ---
     void Start()
     {
+        lobbyNetworkManager.Initialize(this);
+
         createRoomBtn.onClick.AddListener(CreateRoom);
         copyCodeBtn.onClick.AddListener(CopyCode);
         returnBtn.onClick.AddListener(ReturnToMainMenu);
@@ -44,6 +52,7 @@ public class CreateRoomUI : MonoBehaviour
         {
             isRoomPrivate = value;
         });
+        startGameBtn.onClick.AddListener(StartGame);
     }
 
     public void TransitionToHostGame()
@@ -56,14 +65,9 @@ public class CreateRoomUI : MonoBehaviour
 
     async void ReturnToMainMenu()
     {
-        /*  [Multiplayer]: GameObjectsNetcodeNetworkHandler.StopAsync: Failed to stop session: session was never started.
-            this warning will show up when creating the session and return to main menu right after it.
-            because netcode havent started yet.
-        */
-
         if (session != null)
         {
-            await session.LeaveAsync();
+            await session.AsHost().DeleteAsync();
             session = null;
    
             toastManager.ShowToast("Success", "Left the room.");
@@ -87,6 +91,7 @@ public class CreateRoomUI : MonoBehaviour
         playerNameText.text = roomEmptyText;
         startGameBtn.interactable = false;
         kickPlayerBtn.gameObject.SetActive(false);
+        isSecondPlayerJoined = false;
     }
 
     //--- Host Room functions ---
@@ -99,8 +104,11 @@ public class CreateRoomUI : MonoBehaviour
         }
 
         await CreateSession(roomName, isRoomPrivate);
+        toastManager.ShowToast("Success", "Created room.");
+
         session.PlayerJoined += HandlePlayerJoined;
         session.PlayerHasLeft += HandlePlayerLeft;
+
         UpdatePlayerList(session);
 
         roomNameField.interactable = false;
@@ -153,12 +161,11 @@ public class CreateRoomUI : MonoBehaviour
         }
 
         kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
-        startGameBtn.interactable = isSecondPlayerJoined;
-
     }
 
     async void RemovePlayer()
     {
+        playerRemovedId = secondPlayerId;
         await session.AsHost().RemovePlayerAsync(secondPlayerId);
         toastManager.ShowToast("Success", "Removed player from room.");
         UpdatePlayerList(session);
@@ -167,19 +174,36 @@ public class CreateRoomUI : MonoBehaviour
         UpdatePlayerList(session);
     }
 
+    void StartGame()
+    {
+        NetworkManager.Singleton.SceneManager.LoadScene("GameScene", LoadSceneMode.Single);
+    }
+
+    //--- Events Handler ---
     void HandlePlayerJoined(string playerId)
     {
         secondPlayerId = playerId;
-        isSecondPlayerJoined = true;
-        UpdatePlayerList(session);
     }
 
     void HandlePlayerLeft(string playerId)
     {
+        if (playerRemovedId != secondPlayerId)
+        {
+            toastManager.ShowToast("Warning", "Player has left the room.");            
+        }
+
         secondPlayerId = string.Empty;
         isSecondPlayerJoined = false;
-        UpdatePlayerList(session);
+        playerRemovedId = string.Empty;
 
-        toastManager.ShowToast("Warning", "Player has left the room.");
+        UpdatePlayerList(session);  
+        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(false);
+    }
+
+    public void HandleClientLoadedPlayerList(bool canStart)
+    {
+        startGameBtn.interactable = canStart;
+        isSecondPlayerJoined = true;
+        UpdatePlayerList(session);
     }
 }
