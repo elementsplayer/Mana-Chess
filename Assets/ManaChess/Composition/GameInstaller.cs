@@ -68,10 +68,8 @@ public sealed class GameInstaller : MonoBehaviour, IGameNetworkHandler
                 return;
             }
 
-            MoveCommand command = new MoveCommand(turn.CurrentTeam, mover.Id, move.To, move.PromoteTo);
+            MoveCommand command = new MoveCommand(turn.GetLocalTeam(), mover.Id, move.To, move.PromoteTo);
             networkGameManager.RequestMove(command);
-
-            ShowStatus();
         }
 
         public void ApplyMove(MoveCommand command)
@@ -86,6 +84,8 @@ public sealed class GameInstaller : MonoBehaviour, IGameNetworkHandler
 
             turn.CurrentTeam = Teams.OpponentOf(turn.CurrentTeam);
             view.Redraw();
+            
+            ShowStatus();
         }
 
         public void ShowStatus()

@@ -7,5 +7,6 @@
         /// 轮到当前行动的阵营
         /// </summary>
         Team CurrentTeam { get; }
+        Team GetLocalTeam();
     }
 }
