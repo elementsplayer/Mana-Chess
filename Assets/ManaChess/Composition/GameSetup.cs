@@ -6,7 +6,7 @@ using ManaChess.Domain;
 
 namespace ManaChess.Composition
 {
-public sealed class GameInstaller : MonoBehaviour, IGameNetworkHandler
+public sealed class GameSetup : MonoBehaviour, IGameNetworkHandler
     {
         [SerializeField] private BoardView view;
         [SerializeField] private NetworkGameManager networkGameManager;

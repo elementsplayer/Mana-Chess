@@ -494,7 +494,7 @@ GameObject:
   - component: {fileID: 1284682121}
   - component: {fileID: 1284682122}
   m_Layer: 0
-  m_Name: GameInstaller
+  m_Name: GameSetup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
