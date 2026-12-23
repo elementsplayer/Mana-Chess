@@ -39,7 +39,9 @@ namespace ManaChess.Sandbox
             BuildSquares();
             Redraw();
         }
-
+        
+        // Actually The view never moves pieces by hand
+        // Clear whole board then redraw every piece from the board data
         public void Redraw()
         {
             ClearHighlights();
@@ -63,7 +65,10 @@ namespace ManaChess.Sandbox
             {
                 for (int col = 0; col < BoardSize; col++)
                 {
+                    // Imagine it like a stamp, stamp a new blank from a prefab
+                    // The scene has no any tiles before run
                     SquareView square = Instantiate(squarePrefab, grid);
+                    
                     Color color = (row + col) % 2 == 0 ? darkColor : lightColor;
                     square.Setup(new Position(row, col), color, 
                         OnSquareClicked, OnSquareLongPressStart, OnSquareLongPressEnd);
@@ -87,6 +92,8 @@ namespace ManaChess.Sandbox
             {
                 return;
             } 
+            
+            // no highlights the board when not your team
             if (piece.Team != turnQuery.CurrentTeam)
             {
                 infoLabel.text = $"{statusMessage}  (not your turn)";
