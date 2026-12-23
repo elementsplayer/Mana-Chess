@@ -39,7 +39,7 @@ namespace ManaChess.Domain
             }
 
             var pieceId = new PieceId(nextId++);
-            var state = new PieceState(pieceId, type, team, at, hasMoved, 0);
+            var state = new PieceState(pieceId, type, team, at, hasMoved, InitialMana);
             squares[at.Row, at.Col] = state;
             piecesById.Add(pieceId, state);
             return state;

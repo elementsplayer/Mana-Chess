@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Data;
 using ManaChess.Core;
 
 namespace ManaChess.Domain
