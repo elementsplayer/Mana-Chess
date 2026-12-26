@@ -9,29 +9,6 @@ namespace ManaChess.Domain
     /// </summary>
     public static class CardRules
     {
-        public static bool CanUse(PieceType pieceType, Rarity rarity)
-        {
-            switch (pieceType)
-            {
-                case PieceType.Pawn:
-                    return rarity == Rarity.Common;
-                
-                case PieceType.Knight:
-                case PieceType.Bishop:
-                    return rarity == Rarity.Common || rarity == Rarity.Rare;
-                
-                case PieceType.Rook:
-                    return rarity == Rarity.Rare || rarity == Rarity.Epic;
-                
-                case PieceType.Queen:
-                case PieceType.King:
-                    return rarity == Rarity.Rare || rarity == Rarity.Epic || rarity == Rarity.Legendary;
-                
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(pieceType));
-            }
-        }
-
         public static Rarity TacticRarityFor(PieceType capturedType)
         {
             switch (capturedType)
