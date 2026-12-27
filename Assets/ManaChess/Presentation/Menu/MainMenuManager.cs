@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] NetworkManager networkManagerPrefab;
-    [SerializeField] PlayerDataManager playerDataManager;
+    PlayerDataManager playerDataManager;
     [SerializeField] PlayerProfileUI playerProfileUI;
     [SerializeField] SettingsUI settingsUI;
     [SerializeField] CreateRoomUI createRoomUI;
@@ -30,9 +30,12 @@ public class MainMenuManager : MonoBehaviour
         try
         {
             await UnityServices.InitializeAsync();
-
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
-            Debug.Log($"sign in anomymously succeeded! player id: {AuthenticationService.Instance.PlayerId}");
+            
+            if (!AuthenticationService.Instance.IsSignedIn)
+            {
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                Debug.Log($"sign in anomymously succeeded! player id: {AuthenticationService.Instance.PlayerId}");                
+            }
         }
         catch (Exception e)
         {
@@ -45,6 +48,8 @@ public class MainMenuManager : MonoBehaviour
 
     void Start()
     {
+        playerDataManager = FindAnyObjectByType<PlayerDataManager>();
+
         profileBtn.onClick.AddListener(playerProfileUI.TransitionToProfileUI);
         settingsBtn.onClick.AddListener(settingsUI.TransitionToSettingsUI);
         hostBtn.onClick.AddListener(createRoomUI.TransitionToHostGame);
@@ -53,6 +58,16 @@ public class MainMenuManager : MonoBehaviour
 
         data = playerDataManager.GetData();
     }
+
+    // void OnEnable()
+    // {
+    //     if (playerDataManager == null)
+    //     {
+    //         playerDataManager = FindAnyObjectByType<PlayerDataManager>();
+    //         Debug.Log(playerDataManager == null);
+    //         Debug.Log("666");
+    //     }        
+    // }
 
     void QuitGame()
     {

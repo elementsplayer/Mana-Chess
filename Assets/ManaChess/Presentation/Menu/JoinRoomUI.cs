@@ -96,6 +96,12 @@ public class JoinRoomUI : MonoBehaviour
         playerNameText.text = roomEmptyText;
     }
 
+    void OnDestroy()
+    {
+        session.RemovedFromSession -= HandleRemovedFromSession;        
+    }
+    
+
     //--- Join Room Functions ---
     async void JoinRoomByCode()
     {

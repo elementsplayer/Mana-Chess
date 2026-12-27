@@ -94,6 +94,12 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         isSecondPlayerJoined = false;
     }
 
+    void OnDestroy()
+    {
+        session.PlayerJoined -= HandlePlayerJoined;
+        session.PlayerHasLeft -= HandlePlayerLeft;        
+    }
+
     //--- Host Room functions ---
     async void CreateRoom()
     {
