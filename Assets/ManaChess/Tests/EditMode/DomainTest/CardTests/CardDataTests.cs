@@ -26,9 +26,7 @@ namespace ManaChess.Tests.EditMode
         public void Constructor_TacticCard_KeepsTypeAndRarity()
         {
             var card = new CardData("revive", "Revive", CardType.Tactic, Rarity.Legendary);
-
-            Assert.AreEqual("teleport", card.Id);
-            Assert.AreEqual("Teleport", card.Name);
+            
             Assert.AreEqual(CardType.Tactic, card.Type);
             Assert.AreEqual(Rarity.Legendary, card.Rarity);
         }

@@ -4,8 +4,8 @@ using ManaChess.Core;
 namespace ManaChess.Domain
 {
     /// <summary>
-    /// Decides which card rarities a piece can use and which tactic card its loss gives.
-    /// 决定棋子能用哪些等级的卡，以及它被吃时给哪个等级的战术卡。
+    /// Decides which rarity of tactic card a captured piece gives its owner.
+    /// 决定棋子被吃时，失主得到哪个等级的战术卡。
     /// </summary>
     public static class CardRules
     {
