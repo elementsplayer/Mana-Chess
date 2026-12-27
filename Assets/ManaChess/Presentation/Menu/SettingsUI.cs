@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using ManaChess.Presentation;
 using TMPro;
 using Unity.Netcode;
@@ -141,8 +142,34 @@ public class SettingsUI : MonoBehaviour
     }
 
     // --- Ingame Settings Functions ---
+    void Resume()
+    {
+        playerDataManager.SaveData(data);
+        gameObject.SetActive(false);
+        modalWindowManager.ToggleModalWindow();   
+    }
+
     public async void InGameReturnToMainMenu()
     {     
+        await LeaveSession();
+
+        NetworkGameManager.OnPlayerDisconnected -= InGameReturnToMainMenu;
+        SceneManager.LoadScene("MenuScene", LoadSceneMode.Single);
+    }
+
+    async void ExitToDesktop()
+    {
+        await LeaveSession();
+
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
+    }
+
+    async Task LeaveSession()
+    {
         var session = MultiplayerService.Instance.Sessions.Values.First();
 
         if (session.IsHost)
@@ -153,31 +180,9 @@ public class SettingsUI : MonoBehaviour
         else
         {
             Debug.Log("client left the session");
-        }
+        }        
 
         NetworkManager.Singleton.Shutdown();
-
-        modalWindowManager.ToggleModalWindow();
-        NetworkGameManager.OnPlayerDisconnected -= InGameReturnToMainMenu;
-        SceneManager.LoadScene("MenuScene", LoadSceneMode.Single);
-    }
-
-    void Resume()
-    {
-        playerDataManager.SaveData(data);
-        gameObject.SetActive(false);
-        modalWindowManager.ToggleModalWindow();   
-    }
-
-    void ExitToDesktop()
-    {
-        InGameReturnToMainMenu();
-
-        #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-        #else
-            Application.Quit();
-        #endif
     }
 
     //--- Audio ---

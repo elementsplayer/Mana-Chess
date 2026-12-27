@@ -10,6 +10,7 @@ using UnityEngine.UI;
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] NetworkManager networkManagerPrefab;
+    [SerializeField] PlayerDataManager playerDataManagerPrefab;
     [SerializeField] PlayerProfileUI playerProfileUI;
     [SerializeField] SettingsUI settingsUI;
     [SerializeField] CreateRoomUI createRoomUI;
@@ -43,19 +44,26 @@ public class MainMenuManager : MonoBehaviour
         }
 
         // initialize netcode services
-        Instantiate(networkManagerPrefab);
+        if (NetworkManager.Singleton == null)
+        {
+            Instantiate(networkManagerPrefab);            
+        }
+
+        if (PlayerDataManager.Instance == null)
+        {
+            Instantiate(playerDataManagerPrefab);
+        }
     }
 
     void Start()
     {
-        playerDataManager = FindAnyObjectByType<PlayerDataManager>();
-
         profileBtn.onClick.AddListener(playerProfileUI.TransitionToProfileUI);
         settingsBtn.onClick.AddListener(settingsUI.TransitionToSettingsUI);
         hostBtn.onClick.AddListener(createRoomUI.TransitionToHostGame);
         joinBtn.onClick.AddListener(joinRoomUI.TransitionToJoinRoom);
         quitBtn.onClick.AddListener(QuitGame);
 
+        playerDataManager = PlayerDataManager.Instance;
         data = playerDataManager.GetData();
     }
 
@@ -70,6 +78,8 @@ public class MainMenuManager : MonoBehaviour
 
     public Dictionary<string, PlayerProperty> PlayerPropertyHelper()
     {
+        data = PlayerDataManager.Instance.GetData();
+
         return new Dictionary<string, PlayerProperty>
         {
             {
