@@ -10775,10 +10775,6 @@ PrefabInstance:
       propertyPath: mainMenuWrapper
       value: 
       objectReference: {fileID: 537283644}
-    - target: {fileID: 5773795368116089019, guid: 820881a114933be4ba81ca62d6860be7, type: 3}
-      propertyPath: playerDataManager
-      value: 
-      objectReference: {fileID: 1203788787}
     - target: {fileID: 7452563650176054406, guid: 820881a114933be4ba81ca62d6860be7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

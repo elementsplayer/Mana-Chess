@@ -12,19 +12,21 @@ using UnityEngine.UI;
 public class SettingsUI : MonoBehaviour
 {
     [SerializeField] GameObject mainMenuWrapper;
-    // [SerializeField] PlayerDataManager playerDataManager;
-    PlayerDataManager playerDataManager;
     [SerializeField] AudioMixer gameAudioMixer;
     [SerializeField] ToastManager toastManager;
     [SerializeField] ModalWindowManager modalWindowManager;
 
     [SerializeField] Button returnBtn;
     [SerializeField] Button resetBtn;
+    [SerializeField] Button resumeBtn;
+    [SerializeField] Button exitToDesktopBtn;
+
     [SerializeField] TMP_Dropdown displayModeDropdown;
     [SerializeField] TMP_Dropdown resolutionDropdown;
     [SerializeField] Slider maxFrameRateSlider;
     [SerializeField] TMP_Text maxFrameRateLabel;
     [SerializeField] Toggle vsyncToggle;
+
     [SerializeField] Slider masterVolSlider;
     [SerializeField] Slider musicVolSlider;
     [SerializeField] Slider sfxVolSlider;
@@ -33,6 +35,7 @@ public class SettingsUI : MonoBehaviour
     [SerializeField] TMP_Text musicVolLabel;
     [SerializeField] TMP_Text sfxVolLabel;
 
+    PlayerDataManager playerDataManager;
     PlayerData data;
     bool isInGame = false;
     List<Resolution> resolutionList = new List<Resolution>();
@@ -45,6 +48,8 @@ public class SettingsUI : MonoBehaviour
         if (gameObject.scene.name == "GameScene")
         {
             isInGame = true;
+            resumeBtn.gameObject.SetActive(true);
+            exitToDesktopBtn.gameObject.SetActive(true);
         }
 
         if (playerDataManager == null)
@@ -69,6 +74,8 @@ public class SettingsUI : MonoBehaviour
 
         returnBtn.onClick.AddListener(ReturnToMainMenu);
         resetBtn.onClick.AddListener(ResetToDefaults);
+        resumeBtn.onClick.AddListener(Resume);
+        exitToDesktopBtn.onClick.AddListener(ExitToDesktop);
 
         LoadData();        
     }
@@ -135,25 +142,42 @@ public class SettingsUI : MonoBehaviour
 
     // --- Ingame Settings Functions ---
     public async void InGameReturnToMainMenu()
-    {
+    {     
         var session = MultiplayerService.Instance.Sessions.Values.First();
 
         if (session.IsHost)
         {
-            Debug.Log("hihi");
+            Debug.Log("host left and deleted session");
             await session.AsHost().DeleteAsync();
         }
         else
         {
-            Debug.Log("the host left the match or u left the match.");
-            // await session.LeaveAsync();
+            Debug.Log("client left the session");
         }
 
         NetworkManager.Singleton.Shutdown();
 
         modalWindowManager.ToggleModalWindow();
-        NetworkGameManager.OnHostDisconnected -= InGameReturnToMainMenu;
+        NetworkGameManager.OnPlayerDisconnected -= InGameReturnToMainMenu;
         SceneManager.LoadScene("MenuScene", LoadSceneMode.Single);
+    }
+
+    void Resume()
+    {
+        playerDataManager.SaveData(data);
+        gameObject.SetActive(false);
+        modalWindowManager.ToggleModalWindow();   
+    }
+
+    void ExitToDesktop()
+    {
+        InGameReturnToMainMenu();
+
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
     }
 
     //--- Audio ---

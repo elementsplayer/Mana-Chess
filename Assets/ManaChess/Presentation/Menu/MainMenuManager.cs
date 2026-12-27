@@ -10,7 +10,6 @@ using UnityEngine.UI;
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] NetworkManager networkManagerPrefab;
-    PlayerDataManager playerDataManager;
     [SerializeField] PlayerProfileUI playerProfileUI;
     [SerializeField] SettingsUI settingsUI;
     [SerializeField] CreateRoomUI createRoomUI;
@@ -22,6 +21,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] Button hostBtn;
     [SerializeField] Button joinBtn;
 
+    PlayerDataManager playerDataManager;
     PlayerData data;
 
     async void Awake()
@@ -59,19 +59,8 @@ public class MainMenuManager : MonoBehaviour
         data = playerDataManager.GetData();
     }
 
-    // void OnEnable()
-    // {
-    //     if (playerDataManager == null)
-    //     {
-    //         playerDataManager = FindAnyObjectByType<PlayerDataManager>();
-    //         Debug.Log(playerDataManager == null);
-    //         Debug.Log("666");
-    //     }        
-    // }
-
     void QuitGame()
     {
-        // shutdown session & netcode
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #else

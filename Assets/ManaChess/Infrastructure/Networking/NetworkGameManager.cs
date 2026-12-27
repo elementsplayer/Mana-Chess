@@ -7,9 +7,7 @@ using UnityEngine;
 public class NetworkGameManager : NetworkBehaviour
 {
     IGameNetworkHandler networkHandler;
-
-    public static event Action OnHostDisconnected;
-    public static event Action<ulong> OnClientDisconnected;
+    public static event Action OnPlayerDisconnected;
 
     public override void OnNetworkSpawn()
     {
@@ -63,14 +61,14 @@ public class NetworkGameManager : NetworkBehaviour
         if (NetworkManager.Singleton.IsHost && clientId != NetworkManager.Singleton.LocalClientId)
         {
             Debug.Log("you are host and the client disconnected.");
-            OnClientDisconnected?.Invoke(clientId);
+            OnPlayerDisconnected?.Invoke();
             return;
         }
 
         if (!NetworkManager.Singleton.IsHost && (clientId == NetworkManager.ServerClientId || clientId == NetworkManager.Singleton.LocalClientId))
         {
-            Debug.Log("wsp");
-            OnHostDisconnected?.Invoke();
+            Debug.Log("you are the client aand the host disconnected.");
+            OnPlayerDisconnected?.Invoke();
         }
     }
 }

@@ -7,15 +7,13 @@ namespace ManaChess.Presentation
     {
         [SerializeField] ModalWindowManager modalWindowManager;        
         [SerializeField] SettingsUI settingsUI;
-        [SerializeField] DisconnectWindowUI disconnectWindowUI;
 
         [SerializeField] Button settingsBtn;
 
         void Start()
         {
             settingsBtn.onClick.AddListener(OpenSettings);
-            NetworkGameManager.OnHostDisconnected += settingsUI.InGameReturnToMainMenu;
-            NetworkGameManager.OnClientDisconnected += disconnectWindowUI.OpenWindow;
+            NetworkGameManager.OnPlayerDisconnected += settingsUI.InGameReturnToMainMenu;
         }
 
         void OpenSettings()
@@ -23,11 +21,5 @@ namespace ManaChess.Presentation
             modalWindowManager.ToggleModalWindow();
             settingsUI.gameObject.SetActive(true);
         }
-
-        // void CloseSettings()
-        // {
-        //     modalWindowManager.ToggleModalWindow();
-        //     settingsUI.gameObject.SetActive(false);            
-        // }
     }
 }
