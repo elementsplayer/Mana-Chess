@@ -29,15 +29,21 @@ namespace ManaChess.Composition
         private Action<Move> onMoveChosen;
         private IReadOnlyList<Move> selectedMoves = Array.Empty<Move>();
         private string statusMessage =  string.Empty;
+        private Team localTeam;
         
         public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery, Action<Move> onMoveChosen)
-        // public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery, networkgame)
         {
             this.boardQuery = boardQuery;
             this.moveQuery = moveQuery;
             this.onMoveChosen = onMoveChosen;
             this.turnQuery = turnQuery;
-            BuildSquares(turnQuery.GetLocalTeam());
+
+            if (turnQuery is TurnManager turnManager)
+            {
+                localTeam = turnManager.GetLocalTeam();
+            }
+
+            BuildSquares(localTeam);
             Redraw();
         }
 
@@ -106,12 +112,12 @@ namespace ManaChess.Composition
             {
                 return;
             } 
-            if (turnQuery.CurrentTeam != turnQuery.GetLocalTeam())
+            if (turnQuery.CurrentTeam != localTeam)
             {
                 infoLabel.text = $"{statusMessage}  (not your turn)";
                 return;
             }
-            if (piece.Team != turnQuery.GetLocalTeam())
+            if (piece.Team != localTeam)
             {
                 infoLabel.text = $"{statusMessage}  (not your piece)";
                 return;
