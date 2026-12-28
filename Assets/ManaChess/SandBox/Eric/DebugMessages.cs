@@ -1,4 +1,5 @@
 ﻿using ManaChess.Core;
+using NUnit.Framework;
 
 namespace ManaChess.Sandbox
 {
@@ -26,6 +27,21 @@ namespace ManaChess.Sandbox
         public static string Stalemate()
         {
             return "Stalemate - draw";
+        }
+
+        public static string KingCanBeCaptured(Team side)
+        {
+            return $"{side} can capture the king!";
+        }
+
+        public static string CheckmateHint(Team side)
+        {
+            return $"{side} is checkmated - can still move";
+        }
+
+        public static string StalemateHint(Team side)
+        {
+            return $"{side} is in stalemate - can still move";
         }
 
         public static string Failure(FailureReason reason)

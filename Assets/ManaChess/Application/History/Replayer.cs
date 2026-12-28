@@ -11,7 +11,7 @@ namespace ManaChess.Application
     /// </summary>
     public static class Replayer
     {
-        public static BoardState Replay(BoardState start, IReadOnlyList<MoveRecord> records)
+        public static BoardState Replay(BoardState start, IReadOnlyList<MoveRecord> records, MoveMode mode = MoveMode.Standard)
         {
             if (start == null)
             {
@@ -25,7 +25,7 @@ namespace ManaChess.Application
             
             BoardState board = start.Clone();
             var turn = new ReplayTurn();
-            var executor = new CommandExecutor(board, turn, new EventBus());
+            var executor = new CommandExecutor(board, turn, new EventBus(), mode: mode);
             foreach (MoveRecord record in records)
             {
                 turn.CurrentTeam = record.Mover;

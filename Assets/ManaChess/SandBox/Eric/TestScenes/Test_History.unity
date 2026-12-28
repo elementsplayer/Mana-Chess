@@ -155,7 +155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 7.4499817, y: -320}
+  m_AnchoredPosition: {x: 7.4499817, y: -319.99994}
   m_SizeDelta: {x: 16.900024, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &173169508
@@ -1156,6 +1156,13 @@ MonoBehaviour:
   placements: []
   expectation: 
   historyView: {fileID: 173169510}
+  useCards: 0
+  seed: 42
+  myAbilityView: {fileID: 0}
+  myTacticView: {fileID: 0}
+  opponentAbilityView: {fileID: 0}
+  opponentTacticView: {fileID: 0}
+  mode: 0
 --- !u!4 &1284682121
 Transform:
   m_ObjectHideFlags: 0
@@ -1333,7 +1340,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 746055187}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.99998647
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1502,6 +1509,7 @@ MonoBehaviour:
   captureHighlightColor: {r: 0.9, g: 0.4, b: 0.35, a: 1}
   darkColor: {r: 0.46, g: 0.59, b: 0.34, a: 1}
   lightColor: {r: 0.93, g: 0.93, b: 0.82, a: 1}
+  promotionPanel: {fileID: 0}
 --- !u!1 &2074837839
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,7 +18,9 @@ namespace ManaChess.Sandbox
         [SerializeField, TextArea] private string expectation;
         [SerializeField] private HistoryDebugView historyView;
         
+        [SerializeField] private MoveMode mode = MoveMode.Standard;
         [Header("Cards")]
+        
         [SerializeField] private bool useCards;
         [SerializeField] private int seed = 42;
         [SerializeField] private HandDebugView myAbilityView;
@@ -54,9 +56,9 @@ namespace ManaChess.Sandbox
                 cards = new CardTable(new CardDrawService(new SandboxRandom(seed)));
                 cards.DealOpeningHands();
             }
-            executor = new CommandExecutor(board, turn, eventBus, cards);
+            executor = new CommandExecutor(board, turn, eventBus, cards, mode);
             status = new GameStatus(board);
-            view.Initialize(new BoardQuery(board), new MoveQuery(board), turn, OnMoveChosen);
+            view.Initialize(new BoardQuery(board), new MoveQuery(board, mode), turn, OnMoveChosen);
 
             // downward at piece board to show the messages
             if (!string.IsNullOrEmpty(expectation))
@@ -128,15 +130,27 @@ namespace ManaChess.Sandbox
         {
             Team side = turn.CurrentTeam;
 
+            if (status.IsInCheck(Teams.OpponentOf(side)))
+            {
+                view.ShowMessage(DebugMessages.KingCanBeCaptured(side));
+                return;
+            }
+
             if (status.IsCheckmate(side))
             {
-                view.ShowMessage(DebugMessages.Checkmate(Teams.OpponentOf(side)));
+                string message = mode == MoveMode.Free
+                    ? DebugMessages.CheckmateHint(side)
+                    : DebugMessages.Checkmate(Teams.OpponentOf(side));
+                view.ShowMessage(message);
                 return;
             }
 
             if (status.IsStalemate(side))
             {
-                view.ShowMessage(DebugMessages.Stalemate());
+                string message = mode == MoveMode.Free
+                    ? DebugMessages.StalemateHint(side)
+                    : DebugMessages.Stalemate();
+                view.ShowMessage(message);
                 return;
             }
 
@@ -151,7 +165,7 @@ namespace ManaChess.Sandbox
 
         public void OnReplayClicked()
         {
-            BoardState replayed = Replayer.Replay(start, history.Records);
+            BoardState replayed = Replayer.Replay(start, history.Records, mode);
             if (SameBoard(board, replayed))
             {
                 Debug.Log("Replay OK");

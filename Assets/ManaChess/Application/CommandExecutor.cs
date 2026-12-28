@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using ManaChess.Core;
 using ManaChess.Domain;
 
@@ -15,13 +14,15 @@ namespace ManaChess.Application
         private readonly ITurnQuery turn;
         private readonly IEventBus eventBus;
         private readonly CardTable cards;
+        private readonly MoveMode mode;
 
-        public CommandExecutor(BoardState board, ITurnQuery turn, IEventBus eventBus, CardTable cards = null)
+        public CommandExecutor(BoardState board, ITurnQuery turn, IEventBus eventBus, CardTable cards = null, MoveMode mode = MoveMode.Standard)
         {
             this.board = board ?? throw new ArgumentNullException(nameof(board));
             this.turn = turn ?? throw new ArgumentNullException(nameof(turn));
             this.eventBus = eventBus ?? throw new ArgumentNullException(nameof(eventBus));
             this.cards = cards;
+            this.mode = mode;
         }
 
         public CommandResult Execute(IGameCommand command)
@@ -86,15 +87,15 @@ namespace ManaChess.Application
                 cards.TryDrawAbility(mover, out _);
             }
 
-            if (outcome.Captured.HasValue)
+            if (outcome.Captured.HasValue && outcome.Captured.Value.Type != PieceType.King)
             {
                 cards.TryGiveTactic(outcome.Captured.Value.Team, outcome.Captured.Value.Type, out _);
             }
         }
 
-        private static bool TryFindLegalMove(BoardState board, PieceState piece, MoveCommand command, out Move move)
+        private bool TryFindLegalMove(BoardState board, PieceState piece, MoveCommand command, out Move move)
         {
-            foreach (Move candidate in LegalMoveFilter.GetLegalMoves(board, piece))
+            foreach (Move candidate in MoveProvider.GetMoves(board, piece, mode))
             {
                 if (candidate.To == command.To && candidate.PromoteTo == command.PromoteTo)
                 {

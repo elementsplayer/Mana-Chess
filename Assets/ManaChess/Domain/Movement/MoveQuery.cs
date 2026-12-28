@@ -11,10 +11,12 @@ namespace ManaChess.Domain
     public sealed class MoveQuery : IMoveQuery
     {
         private readonly BoardState board;
+        private readonly MoveMode mode;
 
-        public MoveQuery(BoardState board)
+        public MoveQuery(BoardState board, MoveMode mode = MoveMode.Standard)
         {
             this.board = board ?? throw new ArgumentNullException(nameof(board));
+            this.mode = mode;
         }
 
         public IReadOnlyList<Move> GetLegalMoves(PieceId pieceId)
@@ -23,7 +25,7 @@ namespace ManaChess.Domain
             {
                 return new List<Move>();
             }
-            return LegalMoveFilter.GetLegalMoves(board, piece);
+            return MoveProvider.GetMoves(board, piece, mode);
         }
     }
 }
