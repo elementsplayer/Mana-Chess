@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 979fa246e1d02fb42ab60e53c746f390
+guid: ec27042a836ab4d4c8006a46f0c8e9bd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1919246372265669460
-    second: settings page (1)_0
-  - first:
-      213: -1095420214992641365
-    second: settings page (1)_1
+      213: 7836302605516774493
+    second: playerlist_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -105,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: settings page (1)_0
+      name: playerlist_0
       rect:
         serializedVersion: 2
-        x: 98
-        y: 64
-        width: 1031
-        height: 592
+        x: 178
+        y: 19
+        width: 2449
+        height: 1288
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -120,30 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cacc5a0d7977d55e0800000000000000
-      internalID: -1919246372265669460
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: settings page (1)_1
-      rect:
-        serializedVersion: 2
-        x: 540
-        y: 649
-        width: 13
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ba2e4954e194cc0f0800000000000000
-      internalID: -1095420214992641365
+      spriteID: d5c9b4283b320cc60800000000000000
+      internalID: 7836302605516774493
       vertices: []
       indices: 
       edges: []
@@ -152,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -162,8 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      settings page (1)_0: -1919246372265669460
-      settings page (1)_1: -1095420214992641365
+      playerlist_0: 7836302605516774493
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
