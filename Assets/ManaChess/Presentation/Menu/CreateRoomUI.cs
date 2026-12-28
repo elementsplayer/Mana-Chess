@@ -31,7 +31,6 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
     string roomName;
     bool isRoomPrivate = true;
     string roomEmptyText = "Room is not created.";
-    bool isSecondPlayerJoined = false;
     string secondPlayerId;
     string playerRemovedId;
 
@@ -91,7 +90,6 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         playerNameText.text = roomEmptyText;
         startGameBtn.interactable = false;
         kickPlayerBtn.gameObject.SetActive(false);
-        isSecondPlayerJoined = false;
     }
 
     void OnDestroy()
@@ -166,7 +164,14 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
             playerNameText.text += $"{displayName}\n";
         }
 
-        kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
+        if (session.Players.Count == 2 && session.IsHost)
+        {
+            kickPlayerBtn.gameObject.SetActive(true);            
+        }
+        else
+        {
+            kickPlayerBtn.gameObject.SetActive(false);
+        }
     }
 
     async void RemovePlayer()
@@ -199,7 +204,6 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         }
 
         secondPlayerId = string.Empty;
-        isSecondPlayerJoined = false;
         playerRemovedId = string.Empty;
 
         UpdatePlayerList(session);  
@@ -209,7 +213,6 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
     public void HandleClientLoadedPlayerList(bool canStart)
     {
         startGameBtn.interactable = canStart;
-        isSecondPlayerJoined = true;
         UpdatePlayerList(session);
     }
 }

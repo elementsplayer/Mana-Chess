@@ -31,6 +31,7 @@ public class JoinRoomUI : MonoBehaviour
     ISession session;
     JoinSessionOptions joinOptions = new JoinSessionOptions();
     string roomEmptyText = "Room is not created.";
+    bool isKickedOut = false;
 
     //--- General Functions ---
     void Start()
@@ -83,13 +84,16 @@ public class JoinRoomUI : MonoBehaviour
 
     async Task QuitSession()
     {
-        if (session != null)
+        session.RemovedFromSession -= HandleRemovedFromSession;  
+
+        if (!isKickedOut)
         {
             await session.LeaveAsync();
-            session = null;
-            toastManager.ShowToast("Success", "Left the room.");
+            toastManager.ShowToast("Success", "Left the room.");            
         }
 
+        session = null;
+        isKickedOut = false;
         playerListPanel.SetActive(false);
         startGameBtn.gameObject.SetActive(true);
         quitRoomBtn.gameObject.SetActive(false);
@@ -130,6 +134,24 @@ public class JoinRoomUI : MonoBehaviour
         }
     }
 
+    void OnJoinRoom()
+    {
+        if (toastManager != null)
+        {
+        toastManager.ShowToast("Success", $"Joined room {session.Name}");            
+        }
+
+        gameObject.SetActive(false);
+        playerListPanel.SetActive(true);
+        startGameBtn.gameObject.SetActive(false);
+        quitRoomBtn.gameObject.SetActive(true);
+
+        createRoomUI.UpdatePlayerList(session);
+        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(true);
+
+        session.RemovedFromSession += HandleRemovedFromSession;
+    }
+
     async void UpdateRoomList()
     {
         foreach (Transform child in availableRoomsContainer.transform)
@@ -162,28 +184,10 @@ public class JoinRoomUI : MonoBehaviour
         }
     }
 
-    void OnJoinRoom()
-    {
-        if (toastManager != null)
-        {
-        toastManager.ShowToast("Success", $"Joined room {session.Name}");            
-        }
-
-        gameObject.SetActive(false);
-        playerListPanel.SetActive(true);
-        startGameBtn.gameObject.SetActive(false);
-        quitRoomBtn.gameObject.SetActive(true);
-
-        createRoomUI.UpdatePlayerList(session);
-        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(true);
-
-        session.RemovedFromSession += HandleRemovedFromSession;
-    }
-
     void HandleRemovedFromSession()
     {
         toastManager.ShowToast("Warning", "You were removed from the room by the host.");
-        session = null;
+        isKickedOut = true;
         ReturnToJoinRoom();
     }
 }
