@@ -21,6 +21,7 @@ namespace ManaChess.Sandbox
         [SerializeField] private Color captureHighlightColor = new Color(0.90f, 0.40f, 0.35f);
         [SerializeField] private Color darkColor = new Color(0.46f, 0.59f, 0.34f);
         [SerializeField] private Color lightColor = new Color(0.93f, 0.93f, 0.82f);
+        [SerializeField] private PromotionPanel promotionPanel;
 
         private readonly SquareView[,] squares = new SquareView[BoardSize, BoardSize];
         private IBoardQuery boardQuery;
@@ -28,9 +29,10 @@ namespace ManaChess.Sandbox
         private ITurnQuery turnQuery;
         private Action<Move> onMoveChosen;
         private IReadOnlyList<Move> selectedMoves = Array.Empty<Move>();
-        private string statusMessage =  string.Empty;
-        
-        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery, Action<Move> onMoveChosen)
+        private string statusMessage = string.Empty;
+
+        public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery,
+            Action<Move> onMoveChosen)
         {
             this.boardQuery = boardQuery;
             this.moveQuery = moveQuery;
@@ -39,7 +41,7 @@ namespace ManaChess.Sandbox
             BuildSquares();
             Redraw();
         }
-        
+
         // Actually The view never moves pieces by hand
         // Clear whole board then redraw every piece from the board data
         public void Redraw()
@@ -53,6 +55,7 @@ namespace ManaChess.Sandbox
                     squares[row, col].Clear();
                 }
             }
+
             foreach (PieceInfo piece in boardQuery.GetAllPieces())
             {
                 squares[piece.Position.Row, piece.Position.Col].ShowPiece(piece);
@@ -61,6 +64,9 @@ namespace ManaChess.Sandbox
 
         private void BuildSquares()
         {
+            // close panel first
+            HidePromotionPanel();
+
             for (int row = BoardSize - 1; row >= 0; row--)
             {
                 for (int col = 0; col < BoardSize; col++)
@@ -68,9 +74,9 @@ namespace ManaChess.Sandbox
                     // Imagine it like a stamp, stamp a new blank from a prefab
                     // The scene has no any tiles before run
                     SquareView square = Instantiate(squarePrefab, grid);
-                    
+
                     Color color = (row + col) % 2 == 0 ? darkColor : lightColor;
-                    square.Setup(new Position(row, col), color, 
+                    square.Setup(new Position(row, col), color,
                         OnSquareClicked, OnSquareLongPressStart, OnSquareLongPressEnd);
                     squares[row, col] = square;
                 }
@@ -79,29 +85,41 @@ namespace ManaChess.Sandbox
 
         private void OnSquareClicked(Position position)
         {
-            if (TryGetSelectedMoveTo(position, out Move move))
+            HidePromotionPanel();
+
+            // Several moves to one square = promotion: ask the player first
+            List<Move> moves = GetSelectedMovesTo(position);
+            if (moves.Count > 1 && promotionPanel != null)
             {
-                onMoveChosen?.Invoke(move);
+                promotionPanel.Show(moves, onMoveChosen);
                 return;
             }
-            
+
+            // Nothing to choose (or no panel in this scene): play the move right away
+            if (moves.Count > 0)
+            {
+                onMoveChosen.Invoke(moves[0]);
+                return;
+            }
+
             infoLabel.text = statusMessage;
             ClearHighlights();
             selectedMoves = new List<Move>();
             if (!boardQuery.TryGetPieceAt(position, out PieceInfo piece))
             {
                 return;
-            } 
-            
+            }
+
             // no highlights the board when not your team
             if (piece.Team != turnQuery.CurrentTeam)
             {
                 infoLabel.text = $"{statusMessage}  (not your turn)";
                 return;
             }
+
             ShowMoves(piece.Id);
         }
-        
+
         private void OnSquareLongPressStart(Position position)
         {
             if (!boardQuery.TryGetPieceAt(position, out PieceInfo piece))
@@ -109,6 +127,7 @@ namespace ManaChess.Sandbox
                 infoLabel.text = $"{position} empty";
                 return;
             }
+
             infoLabel.text = piece.ToString();
         }
 
@@ -116,9 +135,9 @@ namespace ManaChess.Sandbox
         {
             infoLabel.text = statusMessage;
         }
-        
+
         //
-        
+
         private void ClearHighlights()
         {
             for (int row = 0; row < BoardSize; row++)
@@ -138,28 +157,34 @@ namespace ManaChess.Sandbox
                 Color color = move.IsCapture ? captureHighlightColor : moveHighlightColor;
                 squares[move.To.Row, move.To.Col].Highlight(color);
             }
-            
         }
-        
+
         public void ShowMessage(string message)
         {
             statusMessage = message;
             infoLabel.text = message;
         }
-        
-        //
-        private bool TryGetSelectedMoveTo(Position target, out Move move)
+
+        private List<Move> GetSelectedMovesTo(Position target)
         {
+            var moves = new List<Move>();
             foreach (Move candidate in selectedMoves)
             {
                 if (candidate.To == target)
                 {
-                    move = candidate;
-                    return true;
+                    moves.Add(candidate);
                 }
             }
-            move = default;
-            return false;
+
+            return moves;
+        }
+
+        private void HidePromotionPanel()
+        {
+            if (promotionPanel != null)
+            {
+                promotionPanel.Hide();
+            }
         }
     }
 }
