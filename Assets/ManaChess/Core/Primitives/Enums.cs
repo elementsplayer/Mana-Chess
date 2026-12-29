@@ -74,4 +74,16 @@
         BlackWins = 2,
         Draw = 3
     }
+    
+    /// <summary>
+    /// Why the game ended
+    /// 比赛结束的原因
+    /// </summary>
+    public enum GameEndReason
+    {
+        KingCaptured = 0,
+        Checkmate = 1,
+        Stalemate = 2,
+        Resign = 3
+    }
 }

@@ -9,6 +9,8 @@
         PieceNotFound = 0,
         NotYourPiece = 1,
         NotYourTurn = 2,
-        IllegalMove = 3
+        IllegalMove = 3,
+        GameOver = 4,
+        NotStalemate = 5
     }
 }
