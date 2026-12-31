@@ -38,7 +38,13 @@ namespace ManaChess.Sandbox
             this.moveQuery = moveQuery;
             this.onMoveChosen = onMoveChosen;
             this.turnQuery = turnQuery;
-            BuildSquares();
+
+            // make sure do not recreate the 64-square grid when restarting
+            if (squares[0, 0] == null)
+            {
+                BuildSquares();
+            }
+
             Redraw();
         }
 
@@ -46,6 +52,9 @@ namespace ManaChess.Sandbox
         // Clear whole board then redraw every piece from the board data
         public void Redraw()
         {
+            // close panel first
+            HidePromotionPanel();
+
             ClearHighlights();
             selectedMoves = new List<Move>();
             for (int row = 0; row < BoardSize; row++)
@@ -64,9 +73,6 @@ namespace ManaChess.Sandbox
 
         private void BuildSquares()
         {
-            // close panel first
-            HidePromotionPanel();
-
             for (int row = BoardSize - 1; row >= 0; row--)
             {
                 for (int col = 0; col < BoardSize; col++)

@@ -15,6 +15,9 @@ namespace ManaChess.Application
         private readonly IEventBus eventBus;
         private readonly CardTable cards;
         private readonly MoveMode mode;
+        private readonly GameStatus status;
+
+        public GameResult Result { get; private set; } = GameResult.Ongoing;
 
         public CommandExecutor(BoardState board, ITurnQuery turn, IEventBus eventBus, CardTable cards = null, MoveMode mode = MoveMode.Standard)
         {
@@ -23,15 +26,30 @@ namespace ManaChess.Application
             this.eventBus = eventBus ?? throw new ArgumentNullException(nameof(eventBus));
             this.cards = cards;
             this.mode = mode;
+            status = new GameStatus(board);
         }
 
         public CommandResult Execute(IGameCommand command)
         {
-            if (command is MoveCommand moveCommand)
+            if (Result != GameResult.Ongoing)
             {
-                return ExecuteMove(moveCommand);
+                return CommandResult.Failure(FailureReason.GameOver);
             }
-            throw new NotSupportedException("Command is not a MoveCommand");
+            
+            switch (command)
+            {
+                case MoveCommand move:
+                    return ExecuteMove(move);
+                
+                case ResignCommand resign:
+                    return ExecuteResign(resign);
+                
+                case ClaimDrawCommand claimDraw:
+                    return ExecuteClaimDraw(claimDraw);
+                
+                default:
+                    throw new NotSupportedException("Unknown command");
+            }
         }
 
         private CommandResult ExecuteMove(MoveCommand command)
@@ -61,6 +79,7 @@ namespace ManaChess.Application
             GiveCards(command.Issuer, outcome, manaBecameFull);
             PublishMoveEvents(command.Issuer, outcome);
             PublishCheckEvents(Teams.OpponentOf(command.Issuer));
+            EndGameIfDecided(command.Issuer, outcome);
             return CommandResult.Success();
         }
         
@@ -158,7 +177,77 @@ namespace ManaChess.Application
             {
                 eventBus.Publish(new CheckGiven(checkedTeam, attacker.Id)); 
             }
+        }
+
+        private CommandResult ExecuteResign(ResignCommand command)
+        {
+            Team winner = Teams.OpponentOf(command.Issuer);
+            EndGame(WinFor(winner), GameEndReason.Resign);
+            return CommandResult.Success();
+        }
+
+        private CommandResult ExecuteClaimDraw(ClaimDrawCommand command)
+        {
+            if (turn.CurrentTeam != command.Issuer)
+            {
+                return CommandResult.Failure(FailureReason.NotYourTurn);
+            }
+
+            if (!status.IsStalemate(turn.CurrentTeam))
+            {
+                return CommandResult.Failure(FailureReason.NotStalemate);
+            }
             
+            EndGame(GameResult.Draw, GameEndReason.Stalemate);
+            return CommandResult.Success();
+        }
+
+        private void EndGameIfDecided(Team mover, MoveOutcome outcome)
+        {
+            
+            if (outcome.Captured.HasValue && outcome.Captured.Value.Type == PieceType.King)
+            {
+                EndGame(WinFor(mover), GameEndReason.KingCaptured);
+                return;
+            }
+
+            if (mode == MoveMode.Free)
+            {
+                return;
+            }
+
+            Team opponent = Teams.OpponentOf(mover);
+            if (status.IsCheckmate(opponent))
+            {
+                EndGame(WinFor(mover), GameEndReason.Checkmate);
+                return;
+            }
+
+            if (status.IsStalemate(opponent))
+            {
+                EndGame(GameResult.Draw, GameEndReason.Stalemate);
+            }
+        }
+
+        private void EndGame(GameResult result, GameEndReason reason)
+        {
+            Result = result;
+            eventBus.Publish(new GameEnded(result, reason));
+        }
+        
+        private static GameResult WinFor(Team winner)
+        {
+            if (winner == Team.White)
+            {
+                return GameResult.WhiteWins;
+            }
+
+            if (winner == Team.Black)
+            {
+                return GameResult.BlackWins;
+            }
+            
+            throw new Exception("Invalid winner.");
         }
     }
 }

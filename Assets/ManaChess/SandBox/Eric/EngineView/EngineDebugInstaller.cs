@@ -17,11 +17,10 @@ namespace ManaChess.Sandbox
         [SerializeField] private PiecePlacement[] placements = Array.Empty<PiecePlacement>();
         [SerializeField, TextArea] private string expectation;
         [SerializeField] private HistoryDebugView historyView;
-        
+
         [SerializeField] private MoveMode mode = MoveMode.Standard;
-        [Header("Cards")]
-        
-        [SerializeField] private bool useCards;
+        [SerializeField] private GameEndPanel gameEndPanel;
+        [Header("Cards")] [SerializeField] private bool useCards;
         [SerializeField] private int seed = 42;
         [SerializeField] private HandDebugView myAbilityView;
         [SerializeField] private HandDebugView myTacticView;
@@ -36,10 +35,23 @@ namespace ManaChess.Sandbox
 
         private MoveHistory history;
         private BoardState start;
-        
+
         private CardTable cards;
 
         private void Start()
+        {
+            if (gameEndPanel != null)
+            {
+                gameEndPanel.Initialize(
+                team => Send(new ResignCommand(team)),
+                () => Send(new ClaimDrawCommand(turn.CurrentTeam)),
+                StartGame);
+            }
+
+            StartGame();
+        }
+
+        private void StartGame()
         {
             // auto create a new board with full piece or a new empty board
             board = useStandardSetup ? StandardSetup.Create() : new BoardState();
@@ -56,6 +68,7 @@ namespace ManaChess.Sandbox
                 cards = new CardTable(new CardDrawService(new SandboxRandom(seed)));
                 cards.DealOpeningHands();
             }
+
             executor = new CommandExecutor(board, turn, eventBus, cards, mode);
             status = new GameStatus(board);
             view.Initialize(new BoardQuery(board), new MoveQuery(board, mode), turn, OnMoveChosen);
@@ -95,7 +108,10 @@ namespace ManaChess.Sandbox
 
             eventBus.Subscribe<CheckGiven>(e =>
                 Debug.Log($"CheckGiven to {e.CheckedTeam} by {e.CheckingPieceId}"));
-            
+
+            eventBus.Subscribe<GameEnded>(OnGameEnded);
+            RefreshDrawButton();
+
             ShowHands();
         }
 
@@ -130,27 +146,28 @@ namespace ManaChess.Sandbox
         {
             Team side = turn.CurrentTeam;
 
+            if (executor.Result != GameResult.Ongoing)
+            {
+                return;
+            }
+            
+            RefreshDrawButton();
+            
             if (status.IsInCheck(Teams.OpponentOf(side)))
             {
                 view.ShowMessage(DebugMessages.KingCanBeCaptured(side));
                 return;
             }
-
+            
             if (status.IsCheckmate(side))
             {
-                string message = mode == MoveMode.Free
-                    ? DebugMessages.CheckmateHint(side)
-                    : DebugMessages.Checkmate(Teams.OpponentOf(side));
-                view.ShowMessage(message);
+                view.ShowMessage(DebugMessages.CheckmateHint(side));
                 return;
             }
 
             if (status.IsStalemate(side))
             {
-                string message = mode == MoveMode.Free
-                    ? DebugMessages.StalemateHint(side)
-                    : DebugMessages.Stalemate();
-                view.ShowMessage(message);
+                view.ShowMessage(DebugMessages.StalemateHint(side));
                 return;
             }
 
@@ -209,11 +226,42 @@ namespace ManaChess.Sandbox
             {
                 return;
             }
-            
+
             myAbilityView.Show(cards.AbilityHandOf(Team.White).Cards);
             myTacticView.Show(cards.TacticHandOf(Team.White).Cards);
             opponentAbilityView.Show(cards.AbilityHandOf(Team.Black).Cards);
             opponentTacticView.Show(cards.TacticHandOf(Team.Black).Cards);
+        }
+
+        private void Send(IGameCommand command)
+        {
+            CommandResult result = executor.Execute(command);
+            if (!result.IsSuccess)
+            {
+                view.ShowMessage(DebugMessages.Failure(result.Reason.Value));
+            }
+        }
+
+        private void OnGameEnded(GameEnded ended)
+        {
+            view.Redraw();
+            view.ShowMessage(DebugMessages.Ended(ended));
+            Debug.Log(DebugMessages.Ended(ended));
+            RefreshDrawButton();
+        }
+
+        private void RefreshDrawButton()
+        {
+            if (gameEndPanel == null)
+            {
+                return;
+            }
+
+            bool result = executor.Result == GameResult.Ongoing
+                          && mode == MoveMode.Free
+                          && status.IsStalemate(turn.CurrentTeam);
+            
+            gameEndPanel.ShowDraw(result);
         }
     }
 }
