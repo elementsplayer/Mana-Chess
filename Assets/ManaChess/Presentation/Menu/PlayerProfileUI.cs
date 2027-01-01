@@ -5,7 +5,8 @@ using UnityEngine.UI;
 public class PlayerProfileUI : MonoBehaviour
 {
     [SerializeField] GameObject mainMenuWrapper;
-    [SerializeField] PlayerDataManager playerDataManager;
+    // [SerializeField] PlayerDataManager playerDataManager;
+    PlayerDataManager playerDataManager;
 
     [SerializeField] Button modifyBtn;
     [SerializeField] TMP_InputField nameField;
@@ -20,6 +21,11 @@ public class PlayerProfileUI : MonoBehaviour
 
     void Start()
     {
+        if (playerDataManager == null)
+        {
+            playerDataManager = FindAnyObjectByType<PlayerDataManager>();
+        }
+
         modifyBtn.onClick.AddListener(SwitchModifyState);
         nameField.onEndEdit.AddListener((text) =>
         {

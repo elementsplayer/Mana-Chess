@@ -7,6 +7,7 @@ using Unity.Netcode;
 using UnityEngine.SceneManagement;
 using ManaChess.Core;
 using ManaChess.Infrastructure;
+using UnityEditorInternal;
 
 public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
 {
@@ -31,9 +32,9 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
     string roomName;
     bool isRoomPrivate = true;
     string roomEmptyText = "Room is not created.";
-    bool isSecondPlayerJoined = false;
     string secondPlayerId;
     string playerRemovedId;
+    // CanvasGroup canvasGroup;
 
     //--- Basic Functions ---
     void Start()
@@ -53,6 +54,8 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
             isRoomPrivate = value;
         });
         startGameBtn.onClick.AddListener(StartGame);
+
+        // canvasGroup = gameObject.GetComponent<CanvasGroup>();
     }
 
     public void TransitionToHostGame()
@@ -91,7 +94,12 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         playerNameText.text = roomEmptyText;
         startGameBtn.interactable = false;
         kickPlayerBtn.gameObject.SetActive(false);
-        isSecondPlayerJoined = false;
+    }
+
+    void OnDestroy()
+    {
+        session.PlayerJoined -= HandlePlayerJoined;
+        session.PlayerHasLeft -= HandlePlayerLeft;        
     }
 
     //--- Host Room functions ---
@@ -103,6 +111,11 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
             return;
         }
 
+        CanvasGroup createRoomUICanvasGroup = gameObject.GetComponent<CanvasGroup>();
+        CanvasGroup playerListPanelCanvasGroup = playerListPanel.GetComponent<CanvasGroup>();
+
+        createRoomUICanvasGroup.blocksRaycasts = false;
+        playerListPanelCanvasGroup.blocksRaycasts = false;
         await CreateSession(roomName, isRoomPrivate);
         toastManager.ShowToast("Success", "Created room.");
 
@@ -110,6 +123,9 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         session.PlayerHasLeft += HandlePlayerLeft;
 
         UpdatePlayerList(session);
+
+        createRoomUICanvasGroup.blocksRaycasts = true;
+        playerListPanelCanvasGroup.blocksRaycasts = true;
 
         roomNameField.interactable = false;
         createRoomBtn.interactable = false;
@@ -160,7 +176,14 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
             playerNameText.text += $"{displayName}\n";
         }
 
-        kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
+        if (session.Players.Count == 2 && session.IsHost)
+        {
+            kickPlayerBtn.gameObject.SetActive(true);            
+        }
+        else
+        {
+            kickPlayerBtn.gameObject.SetActive(false);
+        }
     }
 
     async void RemovePlayer()
@@ -193,7 +216,6 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         }
 
         secondPlayerId = string.Empty;
-        isSecondPlayerJoined = false;
         playerRemovedId = string.Empty;
 
         UpdatePlayerList(session);  
@@ -203,7 +225,6 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
     public void HandleClientLoadedPlayerList(bool canStart)
     {
         startGameBtn.interactable = canStart;
-        isSecondPlayerJoined = true;
         UpdatePlayerList(session);
     }
 }

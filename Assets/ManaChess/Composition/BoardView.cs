@@ -29,15 +29,21 @@ namespace ManaChess.Composition
         private Action<Move> onMoveChosen;
         private IReadOnlyList<Move> selectedMoves = Array.Empty<Move>();
         private string statusMessage =  string.Empty;
+        private Team localTeam;
         
         public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery, Action<Move> onMoveChosen)
-        // public void Initialize(IBoardQuery boardQuery, IMoveQuery moveQuery, ITurnQuery turnQuery, networkgame)
         {
             this.boardQuery = boardQuery;
             this.moveQuery = moveQuery;
             this.onMoveChosen = onMoveChosen;
             this.turnQuery = turnQuery;
-            BuildSquares();
+
+            if (turnQuery is TurnManager turnManager)
+            {
+                localTeam = turnManager.GetLocalTeam();
+            }
+
+            BuildSquares(localTeam);
             Redraw();
         }
 
@@ -58,19 +64,37 @@ namespace ManaChess.Composition
             }
         }
 
-        private void BuildSquares()
+        private void BuildSquares(Team localTeam)
         {
-            for (int row = BoardSize - 1; row >= 0; row--)
+            if (localTeam == Team.White)
             {
-                for (int col = 0; col < BoardSize; col++)
+                for (int row = BoardSize - 1; row >= 0; row--)
                 {
-                    SquareView square = Instantiate(squarePrefab, board);
-                    Color color = (row + col) % 2 == 0 ? darkColor : lightColor;
-                    square.Setup(new Position(row, col), color, 
-                        OnSquareClicked, OnSquareLongPressStart, OnSquareLongPressEnd);
-                    squares[row, col] = square;
+                    for (int col = 0; col < BoardSize; col++)
+                    {
+                        SpawnSquare(row, col);
+                    }
                 }
             }
+            else
+            {
+                for (int row = 0; row < BoardSize; row++)
+                {
+                    for (int col = BoardSize - 1; col >= 0; col--)
+                    {
+                        SpawnSquare(row, col);
+                    }
+                }                
+            }
+        }
+
+        private void SpawnSquare(int row, int col)
+        {
+            SquareView square = Instantiate(squarePrefab, board);
+            Color color = (row + col) % 2 == 0 ? darkColor : lightColor;
+            square.Setup(new Position(row, col), color, 
+                OnSquareClicked, OnSquareLongPressStart, OnSquareLongPressEnd);
+            squares[row, col] = square;
         }
 
         private void OnSquareClicked(Position position)
@@ -88,11 +112,17 @@ namespace ManaChess.Composition
             {
                 return;
             } 
-            if (piece.Team != turnQuery.CurrentTeam)
+            if (turnQuery.CurrentTeam != localTeam)
             {
                 infoLabel.text = $"{statusMessage}  (not your turn)";
                 return;
             }
+            if (piece.Team != localTeam)
+            {
+                infoLabel.text = $"{statusMessage}  (not your piece)";
+                return;
+            }
+
             ShowMoves(piece.Id);
         }
         

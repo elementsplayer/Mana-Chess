@@ -1,4 +1,5 @@
 ﻿using ManaChess.Core;
+using Unity.Netcode;
 
 namespace ManaChess.Composition
 {
@@ -9,5 +10,17 @@ namespace ManaChess.Composition
     public sealed class TurnManager : ITurnQuery
     {
         public Team CurrentTeam { get; set; } = Team.White;
+        
+        public Team GetLocalTeam()
+        {
+            if (NetworkManager.Singleton.IsHost)
+            {
+                return Team.White;
+            }
+            else
+            {
+                return Team.Black;
+            }
+        }
     }
 }

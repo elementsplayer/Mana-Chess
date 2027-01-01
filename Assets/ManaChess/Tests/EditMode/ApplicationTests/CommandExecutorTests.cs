@@ -196,5 +196,10 @@ namespace ManaChess.Tests.EditMode
     public sealed class FakeTurn : ITurnQuery
     {
         public Team CurrentTeam { get; set; } = Team.White;
+
+        public Team GetLocalTeam()
+        {
+            return Team.White;
+        }
     }
 }

@@ -63,6 +63,7 @@ public struct MoveCommandNetData : INetworkSerializable
         serializer.SerializeValue(ref PieceIdValue);
         serializer.SerializeValue(ref Row);
         serializer.SerializeValue(ref Col);
+        serializer.SerializeValue(ref HasPromotion);
         serializer.SerializeValue(ref PromoteTo);
     }
 }
