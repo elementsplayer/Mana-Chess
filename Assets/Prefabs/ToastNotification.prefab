@@ -441,7 +441,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5562331051780482725}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9372b789faf88b041b09ab27fdbce4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: a27e802c2c7470146b6c29772a2bb1d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToastItem
   successIcon: {fileID: 21300000, guid: e443f0e0ac784374cbca6e0a48ef5fe4, type: 3}
