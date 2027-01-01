@@ -5,8 +5,8 @@ using ManaChess.Core;
 namespace ManaChess.Domain
 {
     /// <summary>
-    /// Answers which moves a piece can make. Currently returns pseudo-legal moves; check filtering comes later.
-    /// 回答一颗棋子能怎么走。目前回传伪合法走法，将军过滤之后再加。
+    /// Answers which legal moves a piece can make; moves that leave its own king in check are excluded.
+    /// 回答一颗棋子有哪些合法走法；会让自己的王被将军的走法已排除。
     /// </summary>
     public sealed class MoveQuery : IMoveQuery
     {

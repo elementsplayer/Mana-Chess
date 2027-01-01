@@ -440,6 +440,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Manachess.SandBox.Eric::ManaChess.Sandbox.EngineDebugInstaller
   view: {fileID: 1899331234}
+  useStandardSetup: 1
+  placements: []
+  expectation: 
 --- !u!4 &1284682121
 Transform:
   m_ObjectHideFlags: 0
@@ -654,6 +657,8 @@ MonoBehaviour:
   squarePrefab: {fileID: 8789236780814691336, guid: e287b1d7d8e67014e80ac6d5917df652, type: 3}
   grid: {fileID: 266149068}
   infoLabel: {fileID: 786478050}
+  moveHighlightColor: {r: 0.96, g: 0.85, b: 0.35, a: 1}
+  captureHighlightColor: {r: 0.9, g: 0.4, b: 0.35, a: 1}
   darkColor: {r: 0.46, g: 0.59, b: 0.34, a: 1}
   lightColor: {r: 0.93, g: 0.93, b: 0.82, a: 1}
 --- !u!1660057539 &9223372036854775807

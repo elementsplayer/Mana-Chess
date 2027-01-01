@@ -55,11 +55,11 @@ else if (statusQuery.IsStalemate(opponent)) { /* draw */ }
 ## Events you can subscribe to
 | Event | When it is published | Typical listener |
 |---|---|---|
-| `MoveExecuted` | Once per completed move | History, mana |
+| `MoveExecuted` | Once per completed move | History|
 | `PieceMoved` | Once per piece that physically moves (castling = 2) | Move animation |
 | `PieceCaptured` | A piece is removed. `At` can differ from the move target (en passant) | Capture animation, tactic cards |
 | `PiecePromoted` | A pawn becomes `NewType` | Swap the sprite |
-| `CheckGiven` | A king is put in check | Check warning UI, mana |
+| `CheckGiven` | A king is put in check | Check warning UI |
 
 ```csharp
 eventBus.Subscribe<PieceMoved>(moved => { /* animate moved.From → moved.To */ });

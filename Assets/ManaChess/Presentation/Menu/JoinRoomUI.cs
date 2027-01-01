@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using ManaChess.Infrastructure;
 using TMPro;
 using Unity.Netcode;
 using Unity.Services.Multiplayer;
@@ -13,6 +14,7 @@ public class JoinRoomUI : MonoBehaviour
     [SerializeField] CreateRoomUI createRoomUI;
     [SerializeField] GameObject playerListPanel;
     [SerializeField] ToastManager toastManager;
+    [SerializeField] LobbyNetworkManager lobbyNetworkManager;
 
     [SerializeField] TMP_InputField roomCodeField;
     [SerializeField] Button joinRoomByCodeBtn;
@@ -29,6 +31,8 @@ public class JoinRoomUI : MonoBehaviour
     ISession session;
     JoinSessionOptions joinOptions = new JoinSessionOptions();
     string roomEmptyText = "Room is not created.";
+    bool isKickedOut = false;
+    CanvasGroup canvasGroup;
 
     //--- General Functions ---
     void Start()
@@ -47,6 +51,7 @@ public class JoinRoomUI : MonoBehaviour
         {
           PlayerProperties = mainMenuWrapper.GetComponent<MainMenuManager>().PlayerPropertyHelper()  
         };
+        canvasGroup = gameObject.GetComponent<CanvasGroup>();
 
         UpdateRoomList();
     }
@@ -81,26 +86,36 @@ public class JoinRoomUI : MonoBehaviour
 
     async Task QuitSession()
     {
-        if (session != null)
+        session.RemovedFromSession -= HandleRemovedFromSession;  
+
+        if (!isKickedOut)
         {
             await session.LeaveAsync();
-            session = null;
-            toastManager.ShowToast("Success", "Left the room.");
+            toastManager.ShowToast("Success", "Left the room.");            
         }
 
+        session = null;
+        isKickedOut = false;
         playerListPanel.SetActive(false);
         startGameBtn.gameObject.SetActive(true);
         quitRoomBtn.gameObject.SetActive(false);
         playerNameText.text = roomEmptyText;
     }
 
+    void OnDestroy()
+    {
+        session.RemovedFromSession -= HandleRemovedFromSession;        
+    }
+    
+
     //--- Join Room Functions ---
     async void JoinRoomByCode()
     {
+        canvasGroup.blocksRaycasts = false;
+
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode, joinOptions);
-            toastManager.ShowToast("Success", $"Joined room {session.Name}");
             OnJoinRoom();       
         }
         catch (Exception)
@@ -108,20 +123,47 @@ public class JoinRoomUI : MonoBehaviour
             toastManager.ShowToast("Error", "Room not found.");
             roomCodeField.text = string.Empty;
         }
+        finally
+        {
+            canvasGroup.blocksRaycasts = true;            
+        }
     }
 
     async void JoinRoomByBrowsing(string id)
     {
+        canvasGroup.blocksRaycasts = false;
+
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);    
-            toastManager.ShowToast("Success", $"Joined room {session.Name}");
             OnJoinRoom();      
         }
         catch (Exception)
         {
             toastManager.ShowToast("Error", "Room not found.");
         }
+        finally
+        {
+            canvasGroup.blocksRaycasts = true;            
+        }
+    }
+
+    void OnJoinRoom()
+    {
+        if (toastManager != null)
+        {
+            toastManager.ShowToast("Success", $"Joined room {session.Name}");            
+        }
+
+        gameObject.SetActive(false);
+        playerListPanel.SetActive(true);
+        startGameBtn.gameObject.SetActive(false);
+        quitRoomBtn.gameObject.SetActive(true);
+
+        createRoomUI.UpdatePlayerList(session);
+        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(true);
+
+        session.RemovedFromSession += HandleRemovedFromSession;
     }
 
     async void UpdateRoomList()
@@ -156,22 +198,10 @@ public class JoinRoomUI : MonoBehaviour
         }
     }
 
-    void OnJoinRoom()
-    {
-        gameObject.SetActive(false);
-        playerListPanel.SetActive(true);
-        startGameBtn.gameObject.SetActive(false);
-        quitRoomBtn.gameObject.SetActive(true);
-
-        createRoomUI.UpdatePlayerList(session);
-        session.RemovedFromSession += HandleRemovedFromSession;
-    }
-
     void HandleRemovedFromSession()
     {
-        Debug.Log("You were removed from the room by the host.");
-        // Pop out screen
-        session = null;
+        toastManager.ShowToast("Warning", "You were removed from the room by the host.");
+        isKickedOut = true;
         ReturnToJoinRoom();
     }
 }

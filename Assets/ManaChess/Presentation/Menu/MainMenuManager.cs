@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] NetworkManager networkManagerPrefab;
-    [SerializeField] PlayerDataManager playerDataManager;
+    [SerializeField] PlayerDataManager playerDataManagerPrefab;
     [SerializeField] PlayerProfileUI playerProfileUI;
     [SerializeField] SettingsUI settingsUI;
     [SerializeField] CreateRoomUI createRoomUI;
@@ -22,6 +22,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] Button hostBtn;
     [SerializeField] Button joinBtn;
 
+    PlayerDataManager playerDataManager;
     PlayerData data;
 
     async void Awake()
@@ -30,9 +31,12 @@ public class MainMenuManager : MonoBehaviour
         try
         {
             await UnityServices.InitializeAsync();
-
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
-            Debug.Log($"sign in anomymously succeeded! player id: {AuthenticationService.Instance.PlayerId}");
+            
+            if (!AuthenticationService.Instance.IsSignedIn)
+            {
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                Debug.Log($"sign in anomymously succeeded! player id: {AuthenticationService.Instance.PlayerId}");                
+            }
         }
         catch (Exception e)
         {
@@ -40,7 +44,15 @@ public class MainMenuManager : MonoBehaviour
         }
 
         // initialize netcode services
-        Instantiate(networkManagerPrefab);
+        if (NetworkManager.Singleton == null)
+        {
+            Instantiate(networkManagerPrefab);            
+        }
+
+        if (PlayerDataManager.Instance == null)
+        {
+            Instantiate(playerDataManagerPrefab);
+        }
     }
 
     void Start()
@@ -51,12 +63,12 @@ public class MainMenuManager : MonoBehaviour
         joinBtn.onClick.AddListener(joinRoomUI.TransitionToJoinRoom);
         quitBtn.onClick.AddListener(QuitGame);
 
+        playerDataManager = PlayerDataManager.Instance;
         data = playerDataManager.GetData();
     }
 
     void QuitGame()
     {
-        // shutdown session & netcode
         #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
         #else
@@ -66,6 +78,8 @@ public class MainMenuManager : MonoBehaviour
 
     public Dictionary<string, PlayerProperty> PlayerPropertyHelper()
     {
+        data = PlayerDataManager.Instance.GetData();
+
         return new Dictionary<string, PlayerProperty>
         {
             {

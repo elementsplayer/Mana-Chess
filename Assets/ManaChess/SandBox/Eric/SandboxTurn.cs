@@ -9,5 +9,10 @@ namespace ManaChess.Sandbox
     public sealed class SandboxTurn : ITurnQuery
     {
         public Team CurrentTeam { get; set; } = Team.White;
+
+        public Team GetLocalTeam()
+        {
+            return Team.White;
+        }
     }
 }

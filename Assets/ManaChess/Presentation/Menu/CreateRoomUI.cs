@@ -4,10 +4,15 @@ using System.Threading.Tasks;
 using TMPro;
 using UnityEngine.UI;
 using Unity.Netcode;
+using UnityEngine.SceneManagement;
+using ManaChess.Core;
+using ManaChess.Infrastructure;
+using UnityEditorInternal;
 
-public class CreateRoomUI : MonoBehaviour
+public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
 {
     [SerializeField] ToastManager toastManager;
+    [SerializeField] LobbyNetworkManager lobbyNetworkManager;
     [SerializeField] GameObject mainMenuWrapper;
     [SerializeField] GameObject multiplayerWrapper;
     [SerializeField] GameObject playerListPanel;
@@ -27,11 +32,15 @@ public class CreateRoomUI : MonoBehaviour
     string roomName;
     bool isRoomPrivate = true;
     string roomEmptyText = "Room is not created.";
-    bool isSecondPlayerJoined = false;
     string secondPlayerId;
+    string playerRemovedId;
+    // CanvasGroup canvasGroup;
 
+    //--- Basic Functions ---
     void Start()
     {
+        lobbyNetworkManager.Initialize(this);
+
         createRoomBtn.onClick.AddListener(CreateRoom);
         copyCodeBtn.onClick.AddListener(CopyCode);
         returnBtn.onClick.AddListener(ReturnToMainMenu);
@@ -44,6 +53,9 @@ public class CreateRoomUI : MonoBehaviour
         {
             isRoomPrivate = value;
         });
+        startGameBtn.onClick.AddListener(StartGame);
+
+        // canvasGroup = gameObject.GetComponent<CanvasGroup>();
     }
 
     public void TransitionToHostGame()
@@ -56,14 +68,9 @@ public class CreateRoomUI : MonoBehaviour
 
     async void ReturnToMainMenu()
     {
-        /*  [Multiplayer]: GameObjectsNetcodeNetworkHandler.StopAsync: Failed to stop session: session was never started.
-            this warning will show up when creating the session and return to main menu right after it.
-            because netcode havent started yet.
-        */
-
         if (session != null)
         {
-            await session.LeaveAsync();
+            await session.AsHost().DeleteAsync();
             session = null;
    
             toastManager.ShowToast("Success", "Left the room.");
@@ -89,6 +96,12 @@ public class CreateRoomUI : MonoBehaviour
         kickPlayerBtn.gameObject.SetActive(false);
     }
 
+    void OnDestroy()
+    {
+        session.PlayerJoined -= HandlePlayerJoined;
+        session.PlayerHasLeft -= HandlePlayerLeft;        
+    }
+
     //--- Host Room functions ---
     async void CreateRoom()
     {
@@ -98,10 +111,21 @@ public class CreateRoomUI : MonoBehaviour
             return;
         }
 
+        CanvasGroup createRoomUICanvasGroup = gameObject.GetComponent<CanvasGroup>();
+        CanvasGroup playerListPanelCanvasGroup = playerListPanel.GetComponent<CanvasGroup>();
+
+        createRoomUICanvasGroup.blocksRaycasts = false;
+        playerListPanelCanvasGroup.blocksRaycasts = false;
         await CreateSession(roomName, isRoomPrivate);
+        toastManager.ShowToast("Success", "Created room.");
+
         session.PlayerJoined += HandlePlayerJoined;
         session.PlayerHasLeft += HandlePlayerLeft;
+
         UpdatePlayerList(session);
+
+        createRoomUICanvasGroup.blocksRaycasts = true;
+        playerListPanelCanvasGroup.blocksRaycasts = true;
 
         roomNameField.interactable = false;
         createRoomBtn.interactable = false;
@@ -152,13 +176,19 @@ public class CreateRoomUI : MonoBehaviour
             playerNameText.text += $"{displayName}\n";
         }
 
-        kickPlayerBtn.gameObject.SetActive(isSecondPlayerJoined);
-        startGameBtn.interactable = isSecondPlayerJoined;
-
+        if (session.Players.Count == 2 && session.IsHost)
+        {
+            kickPlayerBtn.gameObject.SetActive(true);            
+        }
+        else
+        {
+            kickPlayerBtn.gameObject.SetActive(false);
+        }
     }
 
     async void RemovePlayer()
     {
+        playerRemovedId = secondPlayerId;
         await session.AsHost().RemovePlayerAsync(secondPlayerId);
         toastManager.ShowToast("Success", "Removed player from room.");
         UpdatePlayerList(session);
@@ -167,19 +197,34 @@ public class CreateRoomUI : MonoBehaviour
         UpdatePlayerList(session);
     }
 
+    void StartGame()
+    {
+        NetworkManager.Singleton.SceneManager.LoadScene("GameScene", LoadSceneMode.Single);
+    }
+
+    //--- Events Handler ---
     void HandlePlayerJoined(string playerId)
     {
         secondPlayerId = playerId;
-        isSecondPlayerJoined = true;
-        UpdatePlayerList(session);
     }
 
     void HandlePlayerLeft(string playerId)
     {
-        secondPlayerId = string.Empty;
-        isSecondPlayerJoined = false;
-        UpdatePlayerList(session);
+        if (playerRemovedId != secondPlayerId)
+        {
+            toastManager.ShowToast("Warning", "Player has left the room.");            
+        }
 
-        toastManager.ShowToast("Warning", "Player has left the room.");
+        secondPlayerId = string.Empty;
+        playerRemovedId = string.Empty;
+
+        UpdatePlayerList(session);  
+        lobbyNetworkManager.NotifyPlayerListLoadedServerRpc(false);
+    }
+
+    public void HandleClientLoadedPlayerList(bool canStart)
+    {
+        startGameBtn.interactable = canStart;
+        UpdatePlayerList(session);
     }
 }

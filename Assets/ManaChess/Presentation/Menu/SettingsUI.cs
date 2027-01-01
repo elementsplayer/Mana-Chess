@@ -1,23 +1,33 @@
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using ManaChess.Presentation;
 using TMPro;
+using Unity.Netcode;
+using Unity.Services.Multiplayer;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingsUI : MonoBehaviour
 {
     [SerializeField] GameObject mainMenuWrapper;
-    [SerializeField] PlayerDataManager playerDataManager;
     [SerializeField] AudioMixer gameAudioMixer;
     [SerializeField] ToastManager toastManager;
+    [SerializeField] ModalWindowManager modalWindowManager;
 
     [SerializeField] Button returnBtn;
     [SerializeField] Button resetBtn;
+    [SerializeField] Button resumeBtn;
+    [SerializeField] Button exitToDesktopBtn;
+
     [SerializeField] TMP_Dropdown displayModeDropdown;
     [SerializeField] TMP_Dropdown resolutionDropdown;
     [SerializeField] Slider maxFrameRateSlider;
     [SerializeField] TMP_Text maxFrameRateLabel;
     [SerializeField] Toggle vsyncToggle;
+
     [SerializeField] Slider masterVolSlider;
     [SerializeField] Slider musicVolSlider;
     [SerializeField] Slider sfxVolSlider;
@@ -26,7 +36,9 @@ public class SettingsUI : MonoBehaviour
     [SerializeField] TMP_Text musicVolLabel;
     [SerializeField] TMP_Text sfxVolLabel;
 
+    PlayerDataManager playerDataManager;
     PlayerData data;
+    bool isInGame = false;
     List<Resolution> resolutionList = new List<Resolution>();
     bool isVsyncEnabled;
     float masterVolValue;
@@ -34,25 +46,39 @@ public class SettingsUI : MonoBehaviour
     //--- Basic Features ---
     void Start()
     {
-        LoadData();
+        if (gameObject.scene.name == "GameScene")
+        {
+            isInGame = true;
+            resumeBtn.gameObject.SetActive(true);
+            exitToDesktopBtn.gameObject.SetActive(true);
+        }
+
+        if (playerDataManager == null)
+        {
+            playerDataManager = FindAnyObjectByType<PlayerDataManager>();
+        }
 
         masterVolSlider.onValueChanged.AddListener(SetMasterVolume);
         musicVolSlider.onValueChanged.AddListener(SetMusicVolume);
         sfxVolSlider.onValueChanged.AddListener(SetSfxVolume);
         muteToggle.onValueChanged.AddListener(SetMuted);
 
-        returnBtn.onClick.AddListener(ReturnToMainMenu);
-        resetBtn.onClick.AddListener(ResetToDefaults);
         displayModeDropdown.onValueChanged.AddListener(SetDisplayMode);
         resolutionDropdown.onValueChanged.AddListener(ApplyResolutions);
         maxFrameRateSlider.onValueChanged.AddListener(OnMaxFpsSliderChanged);
-
         vsyncToggle.onValueChanged.AddListener((value) => {
             isVsyncEnabled = value;
             data.isVsyncEnabled = value;
             maxFrameRateSlider.interactable = !value;
-            OnMaxFpsSliderChanged(masterVolSlider.value);
+            OnMaxFpsSliderChanged(maxFrameRateSlider.value);
         });
+
+        returnBtn.onClick.AddListener(ReturnToMainMenu);
+        resetBtn.onClick.AddListener(ResetToDefaults);
+        resumeBtn.onClick.AddListener(Resume);
+        exitToDesktopBtn.onClick.AddListener(ExitToDesktop);
+
+        LoadData();        
     }
 
     public void TransitionToSettingsUI()
@@ -64,15 +90,23 @@ public class SettingsUI : MonoBehaviour
     void ReturnToMainMenu()
     {
         playerDataManager.SaveData(data);
-        toastManager.ShowToast("Success", "Data saved.");
-
-        mainMenuWrapper.SetActive(true);
+        ShowToast("Success", "Data saved.");
         gameObject.SetActive(false);
+
+        if (isInGame)
+        {
+            InGameReturnToMainMenu();
+        }
+        else
+        {
+            mainMenuWrapper.SetActive(true);            
+        }
     }
 
     void LoadData()
     {
         data = playerDataManager.GetData();
+
         SetMasterVolume(data.masterVolume);
         SetMusicVolume(data.musicVolume);
         SetSfxVolume(data.sfxVolume);
@@ -82,6 +116,7 @@ public class SettingsUI : MonoBehaviour
         displayModeDropdown.value = data.displayModeIndex;
         GenerateResolutions();
         vsyncToggle.isOn = data.isVsyncEnabled;
+        maxFrameRateSlider.interactable = !data.isVsyncEnabled;
         OnMaxFpsSliderChanged(data.maxFrameRate);
     }
 
@@ -93,7 +128,61 @@ public class SettingsUI : MonoBehaviour
 
         playerDataManager.SaveData(data);
         LoadData();
-        toastManager.ShowToast("Success", "Data reset to defaults.");
+        ShowToast("Success", "Data reset to defaults.");
+    }
+
+    void ShowToast(string toastType, string message)
+    {
+        if (toastManager == null)
+        {
+            return;
+        }
+
+        toastManager.ShowToast(toastType, message);
+    }
+
+    // --- Ingame Settings Functions ---
+    void Resume()
+    {
+        playerDataManager.SaveData(data);
+        gameObject.SetActive(false);
+        modalWindowManager.ToggleModalWindow();   
+    }
+
+    public async void InGameReturnToMainMenu()
+    {     
+        await LeaveSession();
+
+        NetworkGameManager.OnPlayerDisconnected -= InGameReturnToMainMenu;
+        SceneManager.LoadScene("MenuScene", LoadSceneMode.Single);
+    }
+
+    async void ExitToDesktop()
+    {
+        await LeaveSession();
+
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
+    }
+
+    async Task LeaveSession()
+    {
+        var session = MultiplayerService.Instance.Sessions.Values.First();
+
+        if (session.IsHost)
+        {
+            Debug.Log("host left and deleted session");
+            await session.AsHost().DeleteAsync();
+        }
+        else
+        {
+            Debug.Log("client left the session");
+        }        
+
+        NetworkManager.Singleton.Shutdown();
     }
 
     //--- Audio ---
