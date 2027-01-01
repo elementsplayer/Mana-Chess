@@ -2668,6 +2668,7 @@ GameObject:
   - component: {fileID: 466509618}
   - component: {fileID: 466509617}
   - component: {fileID: 466509616}
+  - component: {fileID: 466509619}
   m_Layer: 5
   m_Name: PlayerListPanel
   m_TagString: Untagged
@@ -2760,6 +2761,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 466509614}
   m_CullTransparentMesh: 1
+--- !u!225 &466509619
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466509614}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &469207620
 GameObject:
   m_ObjectHideFlags: 0
@@ -4104,6 +4117,7 @@ GameObject:
   - component: {fileID: 643781118}
   - component: {fileID: 643781120}
   - component: {fileID: 643781121}
+  - component: {fileID: 643781122}
   m_Layer: 5
   m_Name: CreateRoomPanel
   m_TagString: Untagged
@@ -4223,6 +4237,18 @@ MonoBehaviour:
   kickPlayerBtn: {fileID: 191315330}
   startGameBtn: {fileID: 1486402006}
   returnBtn: {fileID: 297108876}
+--- !u!225 &643781122
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643781116}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &655546793
 GameObject:
   m_ObjectHideFlags: 0
@@ -6314,6 +6340,7 @@ GameObject:
   - component: {fileID: 1066334173}
   - component: {fileID: 1066334172}
   - component: {fileID: 1066334175}
+  - component: {fileID: 1066334176}
   m_Layer: 5
   m_Name: JoinRoomPanel
   m_TagString: Untagged
@@ -6434,6 +6461,18 @@ MonoBehaviour:
   quitRoomBtn: {fileID: 751322338}
   playerListPanelReturnBtn: {fileID: 297108876}
   playerNameText: {fileID: 2080192482}
+--- !u!225 &1066334176
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066334170}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1080937954
 GameObject:
   m_ObjectHideFlags: 0

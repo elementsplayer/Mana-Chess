@@ -32,6 +32,7 @@ public class JoinRoomUI : MonoBehaviour
     JoinSessionOptions joinOptions = new JoinSessionOptions();
     string roomEmptyText = "Room is not created.";
     bool isKickedOut = false;
+    CanvasGroup canvasGroup;
 
     //--- General Functions ---
     void Start()
@@ -50,6 +51,7 @@ public class JoinRoomUI : MonoBehaviour
         {
           PlayerProperties = mainMenuWrapper.GetComponent<MainMenuManager>().PlayerPropertyHelper()  
         };
+        canvasGroup = gameObject.GetComponent<CanvasGroup>();
 
         UpdateRoomList();
     }
@@ -109,6 +111,8 @@ public class JoinRoomUI : MonoBehaviour
     //--- Join Room Functions ---
     async void JoinRoomByCode()
     {
+        canvasGroup.blocksRaycasts = false;
+
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode, joinOptions);
@@ -119,10 +123,16 @@ public class JoinRoomUI : MonoBehaviour
             toastManager.ShowToast("Error", "Room not found.");
             roomCodeField.text = string.Empty;
         }
+        finally
+        {
+            canvasGroup.blocksRaycasts = true;            
+        }
     }
 
     async void JoinRoomByBrowsing(string id)
     {
+        canvasGroup.blocksRaycasts = false;
+
         try
         {
             session = await MultiplayerService.Instance.JoinSessionByIdAsync(id, joinOptions);    
@@ -132,13 +142,17 @@ public class JoinRoomUI : MonoBehaviour
         {
             toastManager.ShowToast("Error", "Room not found.");
         }
+        finally
+        {
+            canvasGroup.blocksRaycasts = true;            
+        }
     }
 
     void OnJoinRoom()
     {
         if (toastManager != null)
         {
-        toastManager.ShowToast("Success", $"Joined room {session.Name}");            
+            toastManager.ShowToast("Success", $"Joined room {session.Name}");            
         }
 
         gameObject.SetActive(false);

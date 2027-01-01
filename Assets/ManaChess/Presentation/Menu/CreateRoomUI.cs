@@ -7,6 +7,7 @@ using Unity.Netcode;
 using UnityEngine.SceneManagement;
 using ManaChess.Core;
 using ManaChess.Infrastructure;
+using UnityEditorInternal;
 
 public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
 {
@@ -33,6 +34,7 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
     string roomEmptyText = "Room is not created.";
     string secondPlayerId;
     string playerRemovedId;
+    // CanvasGroup canvasGroup;
 
     //--- Basic Functions ---
     void Start()
@@ -52,6 +54,8 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
             isRoomPrivate = value;
         });
         startGameBtn.onClick.AddListener(StartGame);
+
+        // canvasGroup = gameObject.GetComponent<CanvasGroup>();
     }
 
     public void TransitionToHostGame()
@@ -107,6 +111,11 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
             return;
         }
 
+        CanvasGroup createRoomUICanvasGroup = gameObject.GetComponent<CanvasGroup>();
+        CanvasGroup playerListPanelCanvasGroup = playerListPanel.GetComponent<CanvasGroup>();
+
+        createRoomUICanvasGroup.blocksRaycasts = false;
+        playerListPanelCanvasGroup.blocksRaycasts = false;
         await CreateSession(roomName, isRoomPrivate);
         toastManager.ShowToast("Success", "Created room.");
 
@@ -114,6 +123,9 @@ public class CreateRoomUI : MonoBehaviour, ILobbyNetworkEvents
         session.PlayerHasLeft += HandlePlayerLeft;
 
         UpdatePlayerList(session);
+
+        createRoomUICanvasGroup.blocksRaycasts = true;
+        playerListPanelCanvasGroup.blocksRaycasts = true;
 
         roomNameField.interactable = false;
         createRoomBtn.interactable = false;
