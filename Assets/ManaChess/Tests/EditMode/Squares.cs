@@ -75,8 +75,5 @@ namespace ManaChess.Tests.EditMode
         public static readonly Position H6 = new Position(5, 7);
         public static readonly Position H7 = new Position(6, 7);
         public static readonly Position H8 = new Position(7, 7);
-        
-        
-        
     }
 }

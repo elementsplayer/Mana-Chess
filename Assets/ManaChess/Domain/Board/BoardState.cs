@@ -12,6 +12,7 @@ namespace ManaChess.Domain
     {
         public const int Size = 8;
         private const int FirstPieceId = 1;
+        private const int InitialMana = 0;
 
         private readonly PieceState[,] squares = new PieceState[Size, Size];
         private readonly Dictionary<PieceId, PieceState> piecesById = new Dictionary<PieceId, PieceState>();
@@ -38,7 +39,7 @@ namespace ManaChess.Domain
             }
 
             var pieceId = new PieceId(nextId++);
-            var state = new PieceState(pieceId, type, team, at, hasMoved);
+            var state = new PieceState(pieceId, type, team, at, hasMoved, 0);
             squares[at.Row, at.Col] = state;
             piecesById.Add(pieceId, state);
             return state;
