@@ -61,12 +61,12 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 22, y: 0, z: 22, w: 0}
+  spriteBorder: {x: 25, y: 0, z: 25, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
-  spriteTessellationDetail: -1
+  spriteTessellationDetail: 0
   spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
@@ -198,9 +198,25 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    outline: []
+    outline:
+    - - {x: -69, y: 10}
+      - {x: -37, y: 0}
+      - {x: -56, y: 11}
+      - {x: -69, y: 11}
+    - - {x: -55, y: 3}
+      - {x: -53, y: 3}
+      - {x: -53, y: 16}
+      - {x: -55, y: 16}
+    - - {x: -42, y: 5}
+      - {x: -22, y: 5}
+      - {x: -22, y: 10}
+      - {x: -42, y: 10}
     customData: 
-    physicsShape: []
+    physicsShape:
+    - - {x: -37, y: -4}
+      - {x: -28, y: -4}
+      - {x: -28, y: 14}
+      - {x: -37, y: 14}
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
     internalID: 1537655665

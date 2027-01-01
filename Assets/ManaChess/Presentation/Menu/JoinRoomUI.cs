@@ -86,9 +86,12 @@ public class JoinRoomUI : MonoBehaviour
 
     async Task QuitSession()
     {
-        session.RemovedFromSession -= HandleRemovedFromSession;  
+        if (session != null)
+        {
+            session.RemovedFromSession -= HandleRemovedFromSession;              
+        }
 
-        if (!isKickedOut)
+        if (!isKickedOut && session != null)
         {
             await session.LeaveAsync();
             toastManager.ShowToast("Success", "Left the room.");            
@@ -104,7 +107,10 @@ public class JoinRoomUI : MonoBehaviour
 
     void OnDestroy()
     {
-        session.RemovedFromSession -= HandleRemovedFromSession;        
+        if (session != null)
+        {
+            session.RemovedFromSession -= HandleRemovedFromSession;               
+        }
     }
     
 
