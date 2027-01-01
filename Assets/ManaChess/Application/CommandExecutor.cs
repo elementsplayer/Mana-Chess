@@ -14,12 +14,14 @@ namespace ManaChess.Application
         private readonly BoardState board;
         private readonly ITurnQuery turn;
         private readonly IEventBus eventBus;
+        private readonly CardTable cards;
 
-        public CommandExecutor(BoardState board, ITurnQuery turn, IEventBus eventBus)
+        public CommandExecutor(BoardState board, ITurnQuery turn, IEventBus eventBus, CardTable cards = null)
         {
             this.board = board ?? throw new ArgumentNullException(nameof(board));
             this.turn = turn ?? throw new ArgumentNullException(nameof(turn));
             this.eventBus = eventBus ?? throw new ArgumentNullException(nameof(eventBus));
+            this.cards = cards;
         }
 
         public CommandResult Execute(IGameCommand command)
@@ -54,17 +56,40 @@ namespace ManaChess.Application
             }
             
             MoveOutcome outcome = MoveApplier.Apply(board, move);
-            GrantMana(piece, move);
+            bool manaBecameFull = GrantMana(piece, move);
+            GiveCards(command.Issuer, outcome, manaBecameFull);
             PublishMoveEvents(command.Issuer, outcome);
             PublishCheckEvents(Teams.OpponentOf(command.Issuer));
             return CommandResult.Success();
         }
         
-        private void GrantMana(PieceState mover, Move move)
+        private bool GrantMana(PieceState mover, Move move)
         {
+            bool wasFull = mover.Mana == PieceState.MaxMana;
+            
             bool givesCheck = LegalMoveFilter.IsInCheck(board, Teams.OpponentOf(mover.Team));
             int gain = ManaRules.GainFor(move, givesCheck);
             mover.AddMana(gain);
+            
+            return !wasFull && mover.Mana == PieceState.MaxMana;
+        }
+        
+        private void GiveCards(Team mover, MoveOutcome outcome, bool manaBecameFull)
+        {
+            if (cards == null)
+            {
+                return;
+            }
+            
+            if (manaBecameFull)
+            {
+                cards.TryDrawAbility(mover, out _);
+            }
+
+            if (outcome.Captured.HasValue)
+            {
+                cards.TryGiveTactic(outcome.Captured.Value.Team, outcome.Captured.Value.Type, out _);
+            }
         }
 
         private static bool TryFindLegalMove(BoardState board, PieceState piece, MoveCommand command, out Move move)

@@ -17,6 +17,14 @@ namespace ManaChess.Sandbox
         [SerializeField] private PiecePlacement[] placements = Array.Empty<PiecePlacement>();
         [SerializeField, TextArea] private string expectation;
         [SerializeField] private HistoryDebugView historyView;
+        
+        [Header("Cards")]
+        [SerializeField] private bool useCards;
+        [SerializeField] private int seed = 42;
+        [SerializeField] private HandDebugView myAbilityView;
+        [SerializeField] private HandDebugView myTacticView;
+        [SerializeField] private HandDebugView opponentAbilityView;
+        [SerializeField] private HandDebugView opponentTacticView;
 
         private BoardState board;
         private SandboxTurn turn;
@@ -26,6 +34,8 @@ namespace ManaChess.Sandbox
 
         private MoveHistory history;
         private BoardState start;
+        
+        private CardTable cards;
 
         private void Start()
         {
@@ -39,7 +49,12 @@ namespace ManaChess.Sandbox
             // for run the command when u move the piece
             turn = new SandboxTurn();
             eventBus = new EventBus();
-            executor = new CommandExecutor(board, turn, eventBus);
+            if (useCards)
+            {
+                cards = new CardTable(new CardDrawService(new SandboxRandom(seed)));
+                cards.DealOpeningHands();
+            }
+            executor = new CommandExecutor(board, turn, eventBus, cards);
             status = new GameStatus(board);
             view.Initialize(new BoardQuery(board), new MoveQuery(board), turn, OnMoveChosen);
 
@@ -78,6 +93,8 @@ namespace ManaChess.Sandbox
 
             eventBus.Subscribe<CheckGiven>(e =>
                 Debug.Log($"CheckGiven to {e.CheckedTeam} by {e.CheckingPieceId}"));
+            
+            ShowHands();
         }
 
         private void OnMoveChosen(Move move)
@@ -99,6 +116,7 @@ namespace ManaChess.Sandbox
 
             turn.CurrentTeam = Teams.OpponentOf(turn.CurrentTeam);
             view.Redraw();
+            ShowHands();
             ShowStatus();
             if (historyView != null)
             {
@@ -169,6 +187,19 @@ namespace ManaChess.Sandbox
             }
 
             return true;
+        }
+
+        private void ShowHands()
+        {
+            if (cards == null)
+            {
+                return;
+            }
+            
+            myAbilityView.Show(cards.AbilityHandOf(Team.White).Cards);
+            myTacticView.Show(cards.TacticHandOf(Team.White).Cards);
+            opponentAbilityView.Show(cards.AbilityHandOf(Team.Black).Cards);
+            opponentTacticView.Show(cards.TacticHandOf(Team.Black).Cards);
         }
     }
 }
