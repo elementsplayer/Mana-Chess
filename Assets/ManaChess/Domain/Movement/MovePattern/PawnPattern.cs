@@ -110,6 +110,12 @@ namespace ManaChess.Domain
                 return;
             }
 
+            // a card may have put a piece here
+            if (board.TryGetPieceAt(target, out _))
+            {
+                return;
+            }
+            
             Position capturedAt = new Position(from.Row, target.Col);
             if (!board.TryGetPieceAt(capturedAt, out PieceState victim)
                 || victim.Team == team

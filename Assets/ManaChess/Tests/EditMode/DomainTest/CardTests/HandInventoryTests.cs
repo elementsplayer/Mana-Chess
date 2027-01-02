@@ -92,5 +92,44 @@ namespace ManaChess.Tests.EditMode
             Assert.AreEqual(0, hand.Cards.Count);
             Assert.IsTrue(hand.IsFull);
         }
+
+        [Test]
+        public void TryRemove_CardInHand_RemovesIt()
+        {
+            var hand = new HandInventory(2);
+            
+            hand.TryAdd(Freeze);
+            hand.TryAdd(Swap);
+            
+            Assert.IsTrue(hand.TryRemove("freeze", out CardData card));
+            Assert.AreSame(card, Freeze);
+            Assert.AreSame(hand.Cards[0], Swap);
+            Assert.AreEqual(1, hand.Cards.Count);
+        }
+
+        [Test]
+        public void TryRemove_SameCardTwice_RemovesOnlyOne()
+        {
+            var hand = new HandInventory(2);
+            
+            hand.TryAdd(Freeze);
+            hand.TryAdd(Freeze);
+            
+            Assert.IsTrue(hand.TryRemove("freeze", out _));
+            
+            Assert.AreEqual(1, hand.Cards.Count);
+        }
+
+        [Test]
+        public void TryRemove_CardNotInHand_ReturnsFalseAndKeepsCards()
+        {
+            var hand = new HandInventory(1);
+            
+            hand.TryAdd(Freeze);
+            
+            Assert.IsFalse(hand.TryRemove("swap", out _));
+            
+            Assert.AreEqual(1, hand.Cards.Count);
+        }
     }
 }

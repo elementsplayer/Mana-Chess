@@ -72,5 +72,10 @@ namespace ManaChess.Domain
                 Mana = MaxMana;
             }
         }
+
+        public void ClearMana()
+        {
+            Mana = 0;
+        }
     }
 }

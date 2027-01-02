@@ -7,7 +7,7 @@ using NUnit.Framework;
 namespace ManaChess.Tests.EditMode
 {
     /// <summary>
-    /// Tests how CommandExecutor ends the game and rejects commands afterwards.
+    /// Tests how CommandExecutor ends the game and rejects commands afterward.
     /// 测试 CommandExecutor 怎么结束比赛，以及结束后拒绝指令。
     /// </summary>
     public class GameEndExecutorTests

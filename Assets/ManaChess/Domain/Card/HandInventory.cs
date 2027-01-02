@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using NUnit.Framework;
 
 namespace ManaChess.Domain
 {
@@ -25,7 +26,7 @@ namespace ManaChess.Domain
             {
                 throw new ArgumentOutOfRangeException(nameof(capacity));
             }
-            
+
             this.capacity = capacity;
         }
 
@@ -40,10 +41,25 @@ namespace ManaChess.Domain
             {
                 return false;
             }
-            
+
             cards.Add(card);
             return true;
-            
+        }
+
+        public bool TryRemove(string cardId, out CardData card)
+        {
+            foreach (CardData cardData in cards)
+            {
+                if (cardData.Id == cardId)
+                {
+                    card = cardData;
+                    cards.Remove(cardData);
+                    return true;
+                }
+            }
+
+            card = null;
+            return false;
         }
     }
 }

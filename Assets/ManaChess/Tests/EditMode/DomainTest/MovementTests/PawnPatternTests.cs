@@ -324,5 +324,20 @@ namespace ManaChess.Tests.EditMode
             Assert.IsFalse(HasMoveTo(moves, Squares.E8));
             Assert.AreEqual(4, moves.Count);
         }
+
+        [Test]
+        public void Pawn_EnPassantTargetOccupied_NoEnPassant()
+        {
+            var board = new BoardState();
+            board.AddPiece(PieceType.Pawn, Team.White, Squares.E5);
+            board.AddPiece(PieceType.Pawn, Team.Black, Squares.D5);
+            board.AddPiece(PieceType.Rook, Team.White, Squares.D6);
+            board.EnPassantTarget = Squares.D6;
+            var pattern = new PawnPattern();
+
+            List<Move> moves = GenerateMoves(pattern, board, Squares.E5, Team.White);
+            
+            Assert.IsFalse(moves.Any(move => move.Kind == MoveKind.EnPassant));
+        }
     }
 }

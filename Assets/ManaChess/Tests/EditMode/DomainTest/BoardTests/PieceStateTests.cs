@@ -169,6 +169,19 @@ namespace ManaChess.Tests.EditMode
             
             Assert.AreEqual(3, whitePawnInfo.Mana);
         }
+
+        [Test]
+        public void ClearMana_FullMana_BecomesZero()
+        {
+            var whiteRook = new PieceState(
+                new PieceId(1), PieceType.Rook, Team.White, Squares.G2, false, 0);
+            
+            whiteRook.AddMana(4);
+            Assert.AreEqual(4, whiteRook.Mana);
+            
+            whiteRook.ClearMana();
+            Assert.AreEqual(0, whiteRook.Mana);
+        }
     }
     
 }
