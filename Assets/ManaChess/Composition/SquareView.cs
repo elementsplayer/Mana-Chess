@@ -13,14 +13,10 @@ namespace ManaChess.Composition
     /// </summary>
     public sealed class SquareView : MonoBehaviour
     {
-        private static readonly Dictionary<PieceType, char> Letters = new Dictionary<PieceType, char>
-        {
-            { PieceType.Pawn, 'P' }, { PieceType.Knight, 'N' }, { PieceType.Bishop, 'B' },
-            { PieceType.Rook, 'R' }, { PieceType.Queen, 'Q' }, { PieceType.King, 'K' }
-        };
-
+        [SerializeField] private List<Sprite> pieceImages = new();
         [SerializeField] private Image background;
         [SerializeField] private TMP_Text label;
+        [SerializeField] private Image pieceImage;
         [SerializeField] private PressGesture gesture;
         
         private Color baseColor;
@@ -41,19 +37,24 @@ namespace ManaChess.Composition
 
         public void ShowPiece(PieceInfo piece)
         {
-            char letter = Letters[piece.Type];
-            if (piece.Team == Team.Black)
+            string pieceType = piece.Type.ToString().ToLower();
+            string pieceTeam = piece.Team.ToString().ToLower();
+
+            foreach (Sprite sprite in pieceImages)
             {
-                letter = char.ToLower(letter);
+                string name = sprite.name;
+                if (name.Contains(pieceType) && name.Contains(pieceTeam))
+                {
+                    pieceImage.sprite = sprite;
+                }
             }
-            
-            label.text = letter.ToString();
-            label.color = piece.Team == Team.White ? Color.white : Color.black;
+
+            pieceImage.enabled = true;
         }
 
         public void Clear()
         {
-            label.text = string.Empty;
+            pieceImage.enabled = false;
         }
 
         //
